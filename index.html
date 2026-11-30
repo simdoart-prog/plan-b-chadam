@@ -716,6 +716,28 @@ html:not(.two) .pg .pc>h2{background:var(--pu);color:var(--ink)!important}
 .totop:hover,.nv:hover{color:var(--pk);border-color:var(--gr)}
 /* 책 뒤 배경: 옅은 회색 */
 body{background:#EDEDEF!important}
+/* 소제목 띠: 왼쪽·오른쪽·휴대폰 모두 인치웜 그린으로 통일 (댓글 반영) */
+.pg .pc>h2,.pg.l .pc>h2,.pg.r .pc>h2,.split .rail .pg.l .pc>h2,.split .rail .pg.r .pc>h2,html:not(.two) .pg .pc>h2{background:var(--gr)!important;color:var(--ink)!important}
+/* 여는 쪽 제목도 번호(01)와 같은 그린 (댓글 반영) */
+.opn h1{color:var(--pk)}
+/* 03장 여는 쪽 기간: 제목과 같은 그린·같은 크기 (댓글 반영) */
+.opn .ot p.opd{font-size:clamp(28px,min(3.6vw,5.8vh),54px)!important;line-height:1.25;margin-top:.6em!important;color:var(--pk)!important}
+html:not(.two) .opn .ot p.opd{font-size:clamp(26px,8.5vw,40px)!important}
+/* 함께 만든 사람들: 크레딧 글자 모두 검정 (댓글 반영) */
+#colophon .crt,#colophon .crd,#colophon .crd dt,#colophon .crd dd,#colophon .crn{color:var(--ink)!important}
+/* 인물 여는 쪽의 이름: 퍼플 (댓글 반영) */
+.fp.opn h1,.split .rail .fp.opn h1{color:var(--ol)!important}
+/* 인물 부제: 가운데 정렬·줄바꿈, 이름보다 작게, 검정 (댓글 반영) */
+.opn .ot p.ops{font-size:clamp(16px,min(1.9vw,3vh),28px)!important;line-height:1.5;margin-top:1.1em!important;text-align:center;color:var(--ol)!important}
+html:not(.two) .opn .ot p.ops{font-size:clamp(15px,4.4vw,20px)!important}
+/* 목차 항목: 그린, 마우스를 올리면 퍼플 (댓글 반영) */
+.toc2 .t2 a,.toc2 .t2 .x{color:var(--pk)}
+.toc2 .t2 a:hover,.toc2 .t2 .x:hover,.toc2 .t2 a:focus-visible{color:var(--ol)}
+/* 여는 쪽(장 번호·장 제목·인물 표식·이름): 표지 제목과 같은 크기 (댓글 반영) */
+.opn .on,.opn h1{font-size:clamp(28px,min(3.6vw,5.8vh),54px)!important;line-height:1.25}
+html:not(.two) .opn .on,html:not(.two) .opn h1{font-size:clamp(26px,8.5vw,40px)!important}
+/* 표지 글자색 모두 #6E57E6 (댓글 반영) */
+.cvi,.cvs,.cvs p,.cvs [lang="ko-Hani"]{color:#6E57E6!important}
 
 </style>
 </head>
@@ -785,14 +807,14 @@ body{background:#EDEDEF!important}
 </section>
 <section class="chop has-photo" id="people" aria-label="02 여섯 사람과의 차담"><div class="bookw chb">
 <div class="pg l full bleed"><div class="rh"></div><div class="pc"><figure class="sp one"><div class="spi"><img src="img/ph/group.jpg" alt="플랜비 구성원들과 두 예술가의 단체사진" loading="lazy" decoding="async"></div><figcaption>사진. 임소영</figcaption></figure></div><div class="fo" data-fo></div></div>
-<div class="pg r full op"><div class="rh"></div><div class="pc"><section class="opn"><div class="on">02</div><div class="ot"><h1>여섯 사람과의 차담</h1></div></section></div><div class="fo" data-fo></div></div>
+<div class="pg r full op"><div class="rh"></div><div class="pc"><section class="opn"><div class="on">02</div><div class="ot"><h1>여섯<br>사람과의<br>차담</h1></div></section></div><div class="fo" data-fo></div></div>
 </div></section>
 <section class="bk" id="cho-miseong" data-run="02 여섯 사람과의 차담 · 조미성" aria-label="조미성">
 <div class="bookw"><div class="railw"><div class="rail" tabindex="0" role="region" aria-label="조미성, 옆으로 넘겨 읽기"></div><p class="ldg">책을 펼치는 중…</p></div>
 <div class="pill"><button type="button" class="nv pv" aria-label="이전 쪽">←</button><span class="pn"><span class="bkc" aria-live="polite"></span></span><button type="button" class="nv nx" aria-label="다음 쪽">→</button></div>
 <div class="bkp"><i></i></div></div>
 <template>
-<section class="fp opn" data-pgc="op"><div class="ot"><h1>조미성</h1><p>관계가 끝나지 않는 일</p></div></section>
+<section class="fp opn" data-pgc="op"><div class="ot"><h1>조미성</h1><p class="ops">사람과 장소에<br>쌓인 시간을<br>소중히 여기고,<br>관계를 오래<br>이어가는 사람.</p></div></section>
 <figure class="sp one"><div class="spi"><img src="img/ph/p-cho.jpg" alt="조미성 인물사진" loading="lazy" decoding="async"></div><figcaption>사진. 임소영</figcaption></figure>
 <h2 class="kp">인물 소개</h2>
 <p>조미성 팀장이 플랜비와 처음 인연을 맺은 것은 대학 졸업을 앞두고 참여한 문화기획자 아카데미였다고 한다. 처음부터 문화기획자라는 직업을 목표로 삼았던 것은 아니었지만, 아르바이트와 인턴을 거쳐 여러 프로젝트에 참여하면서 하는 일의 가치에 공감하게 되었고, 그 과정에서 느끼는 재미와 성장의 경험이 지금까지 일을 이어오는 동력이 되었다고 이야기했다.</p>
@@ -864,7 +886,7 @@ body{background:#EDEDEF!important}
 <div class="pill"><button type="button" class="nv pv" aria-label="이전 쪽">←</button><span class="pn"><span class="bkc" aria-live="polite"></span></span><button type="button" class="nv nx" aria-label="다음 쪽">→</button></div>
 <div class="bkp"><i></i></div></div>
 <template>
-<section class="fp opn" data-pgc="op"><div class="ot"><h1>이경민</h1><p>함께 만든 일에서 나의 일을 발견하기</p></div></section>
+<section class="fp opn" data-pgc="op"><div class="ot"><h1>이경민</h1><p class="ops">함께하는<br>경험 속에서<br>자신의 가능성을<br>발견하고 성장해<br>나가는 사람.</p></div></section>
 <figure class="sp one"><div class="spi"><img src="img/ph/p-lee.jpg" alt="이경민 인물사진" loading="lazy" decoding="async"></div><figcaption>사진. 임소영</figcaption></figure>
 <h2 class="kp">인물 소개</h2>
 <p>이경민 대리는 대학 시절 시각예술과 전시기획에 관심이 많았다고 한다. 특히 자료를 발굴하고 해석하며 기획자의 관점으로 이야기를 구성하는 아카이브 전시에 매력을 느꼈다. 대학 졸업을 앞두고 연수단원 지원사업을 통해 플랜비와 인연을 맺었고, 이후 정규직으로 전환되어 여러 지역문화 프로젝트를 경험해 왔다.</p>
@@ -935,7 +957,7 @@ body{background:#EDEDEF!important}
 <div class="pill"><button type="button" class="nv pv" aria-label="이전 쪽">←</button><span class="pn"><span class="bkc" aria-live="polite"></span></span><button type="button" class="nv nx" aria-label="다음 쪽">→</button></div>
 <div class="bkp"><i></i></div></div>
 <template>
-<section class="fp opn" data-pgc="op"><div class="ot"><h1>민지원</h1><p>조사하는 일과 이해하는 일 사이</p></div></section>
+<section class="fp opn" data-pgc="op"><div class="ot"><h1>민지원</h1><p class="ops">사람들의 삶에<br>귀 기울이며<br>그 안에서<br>새로운 이야기를<br>발견하는 사람.</p></div></section>
 <figure class="sp one"><div class="spi"><img src="img/ph/p-min.jpg" alt="민지원 인물사진" loading="lazy" decoding="async"></div><figcaption>사진. 임소영</figcaption></figure>
 <h2 class="kp">인물 소개</h2>
 <p>민지원 대리는 플랜비에 합류하기 전부터 영도를 기반으로 다양한 문화활동과 공동체 활동을 경험해 왔다고 한다. 마을에서 청소년들과 뮤지컬팀 ‘다원’을 만들고 공연을 기획했던 일, 알티비피얼라이언스에서 문화행사와 도시재생 사업, 시민참여 프로그램 등을 담당했던 이야기를 들려주었다.</p>
@@ -1014,7 +1036,7 @@ body{background:#EDEDEF!important}
 <div class="pill"><button type="button" class="nv pv" aria-label="이전 쪽">←</button><span class="pn"><span class="bkc" aria-live="polite"></span></span><button type="button" class="nv nx" aria-label="다음 쪽">→</button></div>
 <div class="bkp"><i></i></div></div>
 <template>
-<section class="fp opn" data-pgc="op"><div class="ot"><h1>서보은</h1><p>보이는 것을 만드는 보이지 않는 과정</p></div></section>
+<section class="fp opn" data-pgc="op"><div class="ot"><h1>서보은</h1><p class="ops">보이지 않는<br>생각을<br>자신만의 감각으로<br>보이는 언어로<br>옮기는 사람.</p></div></section>
 <figure class="sp one"><div class="spi"><img src="img/ph/p-seo.jpg" alt="서보은 인물사진" loading="lazy" decoding="async"></div><figcaption>사진. 임소영</figcaption></figure>
 <h2 class="kp">인물 소개</h2>
 <p>디자인을 전공한 서보은은 역사와 문화에 관한 콘텐츠, 전시와 출판물에 관심이 많았다고 한다. 2026년 3월 연수단원으로 플랜비에 합류하면서 문화예술 분야에서 디자인 업무를 경험하고 있다. 처음 기대했던 출판·편집 디자인뿐 아니라 조사사업과 행사 등 여러 업무를 접하면서 디자인이 프로젝트 안에서 만들어지는 과정에 대해 이야기해 주었다.</p>
@@ -1085,7 +1107,7 @@ body{background:#EDEDEF!important}
 <div class="pill"><button type="button" class="nv pv" aria-label="이전 쪽">←</button><span class="pn"><span class="bkc" aria-live="polite"></span></span><button type="button" class="nv nx" aria-label="다음 쪽">→</button></div>
 <div class="bkp"><i></i></div></div>
 <template>
-<section class="fp opn" data-pgc="op"><div class="ot"><h1>정민정</h1><p>함께 일할 수 있는 구조를 만드는 사람</p></div></section>
+<section class="fp opn" data-pgc="op"><div class="ot"><h1>정민정</h1><p class="ops">서로의 역량이<br>발휘되고<br>각자의 일이<br>지속될 수 있는<br>환경을<br>만드는 사람.</p></div></section>
 <figure class="sp one"><div class="spi"><img src="img/ph/p-jung.jpg" alt="정민정 인물사진" loading="lazy" decoding="async"></div><figcaption>사진. 임소영</figcaption></figure>
 <h2 class="kp">인물 소개</h2>
 <p>정민정 실장은 전시·컨벤션 분야에서 직장생활을 시작해 출판, 문화예술기획, 지역콘텐츠 제작, 조직 운영에 이르기까지 다양한 일을 경험해 왔다. 30대 초반에는 자신이 하고 싶었던 문화활동으로 잡지 《안녕, 광안리》를 만들었고, 이후 문화재단에서 비평지 《공감 그리고》를 제작하며 지역 문화예술 현장에 관한 시각을 넓힐 수 있었다고 한다.</p>
@@ -1167,7 +1189,7 @@ body{background:#EDEDEF!important}
 <div class="pill"><button type="button" class="nv pv" aria-label="이전 쪽">←</button><span class="pn"><span class="bkc" aria-live="polite"></span></span><button type="button" class="nv nx" aria-label="다음 쪽">→</button></div>
 <div class="bkp"><i></i></div></div>
 <template>
-<section class="fp opn" data-pgc="op"><div class="ot"><h1>최재영</h1><p>주어진 일 안에서 자신의 세계를 만들기</p></div></section>
+<section class="fp opn" data-pgc="op"><div class="ot"><h1>최재영</h1><p class="ops">자신의 취향과<br>시선으로<br>익숙한 일상에서<br>새로운 이야기를<br>길어 올리는 사람.</p></div></section>
 <figure class="sp one"><div class="spi"><img src="img/ph/p-choi.jpg" alt="최재영 인물사진" loading="lazy" decoding="async"></div><figcaption>사진. 임소영</figcaption></figure>
 <h2 class="kp">인물 소개</h2>
 <p>최재영은 중학생 시절부터 힙합 음악을 좋아해 가사를 쓰고 녹음했다고 한다. 고등학교 때 여러 차례 공연을 하면서 무대에서 음악을 들려주는 것 이상의 무언가를 만들어보고 싶다는 생각이 들었다고 한다. 방송국과 평창 감자꽃스튜디오에서의 현장 경험은 기획과 지역문화에 관심을 가지는 계기 가운데 하나였다.</p>
@@ -1246,7 +1268,7 @@ body{background:#EDEDEF!important}
 </section>
 <section class="chop" id="process" aria-label="03 대화가 기록이 되기까지"><div class="bookw chb">
 <div class="pg l blank full"><div class="rh"></div><div class="pc"></div><div class="fo" data-fo></div></div>
-<div class="pg r full op"><div class="rh"></div><div class="pc"><section class="opn"><div class="on">03</div><div class="ot"><h1>대화가 기록이 되기까지</h1><p>2026. 07 — 11</p></div></section></div><div class="fo" data-fo></div></div>
+<div class="pg r full op"><div class="rh"></div><div class="pc"><section class="opn"><div class="on">03</div><div class="ot"><h1>대화가<br>기록이<br>되기까지</h1><p class="opd">2026.07<br>-11</p></div></section></div><div class="fo" data-fo></div></div>
 </div></section>
 <section class="bk" id="ch3" data-run="03 대화가 기록이 되기까지" aria-label="대화가 기록이 되기까지">
 <div class="bookw"><div class="railw"><div class="rail" tabindex="0" role="region" aria-label="대화가 기록이 되기까지, 옆으로 넘겨 읽기"></div><p class="ldg">책을 펼치는 중…</p></div>
