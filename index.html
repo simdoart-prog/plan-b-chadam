@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>플랜비에서 차담 : 대화가 기록이 되기까지</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500&text=%E8%8C%B6%E8%AB%87%E6%9C%88&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/Pretendard-subset.woff2" as="font" type="font/woff2" crossorigin>
+<script>(()=>{const W=document.documentElement.clientWidth,H=innerHeight;if(W>=760&&W>H*.9)document.documentElement.classList.add("two")})()</script>
+<style>
+/* VOICE  조용한 디지털 출판물. 웹은 전시장, 장마다 한 권의 작은 책
+   IDEA   차담 = 맞닿는 물방울. 표지의 흰 원이 말을 담고, 여섯 원은 인터뷰를 나눈 짝을 따른다
+   PICTURE 연회색 종이 위 흰 물방울(표지), 장마다 옆으로 넘기는 흰 지면의 띠
+   COLOUR 연회색 바탕 · 퍼플(라벨·선·링크) · 핑크(제목·번호·강조) · 먹색 본문, 흰 지면
+   TYPE   Pretendard, 인터뷰 문답과 표지 음절은 Arita Buri, 茶談은 Noto Serif KR
+   LAYOUT 표지 → 서론·목차 → 01 · 02(여섯 권) · 03 띠 → 크레디트 */
+@font-face{font-family:"Pretendard";font-style:normal;font-weight:45 920;font-display:swap;src:url("fonts/Pretendard-subset.woff2") format("woff2-variations"),url("fonts/Pretendard-subset.woff2") format("woff2")}
+@font-face{font-family:"Arita Buri";font-style:normal;font-weight:300 500;font-display:swap;src:url("fonts/AritaBuri-Medium-subset.woff2") format("woff2")}
+@font-face{font-family:"Arita Buri";font-style:normal;font-weight:600 800;font-display:swap;src:url("fonts/AritaBuri-SemiBold-subset.woff2") format("woff2")}
+:root{color-scheme:light;--bg:#e2e2df;--ink:#1b1b1f;--mute:#5a5a63;--ol:#6430c9;--pk:#c8197a;--rule:#c4c4c1;--paper:#fff;--prule:#e7e6ec;--ph:#eeeef1;--tint:#f4f1fb;--lav:#ece6fa;--cols:1;--pw:520px;--pgh:735px;--fs:14px}
+.two{--cols:2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--bg) url("img/grain.png");color:var(--ink);font:17px/1.75 "Pretendard",-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{color:var(--pk)}
+a:focus-visible,button:focus-visible,.rail:focus-visible{outline:2px solid var(--pk);outline-offset:3px}
+.in{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* 01 표지 */
+.hero{position:relative;height:100svh;min-height:540px;max-height:1240px;padding:clamp(8px,1.5vw,20px)}
+.hz{display:block;width:100%;height:100%}
+.hz.po{display:none}
+@media (max-aspect-ratio:9/10){.hz.ls{display:none}.hz.po{display:block}}
+.hz text{font-family:"Pretendard",sans-serif;fill:var(--ink)}
+.hz .ser{font-family:"Arita Buri","Noto Serif KR",serif;font-weight:600}
+.hz .han{font-family:"Noto Serif KR",serif;font-weight:500}
+.hz .pu{fill:var(--ol)}
+.hz .pk{fill:var(--pk)}
+.hz .ink{fill:var(--ink)}
+.hz .big{font-weight:500;letter-spacing:-.02em}
+.hz .wt{font-family:"Arita Buri",serif;font-weight:500;fill:#3a3a42}
+.hz .wo{stroke:var(--ol);transition:stroke .2s}
+.hz .wg:hover .wo{stroke:var(--pk)}
+.hz .win,.hz .wl,.hz .hlink{cursor:pointer}
+.hz .wl text{fill:var(--ol);font-weight:500}
+.hz .wl:hover text,.hz .wg:hover .wl text{fill:var(--pk)}
+.hz .hlink:hover text{fill:var(--pk)}
+
+/* 02 서론과 목차 */
+.ic{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);padding-block:clamp(36px,6vw,80px);border-top:1px solid var(--ol)}
+.ic h2{margin-bottom:16px;font-size:15px;font-weight:600;color:var(--ol)}
+.ic h2 span{font-weight:400;font-style:italic}
+.intro p{max-width:34em;margin-bottom:.9em}
+.meta{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 18px;margin:28px 0 0;padding-top:16px;border-top:1px solid var(--rule);font-size:15px}
+.meta dt{color:var(--ol)}
+.meta dd{margin:0}
+.toc,.toc ol{margin:0;padding:0;list-style:none}
+.toc>li{border-bottom:1px solid var(--rule)}
+.toc>li:first-child{border-top:1px solid var(--ol)}
+.toc a{display:flex;align-items:baseline;gap:12px;min-height:44px;padding:9px 0;text-decoration:none;color:var(--ol)}
+.toc a .n{flex:none;min-width:1.6em;color:var(--pk);font-variant-numeric:tabular-nums}
+.toc a .t{text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--ol) 35%,transparent)}
+.toc a:hover .t{text-decoration-color:currentColor}
+.toc ol a{min-height:36px;padding:4px 0 4px 2.3em;font-size:15.5px}
+.toc ol a small{font-size:13.5px;color:var(--mute)}
+.toc ol{padding-bottom:8px}
+
+/* 03 장마다 한 권 */
+.chs{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;padding-block:clamp(40px,6vw,72px) 0;border-top:1px solid var(--ol)}
+.chs .no{font-size:clamp(44px,6vw,76px);font-weight:500;line-height:1;color:var(--pk);letter-spacing:-.03em}
+.chs h2{font-size:clamp(26px,3.2vw,40px);font-weight:600;letter-spacing:-.03em}
+.chs p{flex:0 0 100%;margin-top:6px;color:var(--mute);font-size:15.5px}
+.ring{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:clamp(16px,3vw,40px);margin:clamp(24px,4vw,44px) auto 0}
+.ring figure{margin:0;text-align:center}
+.ring svg{display:block;height:clamp(120px,15vw,170px);width:auto;margin:0 auto}
+.ring figcaption{margin-top:6px;font-size:13.5px;color:var(--ol)}
+.ring a text{fill:var(--ink);font-family:"Pretendard",sans-serif}
+.ring a .k{fill:var(--pk)}
+.ring .wo{stroke:var(--ol);transition:stroke .2s}
+.ring a:hover text{fill:var(--pk)}
+.ring g:hover .wo{stroke:var(--pk)}
+.bk{padding-block:clamp(30px,4vw,52px) clamp(18px,3vw,36px)}
+.bk+.bk,.chs+.bk{border-top:1px solid var(--rule)}
+.bkh,.bkf{width:calc(var(--pw) * var(--cols));max-width:calc(100vw - 32px);margin-inline:auto}
+.bkh{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin-bottom:14px}
+.bkn{color:var(--pk);font-weight:600;font-variant-numeric:tabular-nums}
+.bkt{font-size:clamp(20px,2.3vw,28px);font-weight:600;letter-spacing:-.02em}
+.bks{font-size:14px;color:var(--mute)}
+.bkc{margin-left:auto;font-size:14px;color:var(--ol);font-variant-numeric:tabular-nums}
+.railw{position:relative;width:calc(var(--pw) * var(--cols));height:var(--pgh);margin-inline:auto;background:var(--paper);box-shadow:0 16px 34px -16px rgba(40,26,70,.32)}
+.rail{display:flex;width:100%;height:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail .pg{flex:none;scroll-snap-align:start;scroll-snap-stop:always}
+.two .rail .pg:nth-child(even){scroll-snap-align:none}
+.two .rail .pg.l{box-shadow:inset -14px 0 18px -16px rgba(40,26,70,.3)}
+.two .rail .pg.r{box-shadow:inset 14px 0 18px -16px rgba(40,26,70,.3)}
+.ldg{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:var(--mute);font-size:14px;pointer-events:none}
+.ldg[hidden]{display:none}
+.bkf{display:flex;align-items:center;gap:14px;margin-top:14px}
+.nv{flex:none;display:grid;place-items:center;width:46px;height:46px;padding:0;border:1px solid var(--ol);border-radius:50%;background:var(--paper);color:var(--ol);font:inherit;font-size:18px;line-height:1;cursor:pointer;transition:border-color .2s,color .2s}
+.nv:hover{border-color:var(--pk);color:var(--pk)}
+.nv:disabled{opacity:.35;cursor:default}
+.nv:disabled:hover{border-color:var(--ol);color:var(--ol)}
+.bkp{position:relative;flex:1;height:2px;background:color-mix(in srgb,var(--ol) 20%,transparent)}
+.bkp i{position:absolute;left:0;top:0;height:100%;width:0;background:var(--pk);transition:width .3s}
+.hint{font-size:13px;color:var(--mute);white-space:nowrap}
+
+/* 지면 */
+.pg{position:relative;display:flex;flex-direction:column;width:var(--pw);height:var(--pgh);padding:calc(var(--fs)*2.6) calc(var(--fs)*2.5) calc(var(--fs)*1.9);background:var(--paper);color:var(--ink);font-size:var(--fs);line-height:1.78;overflow:hidden}
+.pg .rh{flex:none;height:2.2em;font-size:.66em;color:var(--mute)}
+.pg .pc{flex:1;min-height:0;overflow:hidden;display:flow-root}
+.pg .fo{flex:none;padding-top:.9em;font-size:.7em;color:var(--mute);font-variant-numeric:tabular-nums}
+.pg.r .rh,.pg.r .fo{text-align:right}
+.pg.full .rh,.pg.blank .rh,.pg.blank .fo{visibility:hidden}
+.pc>:first-child{margin-top:0!important}
+.pc>p{margin:0 0 .72em}
+.pc>h2{margin:1.7em 0 .8em;font-size:1.32em;line-height:1.4}
+.pc>h3{margin:1.4em 0 .55em;font-size:1.05em;line-height:1.5}
+.pc>h3 .n{color:var(--ol)}
+.pc>.pjt{margin:1.6em 0 .1em;font-size:1.1em}
+.pjm{margin:0 0 .7em;font-size:.8em;color:var(--mute)}
+.fig2{display:grid;grid-template-columns:1fr 1fr;gap:.5em;margin:.2em 0 .9em}
+.fig2 div,.pt,.mo .ph,.mph{display:grid;place-items:center;background:var(--ph);color:var(--mute);font-size:.72em;text-align:center}
+.fig2 div{aspect-ratio:4/3}
+.role{margin:.2em 0 .9em;padding:.65em .95em;background:var(--tint);font-size:.9em}
+.role b{display:block;font-size:.85em;font-weight:600;color:var(--ol)}
+.ln{display:grid;grid-template-columns:4.1em minmax(0,1fr);gap:.9em;margin-bottom:.55em}
+.ln .sp{padding-top:.18em;font-size:.84em;font-weight:600}
+.ln.mi .sp{color:var(--ol)}
+.ln.c .sp{visibility:hidden}
+.fn{margin-top:1.2em!important;font-size:.76em!important;color:var(--mute)}
+.q{margin:1.2em 0!important;font-size:1.14em;font-weight:600}
+.sign{margin-top:1.8em!important;text-align:right!important;color:var(--mute)}
+.recp{padding-left:1em;border-left:2px solid var(--ol)}
+
+/* 전면 지면 */
+.fp{display:flex;flex-direction:column;height:100%}
+.fp h1{font-weight:500;letter-spacing:-.03em}
+.opener .no{font-size:3.2em;font-weight:500;line-height:1;color:var(--ol)}
+.opener h1{margin-top:.35em;font-size:2em;line-height:1.3}
+.opener .sb{margin-top:.6em;color:var(--mute)}
+.opener ol{margin:auto 0 0;padding:0;list-style:none;font-size:.9em}
+.opener li{display:flex;justify-content:space-between;gap:1em;padding:.38em 0;border-top:1px solid var(--prule)}
+.opener li span:last-child{flex:none;color:var(--mute);font-variant-numeric:tabular-nums}
+.opener li small{display:block;font-size:.84em;color:var(--mute)}
+.person .lb{font-size:.78em;color:var(--ol)}
+.person h1{margin-top:.25em;font-size:2.6em;line-height:1.1}
+.person .st{margin:.35em 0 1.1em;font-size:1.02em}
+.person .pt{flex:1}
+.person .cap{margin-top:.45em;font-size:.7em;color:var(--mute)}
+.credit h1{margin-bottom:1.2em;font-size:1.5em}
+.credit dl{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:.2em 1em;margin:0;font-size:.9em}
+.credit dt{color:var(--mute)}
+.credit dd{margin:0 0 .7em}
+.credit .fnn{margin-top:auto;font-size:.76em;color:var(--mute)}
+
+/* 지면 속 그래픽 */
+.gx{margin:.2em 0 1.1em;padding:.8em 0 .9em;border-top:1px solid var(--prule);border-bottom:1px solid var(--prule)}
+.gx p{text-align:left}
+.gxl,.cp .lab{margin-bottom:.55em;font-size:.76em;color:var(--ol)}
+.tlg{padding-top:.7em;font-size:.74em;color:var(--ol)}
+.tlg:first-child{padding-top:0}
+.tl .row{display:grid;grid-template-columns:7.4em minmax(0,1fr);gap:.6em;align-items:center;padding:.4em 0;border-bottom:1px solid var(--prule)}
+.tl .nm{font-size:.78em;line-height:1.35}
+.tl .nm small{display:block;font-size:.85em;color:var(--mute)}
+.trk{position:relative;height:2.1em!important}
+.trk span{position:absolute;top:50%;transform:translateY(-50%)}
+.bar{height:.6em;background:var(--ol)}
+.bar.faint{background:color-mix(in srgb,var(--ol) 35%,transparent)}
+.dash{height:0;border-top:2px dashed var(--ol)}
+.thin{height:0;border-top:1px solid var(--ol)}
+.dot{width:.72em;height:.72em;margin-left:-.36em;border-radius:50%;background:var(--ol);box-shadow:0 0 0 .2em var(--paper)}
+.trk .tag{top:auto;bottom:-.5em;transform:none;font-size:.6em;color:var(--ol);white-space:nowrap}
+.axis{display:grid;grid-template-columns:7.4em minmax(0,1fr);gap:.6em;padding-top:.3em}
+.axis>span:first-child{visibility:hidden}
+.ticks{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.ticks i{padding-left:.25em;border-left:1px solid var(--prule);font-size:.58em;font-style:normal;color:var(--mute)}
+.ticks i:nth-child(even){visibility:hidden}
+.tlnote{margin-top:.6em;font-size:.7em;color:var(--mute)}
+.mx{display:grid;gap:.45em}
+.mxh{display:none}
+.mxr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3em;padding-top:.45em;border-top:1px solid var(--prule)}
+.mxr .nm{grid-column:1/-1;font-size:.8em;font-weight:600}
+.mxr .nm small{margin-left:.5em;font-weight:400;color:var(--mute)}
+.mxr i{padding:.45em .55em;border:1px solid var(--prule);font-size:.64em;font-style:normal;line-height:1.4}
+.mxr i::before{content:attr(data-l);display:block;font-size:.88em;opacity:.7}
+.mxr i:empty{display:none}
+.mxr i.f{background:var(--ol);border-color:var(--ol);color:var(--paper)}
+.mxr i.p{background:var(--lav);border-color:color-mix(in srgb,var(--ol) 40%,transparent)}
+.mxr i.o{border-color:var(--ol)}
+.mxr i.d{border:2px dashed var(--ol);color:var(--ol)}
+.mxlg{display:flex;flex-wrap:wrap;gap:.2em 1.2em;margin-top:.7em;font-size:.64em;color:var(--mute)}
+.mxlg span::before{content:"";display:inline-block;width:1em;height:1em;margin-right:.4em;vertical-align:-.15em;border:1px solid var(--ol)}
+.mxlg .f::before{background:var(--ol)}
+.mxlg .p::before{background:var(--lav)}
+.mxlg .d::before{border:2px dashed var(--ol)}
+.df{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1em;align-items:center}
+.dots{display:grid;grid-template-columns:repeat(17,minmax(0,1fr));gap:.17em}
+.dots i{aspect-ratio:1/1;border-radius:50%;background:color-mix(in srgb,var(--ol) 28%,transparent)}
+.dots i.me{background:var(--ol);box-shadow:0 0 0 .14em var(--paper),0 0 0 .26em var(--ol)}
+.dfc{margin-top:.6em;font-size:.6em;color:var(--mute)}
+.num{font-size:2.5em;font-weight:600;line-height:1;color:var(--ol)}
+.num small{margin-left:.1em;font-size:.38em}
+.numc{margin:.4em 0 .8em;font-size:.68em;color:var(--mute)}
+.steps{margin:0;padding:0;list-style:none;border-top:1px solid var(--ink);font-size:.72em}
+.steps li{display:flex;gap:.6em;align-items:center;padding:.35em 0;border-bottom:1px solid var(--prule)}
+.steps li::before{content:"";flex:none;width:.5em;height:.5em;margin:0 .2em;border-radius:50%;background:color-mix(in srgb,var(--ol) 40%,transparent)}
+.steps li:nth-child(2)::before{width:.7em;height:.7em;margin:0 .1em}
+.steps li:last-child::before{width:.9em;height:.9em;margin:0;background:var(--ol)}
+.steps li:last-child{font-weight:600;color:var(--ol)}
+.cp h3{margin:.15em 0 .3em;font-size:1.25em}
+.cpd{margin-bottom:.8em;font-size:.76em;color:var(--mute)}
+.cpr{display:grid;grid-template-columns:1fr 1fr;gap:.7em}
+.sw{position:relative;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:16/9;padding:.5em .6em;overflow:hidden;color:#fff;font-size:.6em;line-height:1.35}
+.sw .sys{white-space:nowrap}
+.sw.rgb{background:#7b3ff2}
+.sw.cmyk{background:radial-gradient(rgba(255,255,255,.13) 1.1px,transparent 1.6px) 0 0/5px 5px,#6f52a3}
+.sw.obj{background:var(--ph);color:var(--ink)}
+.sw.obj svg{position:absolute;top:6%;left:34%;width:32%;height:68%}
+.sw.spc{justify-content:space-between;background:#6f52a3}
+.sw.spc .gl{display:flex;align-items:baseline;gap:.5em;line-height:1}
+.sw.spc .gl span:nth-child(1){font-size:3.2em!important}
+.sw.spc .gl span:nth-child(2){font-size:1.8em!important}
+.sw.spc .gl span:nth-child(3){font-size:1em!important}
+.cpc b{display:block;margin:.35em 0 .05em;font-size:.74em;font-weight:600}
+.cpc p{font-size:.64em;line-height:1.5;color:var(--mute)}
+.cpn{margin-top:.6em;font-size:.6em;color:var(--mute)}
+
+
+/* 04 크레디트 */
+.cr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,5vw,72px);padding-block:clamp(36px,6vw,72px)}
+.cr h2{font-size:15px;font-weight:600}
+.cr dl{display:grid;grid-template-columns:8em minmax(0,1fr);gap:4px 20px;margin:0;font-size:15.5px}
+.cr dt{color:var(--mute)}
+.cr dd{margin:0 0 8px}
+.cr .fnn{grid-column:2;margin-top:12px;font-size:14px;color:var(--mute)}
+
+
+/* chapter 3 months */
+.opener .lede{margin-top:1.3em;font-size:.92em;line-height:1.75}
+.mh{display:flex;align-items:baseline;gap:.55em;margin:2em 0 .8em;padding-top:.9em;border-top:1px solid var(--prule)}
+.mh .m{font-size:1.7em;font-weight:600;line-height:1;color:var(--pk);font-variant-numeric:tabular-nums}
+.mh h3{font-size:1.15em}
+.mph{aspect-ratio:2/1;margin:0 0 1.1em}
+
+.cr{border-top:1px solid var(--ol)}
+.cr h2,.cr h2 span{color:var(--ol)}
+.cr dt{color:var(--ol)}
+
+@media(max-width:760px){
+.ic,.cr{grid-template-columns:minmax(0,1fr)}
+.cr .fnn{grid-column:1}
+.hint{display:none}
+}
+@media(prefers-reduced-motion:reduce){.bkp i{transition:none}}
+
+/* 지면 속 색 */
+.pg .rh{color:var(--ol)}
+.opener .no,.num{color:var(--pk)}
+.pc>h2{color:var(--pk)}
+.pc>h3 .n{color:var(--ol)}
+.ln{font-family:"Arita Buri","Noto Serif KR",serif;line-height:1.85}
+.ln .sp{color:var(--ol)}
+.ln.mi .sp{color:var(--pk)}
+.dots i.me{background:var(--pk);box-shadow:0 0 0 .14em var(--paper),0 0 0 .26em var(--pk)}
+.steps li:last-child{color:var(--pk)}
+.steps li:last-child::before{background:var(--pk)}
+.pg.l .rh,.pg.l .fo{text-align:left}
+.pg.r .rh,.pg.r .fo{text-align:right}
+.pg.blank .rh,.pg.blank .fo,.pg.full .rh{visibility:hidden}
+
+/* ===== 전체 화면 책 (샘플) =====
+   화면 전체가 펼친 책: 왼쪽 절반 = 왼쪽 쪽, 오른쪽 절반 = 오른쪽 쪽.
+   가운데 책등 그림자는 화면에 고정되어 표지와 모든 장 위로 지나간다. */
+html{scroll-snap-type:y proximity;scroll-padding-top:0}
+.hero,.bk{scroll-snap-align:start}
+.hero{height:var(--pgh,100svh);min-height:0;max-height:none}
+.bk{position:relative;height:var(--pgh);padding:0;border-top:0!important}
+.bk+.bk{border-top:0}
+.railw{width:calc(var(--pw) * var(--cols));max-width:none;height:100%;background:none;box-shadow:none}
+.rail .pg{background:none}
+.two .rail .pg.l,.two .rail .pg.r{box-shadow:none}
+.pg{padding:calc(var(--fs)*3.2) max(calc(var(--fs)*2.6),calc(var(--pw)*.09)) calc(var(--fs)*4.4)}
+.pg .fo{padding-top:.6em}
+.fig2 div,.pt,.mph{background:rgba(255,255,255,.55)}
+.role{background:rgba(255,255,255,.6)}
+
+.spine{position:fixed;top:0;bottom:0;left:50%;z-index:6;width:56px;margin-left:-28px;pointer-events:none;
+  background:linear-gradient(90deg,rgba(52,34,86,0) 0%,rgba(52,34,86,.07) 30%,rgba(52,34,86,.22) 47%,rgba(30,20,50,.32) 50%,rgba(52,34,86,.22) 53%,rgba(52,34,86,.07) 70%,rgba(52,34,86,0) 100%)}
+html:not(.two) .spine{display:none}
+
+.pill{position:absolute;left:50%;bottom:calc(var(--fs)*1.3);z-index:7;display:flex;align-items:center;gap:10px;transform:translateX(-50%);padding:4px;border:1px solid var(--ol);border-radius:999px;background:rgba(255,255,255,.92);font-size:13.5px;white-space:nowrap}
+.pill .nv{width:34px;height:34px;border:0;background:none;font-size:16px}
+.pill .pn{display:flex;gap:8px;align-items:baseline;padding-inline:2px}
+.pill .pn b{font-weight:600;color:var(--ink)}
+.pill .bkc{margin:0;font-size:13px}
+.bk .bkp{position:absolute;left:0;right:0;bottom:0;z-index:7;height:3px}
+
+.opt{position:fixed;top:12px;right:12px;z-index:8;padding:6px 12px;border:1px solid var(--ol);border-radius:999px;background:rgba(255,255,255,.92);color:var(--ol);font:inherit;font-size:13px;cursor:pointer}
+.opt:hover{color:var(--pk);border-color:var(--pk)}
+
+/* 온퍼블리싱식 색 나누기: 왼쪽 쪽은 퍼플, 오른쪽 쪽은 핑크 */
+.split .rail .pg.l,.split .rail .pg.l *{color:var(--ol)!important}
+.split .rail .pg.r,.split .rail .pg.r *{color:var(--pk)!important}
+.split .rail .pg.l .role,.split .rail .pg.r .role{background:none;border:1px solid currentColor}
+
+@media(max-width:759px){
+.pg{padding:calc(var(--fs)*2.4) calc(var(--fs)*1.6) calc(var(--fs)*4.6)}
+.pill{bottom:calc(var(--fs)*1.2)}
+}
+
+/* 위아래 펼침면 분할: 화면 한 장 = 종이 한 장, 사이에 틈과 종이 가장자리 그림자 */
+body{background:#c9c9c6}
+.hero,.bk{background:var(--bg) url("img/grain.png");box-shadow:0 -1px 0 rgba(255,255,255,.55) inset,0 14px 26px -12px rgba(40,26,70,.38),0 -6px 18px -12px rgba(40,26,70,.22)}
+.hero,.bk{margin-bottom:22px}
+main>.bk:last-child{margin-bottom:0}
+.hero{position:relative;z-index:2}
+.bk{z-index:1}
+
+/* 내지는 흰 종이 */
+.bk{background:var(--paper)}
+.fig2 div,.pt,.mph{background:var(--ph)}
+.role{background:var(--tint)}
+
+/* 진행 막대 굵게 */
+.bk .bkp{height:7px;background:color-mix(in srgb,var(--ol) 16%,var(--paper))}
+
+/* 표지 펼침면: 왼쪽 쪽 = 여섯 사람의 원, 오른쪽 쪽 = 글자 제목 (온퍼블리싱식 오른쪽 표지) */
+.hero.cover2{display:flex;flex-direction:column;height:auto;padding:0;background:none;box-shadow:none}
+.cv{position:relative;height:100svh;background:var(--bg) url("img/grain.png");--cw:100vw}
+.cv-r{order:-1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:calc(var(--cw)*.075) calc(var(--cw)*.07) calc(var(--cw)*.07)}
+.cv-l{padding:3% 2%}
+.cover2 .cv{margin-bottom:22px;box-shadow:0 14px 26px -12px rgba(40,26,70,.38),0 -6px 18px -12px rgba(40,26,70,.22)}
+.cover2 .hz{display:block}
+.c-top{font-size:max(13px,calc(var(--cw)*.022));line-height:1.6;color:var(--ol)}
+.c-t{display:flex;flex-direction:column;align-items:center;margin-top:auto;font-size:min(calc(var(--cw)*.17),13svh);font-weight:600;line-height:1.08;letter-spacing:-.05em;color:var(--pk)}
+.c-b{display:flex;align-items:flex-start}
+.c-t .hj{margin:.12em 0 0 .08em;font-family:"Noto Serif KR",serif;font-size:.3em;font-weight:500;letter-spacing:0;line-height:1;color:var(--pk)}
+.c-s{margin-top:.5em;font-size:min(calc(var(--cw)*.056),4.4svh);font-weight:500;letter-spacing:-.03em;color:var(--pk)}
+.c-by{margin-top:auto;font-size:max(13px,calc(var(--cw)*.02));line-height:1.6;color:var(--pk)}
+@media (min-width:760px) and (min-aspect-ratio:9/10){
+.hero.cover2{display:grid;grid-template-columns:1fr 1fr;height:100svh;margin-bottom:22px;box-shadow:0 14px 26px -12px rgba(40,26,70,.38)}
+.cover2 .cv{margin:0;box-shadow:none;--cw:50vw}
+.cv-r{order:0}
+}
+
+/* 둘째 펼침면: 왼쪽 쪽은 비우고 오른쪽 쪽에 목차 (온퍼블리싱식) */
+.toc2{position:relative;display:grid;grid-template-columns:minmax(0,1fr);height:var(--pgh,100svh);margin-bottom:22px;background:var(--paper);scroll-snap-align:start;
+  box-shadow:0 14px 26px -12px rgba(40,26,70,.38),0 -6px 18px -12px rgba(40,26,70,.22)}
+.tp{--cw:100vw}
+.tp-l{display:none}
+.tp-r{display:flex;flex-direction:column;padding:calc(var(--cw)*.1) calc(var(--cw)*.085) calc(var(--cw)*.08)}
+/* 표지 세로 제목(viewBox 1600×1000 안의 19)과 같은 실제 크기 */
+.toc2{--cvf:max(14px,calc(19 * min((100vw - 2*clamp(8px,1.5vw,20px)) / 1600, (100svh - 2*clamp(8px,1.5vw,20px)) / 1000)))}
+.t2h{font-size:var(--cvf);font-weight:600;line-height:1.5;letter-spacing:-.01em;color:var(--pk)}
+.t2h .hj{margin-left:.25em;font-family:"Noto Serif KR",serif;font-size:1em;font-weight:500;letter-spacing:0;vertical-align:baseline}
+.t2s{margin-top:.1em;font-size:var(--cvf);font-weight:500;color:var(--pk)}
+.t2,.t2 ol{margin:0;padding:0;list-style:none}
+.t2{margin-top:2.4em;font-size:max(14px,min(calc(var(--cw)*.025),2.15svh))}
+.t2 a,.t2 .x{display:flex;align-items:baseline;gap:.9em;padding:.18em 0;line-height:1.45;text-decoration:none;color:var(--ink);transition:color .2s}
+.t2 .n{flex:none;min-width:1.6em;color:inherit;font-variant-numeric:tabular-nums}
+.t2 a .t{text-decoration:none}
+.t2 a:hover,.t2 .x:hover{color:var(--pk)}
+.t2 ol{padding:0 0 .2em 2.5em;font-size:.9em}
+.t2 ol a,.t2 ol .x{gap:.5em;padding:.08em 0}
+@media (min-width:760px) and (min-aspect-ratio:9/10){
+.toc2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tp{--cw:50vw}
+.tp-l{display:block}
+}
+
+/* 사람마다의 표식 */
+@font-face{font-family:"PB Marks";font-style:normal;font-weight:400;font-display:block;src:url("fonts/marks.woff2") format("woff2")}
+.mk{font-family:"PB Marks",sans-serif;font-style:normal;font-weight:400;color:var(--pk);font-variant-emoji:text}
+.t2 ol .mk{flex:none;width:1.2em;text-align:center;color:inherit}
+.pmk{margin-bottom:.25em;font-size:2.6em;line-height:1}
+
+/* 프로젝트 이미지 전용 쪽: 펼침면 전체(또는 한 쪽 전체), 캡션은 사진 오른쪽 아래 */
+.pg.bleed{padding:0}
+.pg.bleed .rh,.pg.bleed .fo{display:none}
+.pg.bleed .pc{height:100%}
+figure.sp{position:relative;width:100%;height:100%;margin:0;overflow:hidden}
+.sp .spi{position:absolute;top:0;bottom:0;left:0;width:100%;display:grid;place-items:center;background:var(--ph);color:var(--mute);font-size:.8em}
+.sp.h-l .spi{width:200%}
+.sp.h-r .spi{width:200%;left:-100%}
+.sp figcaption{position:absolute;right:calc(var(--fs)*1.8);bottom:calc(var(--fs)*4.8);max-width:60%;font-size:.74em;line-height:1.5;text-align:right;color:var(--ink)}
+.sp.h-l figcaption{display:none}
+
+/* 문답: 이름 없이 질문(명조, 들여 씀)과 답(프리텐다드, 온폭)을 배치로 나눔 */
+.ln{display:block;margin-bottom:.7em;font-family:"Pretendard",sans-serif;line-height:1.78}
+.ln .sp{display:none}
+.ln:not(.mi){margin-top:1.5em;padding-left:2.6em;font-family:"Arita Buri","Noto Serif KR",serif;line-height:1.8}
+.ln:not(.mi).c,.ln.mi{margin-top:0}
+.pc>h3+.ln:not(.mi){margin-top:.6em}
+
+/* 인물 첫 펼침: 왼쪽 쪽 전체 인물사진, 오른쪽 쪽 위에 인물 표기 */
+.phd{margin:0 0 2.2em}
+.phd .lb{font-size:.78em;color:var(--ol)}
+.phd h1{margin-top:.2em;font-size:2.4em;font-weight:500;line-height:1.1;letter-spacing:-.03em}
+.phd .st{margin-top:.35em;font-size:1.02em}
+.phd+h2{margin-top:0!important}
+
+/* ===== 책 크기 고정: 한 쪽 최대 700px(펼침면 1400px), A판 비율. 화면은 책상, 책은 가운데 ===== */
+body{background:#d3d3d0}
+.hero,.toc2,.bk{display:grid;place-items:center;height:100svh;margin:0;padding:0;background:none;box-shadow:none;scroll-snap-align:start}
+.bookw{position:relative;width:calc(var(--pw) * var(--cols));height:var(--pgh);overflow:hidden;box-shadow:0 18px 40px -18px rgba(40,26,70,.45),0 2px 6px rgba(40,26,70,.08)}
+html:not(.two) .bookw{width:100%;height:100%;box-shadow:none}
+.two .bookw::after{content:"";position:absolute;top:0;bottom:0;left:50%;z-index:6;width:48px;margin-left:-24px;pointer-events:none;
+  background:linear-gradient(90deg,rgba(52,34,86,0),rgba(52,34,86,.06) 30%,rgba(30,20,50,.24) 50%,rgba(52,34,86,.06) 70%,rgba(52,34,86,0))}
+.cov{background:var(--bg) url("img/grain.png")}
+.cov .hz{width:100%;height:100%}
+.bk .bookw{background:var(--paper)}
+.bk .railw{width:100%;height:100%;box-shadow:none}
+.bk .pill{bottom:calc(var(--fs)*1.2)}
+.t2b{display:grid;grid-template-columns:minmax(0,1fr);background:var(--paper)}
+.two .t2b{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tp{--cw:var(--pw)}
+.toc2{--cvf:max(14px,min(calc(var(--pw) * var(--cols) * 19 / 1600),calc(var(--pgh) * 19 / 1000)))}
+.spine{display:none}
+
+/* ===== 글자 크기 정돈: 본문 1, 장 제목 1.5, 작은 글 .8 — 위계는 굵기·색·여백으로 ===== */
+.pc>h2{margin:2.4em 0 1em!important;font-size:1em;font-weight:600;line-height:1.6}
+.pc>h3,.pc>.pjt{margin:1.9em 0 .4em;font-size:1em;font-weight:600;line-height:1.6}
+.pjm{margin:0 0 .9em;font-size:.8em}
+.role{font-size:1em}
+.role b{font-size:.8em}
+.fn{font-size:.8em!important}
+.pg .rh{font-size:.8em;height:2.6em}
+.gx{font-size:.8em}
+.gx .gxl{font-size:1em}
+.sp figcaption{font-size:.8em}
+.mh .m,.mh h3{font-size:1em}
+
+/* 쪽 번호: 세 자리, 고정폭 */
+.pg .fo{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.78em;color:var(--ink)}
+
+/* ===== 장이 넘어갈 때: 오른쪽 쪽 위에 번호와 제목, 바깥 가장자리 가운데에 쪽 번호와 가로선 ===== */
+.opn{display:grid;grid-template-columns:22% 22% minmax(0,1fr);align-content:start;height:auto}
+.opn .on{grid-column:2;font-size:1.5em;line-height:1.3;color:var(--pk)}
+.opn .ot{grid-column:3}
+.opn h1,.opn p{margin:0;font-size:1.5em;font-weight:400;line-height:1.3;letter-spacing:-.01em}
+.opn p{margin-top:.15em;color:var(--mute)}
+.pg.op .fo,.pg.blank .fo{position:absolute;top:50%;left:0;right:0;display:flex;align-items:center;gap:.7em;padding:0 .9em;transform:translateY(-50%);visibility:visible}
+.pg.l.op .fo::after,.pg.l.blank .fo::after{content:"";flex:1;height:1px;background:#8a8a90}
+.pg.r.op .fo::before,.pg.r.blank .fo::before{content:"";flex:1;height:1px;background:#8a8a90}
+.pg.r.op .fo,.pg.r.blank .fo{justify-content:flex-end}
+html:not(.two) .pg.op .fo{position:static;transform:none;margin-top:auto}
+.toc2{grid-template-columns:minmax(0,1fr)!important}
+.t2 ol{font-size:1em}
+
+/* 장 넘김 펼침면(02 여섯 사람과의 차담): 왼쪽 쪽은 비우고 오른쪽 쪽 위에 번호와 장 제목 */
+.chop{display:grid;place-items:center;height:100svh;scroll-snap-align:start}
+.chb{display:grid;grid-template-columns:minmax(0,1fr);background:var(--paper)}
+.two .chb{grid-template-columns:repeat(2,minmax(0,1fr))}
+html:not(.two) .chb .pg.l{display:none}
+
+/* 목차: 제목과 항목 글자 크기 통일, 이름 앞 표식은 뺌 (댓글 반영) */
+.toc2 .t2,.toc2 .t2h,.toc2 .t2s{font-size:var(--cvf)}
+.t2 ol{font-size:1em}
+.t2 ol .mk{display:none}
+
+/* ===== 온퍼블리싱식: 흰 화면 전체가 펼침면, 사진만 최대 크기 고정 ===== */
+:root{--im:780px}                       /* 사진 한 쪽 최대 너비 (펼침면 1560px) */
+body{background:var(--paper)}
+.hero,.toc2,.chop,.bk{width:100%;height:100svh;margin:0;background:var(--paper);box-shadow:none}
+.toc2,.chop,.bk{border-top:1px solid #e3e3e6}
+.bookw{width:100%!important;height:100%!important;box-shadow:none!important}
+.chb,.t2b,.bk .bookw{background:var(--paper)}
+.two .bookw::after{width:40px;margin-left:-20px;
+  background:linear-gradient(90deg,rgba(30,20,50,0),rgba(30,20,50,.10) 35%,rgba(20,12,36,.42) 50%,rgba(30,20,50,.10) 65%,rgba(30,20,50,0))}
+
+/* 표지: 종이 질감 포스터는 최대 1560px, 나머지는 흰 화면 */
+.hero .bookw.cov{background:var(--paper)}
+.hero .cov .hz{width:min(100%,calc(var(--im)*2));margin-inline:auto;background:var(--bg) url("img/grain.png")}
+html:not(.two) .hero .cov .hz{width:100%}
+
+/* 사진 쪽: 흰 지면 위에 최대 크기로 고정, 펼침면 사진은 책등을 중심으로 */
+.pg.bleed{background:var(--paper)}
+figure.sp{--iw:min(var(--pw),var(--im))}
+.pg.l figure.sp .spi{left:calc(var(--pw) - var(--iw));width:var(--iw)}
+.pg.r figure.sp .spi{left:0;width:var(--iw)}
+figure.sp.h-l .spi{left:calc(var(--pw) - var(--iw));width:calc(var(--iw)*2)}
+figure.sp.h-r .spi{left:calc(var(--iw)*-1);width:calc(var(--iw)*2)}
+html:not(.two) figure.sp .spi{left:0!important;width:100%!important}
+.pg.r figure.sp figcaption,figure.sp.h-r figcaption{right:calc(var(--pw) - var(--iw) + var(--fs)*1.8)}
+html:not(.two) figure.sp figcaption{right:calc(var(--fs)*1.4)}
+
+/* 장 사이 구분: 연회색 띠와 위아래 가는 선, 책등 그림자는 띠 위로도 이어짐 */
+body{background:#f3f3f5}
+.hero,.toc2,.chop,.bk{margin-bottom:28px!important;border-top:1px solid #e1e1e5!important;border-bottom:1px solid #e1e1e5}
+.hero{border-top:0!important}
+main>.bk:last-child{margin-bottom:0!important}
+.two .bookw::after{display:none}
+.spine{display:block!important;position:fixed;top:0;bottom:0;left:50%;z-index:6;width:40px;margin-left:-20px;pointer-events:none;
+  background:linear-gradient(90deg,rgba(30,20,50,0),rgba(30,20,50,.10) 35%,rgba(20,12,36,.42) 50%,rgba(30,20,50,.10) 65%,rgba(30,20,50,0))}
+html:not(.two) .spine{display:none!important}
+
+/* ===== 색: 연회색 · 퍼플 · 핑크, 내지는 흰색 =====
+   색 나누기 끄기: 글자는 검정. 켜기: 왼쪽 쪽 퍼플, 오른쪽 쪽 핑크 */
+.pc>h2,.pc>h3 .n,.pg .rh,.pg .fo{color:var(--ink)}
+.opn .on,.mk,.pmk{color:var(--pk)}
+.opt[aria-pressed="true"]{background:var(--ol);color:#fff}
+
+/* 머리말: 더 위로, 더 작게 (모든 쪽) */
+.pg .rh{position:absolute;top:calc(var(--fs)*1.25);left:max(calc(var(--fs)*2.6),calc(var(--pw)*.09));right:max(calc(var(--fs)*2.6),calc(var(--pw)*.09));height:auto;font-size:.62em;line-height:1.4}
+html:not(.two) .pg .rh{left:calc(var(--fs)*1.6);right:calc(var(--fs)*1.6)}
+
+/* 큰 소제목(인물 소개 · 함께 살펴본 프로젝트 · 차담의 기록 · 차담을 마치고): 드래그한 듯한 띠, 흰 글자
+   왼쪽 쪽은 퍼플, 오른쪽 쪽은 핑크 */
+.pc>h2{width:fit-content;padding:.08em .4em;margin-left:-.4em;line-height:1.5}
+.pg.l .pc>h2,.split .rail .pg.l .pc>h2{background:var(--ol);color:#fff!important}
+.pg.r .pc>h2,.split .rail .pg.r .pc>h2{background:var(--pk);color:#fff!important}
+html:not(.two) .pg .pc>h2{background:var(--ol)}
+/* 색 나누기 버튼은 머리말을 가리지 않게 오른쪽 아래로 */
+.opt{top:auto;bottom:18px;right:14px}
+html:not(.two) .opt{bottom:calc(var(--fs)*1.2 + 4px);padding:6px 10px;font-size:12px}
+html:not(.two) .pg{padding-top:calc(var(--fs)*3)}
+
+/* 쪽 번호: 가로선 장식 없이 아래쪽 제자리, 머리말과 같은 글꼴·크기 */
+.pg .fo,.pg.op .fo,.pg.blank .fo{position:static!important;transform:none!important;display:block;padding:.6em 0 0;margin-top:auto;
+  font-family:inherit;font-size:.62em;line-height:1.4;font-variant-numeric:tabular-nums;color:var(--ink);visibility:visible}
+.pg.l.op .fo::after,.pg.l.blank .fo::after,.pg.r.op .fo::before,.pg.r.blank .fo::before{content:none!important}
+.pg.full .fo{position:absolute!important;top:auto!important;bottom:calc(var(--fs)*1.6);left:max(calc(var(--fs)*2.6),calc(var(--pw)*.09));right:max(calc(var(--fs)*2.6),calc(var(--pw)*.09))}
+html:not(.two) .pg.full .fo{left:calc(var(--fs)*1.6);right:calc(var(--fs)*1.6)}
+.pg.r .fo{text-align:right}
+
+/* 차담 속 중간 제목: 검은 띠에 흰 글자 */
+.pc>h3.qh,.split .rail .pg .pc>h3.qh{width:fit-content;padding:.08em .4em;margin-left:-.4em;background:var(--ink);color:#fff!important}
+.pc>h3.qh .n,.split .rail .pg .pc>h3.qh .n{color:#fff!important}
+/* 질문: 퍼플 */
+.ln:not(.mi){color:var(--ol)}
+
+/* 소제목 띠를 타원(알약) 모양으로 */
+.pc>h2,.pc>h3.qh,.split .rail .pg .pc>h3.qh{border-radius:999px;padding:.12em .75em;margin-left:-.1em}
+/* 띠가 지면 안쪽에서 시작하게(잘림 방지), 차담 중간 제목 번호 숨김 */
+.pc>h2,.pc>h3.qh,.split .rail .pg .pc>h3.qh{margin-left:0!important}
+.pc>h3.qh .n,.split .rail .pg .pc>h3.qh .n{display:none}
+
+/* 색 나누기는 위 가운데, 맨 위로 가기는 오른쪽 아래 */
+.opt{top:12px!important;bottom:auto!important;left:50%;right:auto!important;transform:translateX(-50%);z-index:9}
+html:not(.two) .opt{top:8px!important;padding:5px 10px;font-size:12px}
+.totop{position:fixed;right:14px;bottom:18px;z-index:9;display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid var(--ol);border-radius:50%;background:rgba(255,255,255,.92);color:var(--ol);font:inherit;font-size:17px;line-height:1;cursor:pointer}
+.totop:hover{color:var(--pk);border-color:var(--pk)}
+html:not(.two) .totop{width:36px;height:36px;bottom:calc(var(--fs)*1.2 + 6px);right:10px}
+
+/* 함께 만든 사람들 */
+.crd{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:.5em 1.2em;margin:3.2em 0 0}
+.crd dt{color:var(--ol)}
+.crd dd{margin:0}
+.crn{margin-top:2.4em;font-size:.75em;color:var(--mute)}
+.opn .ot p{color:var(--mute)}
+.pg.full .fo{bottom:calc(var(--fs)*4.1)!important}
+.pc>p.crn{margin-top:2.6em}
+/* 휴대폰: 색 나누기는 왼쪽 아래(맨 위로 버튼과 마주 보게), 전체 쪽 쪽 번호는 버튼 위로 */
+html:not(.two) .opt{top:auto!important;bottom:calc(var(--fs)*1.2 + 6px)!important;left:10px;transform:none;padding:6px 9px;font-size:11.5px}
+html:not(.two) .pg.full .fo{bottom:calc(var(--fs)*1.2 + 52px)!important}
+
+/* 03장: 월 표기와 가로 타임라인 */
+.hm{margin-left:.04em;font-family:"Noto Serif KR",serif;font-weight:500}
+.mphs{display:grid;place-items:center;aspect-ratio:5/2;margin:1.2em 0 .4em;background:var(--ph);color:var(--mute);font-size:var(--S)}
+.tl3{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:3.4em 0 0;padding:0;list-style:none}
+.tl3::before{content:"";position:absolute;left:0;right:0;top:2.55em;height:1px;background:var(--ink)}
+.tl3>li>a{display:flex;flex-direction:column;align-items:flex-start;gap:.35em;text-decoration:none;color:var(--ink)}
+.tl3 .tm{font-size:1.5em;line-height:1;color:var(--pk)}
+.tl3 i{position:relative;z-index:1;width:.7em;height:.7em;margin:.15em 0 .1em;border-radius:50%;background:var(--ol)}
+.tl3 b{font-weight:600}
+.tl3>li>a:hover b{color:var(--pk)}
+.tl3 ul{margin:.5em 0 0;padding:0 .8em 0 0;list-style:none;font-size:var(--S);line-height:1.5;color:var(--mute)}
+.tl3 ul li+li{margin-top:.45em}
+html:not(.two) .tl3{grid-template-columns:minmax(0,1fr);gap:1.1em;margin-top:2.4em;padding-left:1.4em}
+html:not(.two) .tl3::before{left:.33em;right:auto;top:.3em;bottom:.3em;width:1px;height:auto}
+html:not(.two) .tl3>li{position:relative}
+html:not(.two) .tl3>li>a{flex-direction:row;align-items:baseline;gap:.6em}
+html:not(.two) .tl3 i{position:absolute;left:-1.4em;top:.35em;margin:0}
+html:not(.two) .tl3 ul{margin-top:.2em;display:flex;flex-wrap:wrap;gap:0 .8em}
+html:not(.two) .tl3 ul li+li{margin-top:0}
+html:not(.two) .tl3 ul br{display:none}
+.pc>.tl3:first-child{margin-top:.6em;margin-bottom:2.6em}
+/* 타임라인 글자 크기 통일 (댓글 반영) */
+.tl3::before{top:1.9em}
+.tl3 .tm{font-size:1em}
+.tl3 ul{font-size:1em}
+/* 03장 차담 현장 사진: 두 장 나란히 */
+.mph2{display:grid;grid-template-columns:1fr 1fr;gap:.6em;margin:1.2em 0 .4em}
+.mph2 figure{margin:0}
+.mph2 .mphs{margin:0;aspect-ratio:4/3}
+.mph2 figcaption{margin-top:.35em;font-size:var(--S);color:var(--mute)}
+
+/* 사진 */
+.spi img,.mphs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.mphs{position:relative;overflow:hidden}
+.mph1{margin:1.2em 0 .4em}
+.mph1 .mphs{margin:0}
+.mph1 figcaption{margin-top:.35em;font-size:var(--S);color:var(--mute)}
+.chop .pg.bleed{padding:0}
+.chop .pg.bleed .fo{display:none}
+/* 휴대폰: 장 넘김 쪽에 사진이 있으면 제목 쪽 다음에 사진 쪽 */
+html:not(.two) .chop.has-photo{height:auto}
+html:not(.two) .chop.has-photo .bookw{height:auto!important}
+html:not(.two) .chop.has-photo .chb .pg.l{display:flex;order:2}
+.mph1 .mphs{aspect-ratio:3/2}
+/* 차담 사진 묶음: 한 차담 = 한 줄, 9월은 두 차담을 한 줄에 */
+.mph2{display:block;margin:1.1em 0 .3em}
+.mph2 .pair{display:grid;grid-template-columns:1fr 1fr;gap:.5em}
+.mph2 .pair .mphs{margin:0;aspect-ratio:4/3}
+.mph2+.mph2{margin-top:.8em}
+/* 캡션: 머리말과 같은 크기 */
+.mph1 figcaption,.mph2 figcaption,.sp figcaption{font-size:.62em!important;line-height:1.4;margin-top:.5em}
+.sp figcaption{margin-top:0}
+.mrow{display:grid;grid-template-columns:1fr 1fr;gap:.5em;margin:1.1em 0 .3em}
+.mrow .mph2{margin:0}
+.mrow .pair{grid-template-columns:1fr}
+/* 사진: 자르지 않고 원래 비율, 한 줄 같은 높이 */
+.jblk{margin:1.1em 0 .4em}
+.jblk+.jblk{margin-top:.9em}
+.jrow{display:flex;gap:.5em;align-items:flex-start}
+.jc{margin:0;min-width:0}
+.jimg{position:relative;overflow:hidden;background:var(--ph)}
+.jimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.jc figcaption,.jblk>figcaption{margin-top:.5em;font-size:.62em;line-height:1.4;color:var(--mute)}
+.crt{margin-top:3em;font-weight:600}
+.opn+.crt+.crd,.crt+.crd{margin-top:1.4em}
+.crd{grid-template-columns:9.5em minmax(0,1fr)}
+html:not(.two) .crd{grid-template-columns:minmax(0,1fr);gap:.1em 0}
+html:not(.two) .crd dd{margin-bottom:.7em}
+.pc>p.crt{margin-top:3.2em!important}
+
+/* 표지: 대화가 흐르는 점선 */
+.hz .ctitle{fill:var(--pk);font-weight:600;letter-spacing:-.01em}
+.hz .ctitle .han{font-family:"Noto Serif KR",serif;font-weight:500}
+.hz .ctitle .pu{fill:var(--ol);font-weight:400}
+.hz .fl{stroke:var(--ol);transition:stroke .2s}
+.hz .fd{fill:var(--ol)}
+.hz .fq{font-family:"Arita Buri","Noto Serif KR",serif;font-weight:500;fill:var(--ink)}
+.hz .fn{fill:var(--ink);font-weight:500}
+.hz .flow{cursor:pointer}
+.hz .flow:hover .fl{stroke:var(--pk)}
+.hz .flow:hover .fd{fill:var(--pk)}
+.hz .flow:hover .fq{fill:var(--pk)}
+.hz .csub{fill:var(--ol)}
+.hero,.toc2,.chop,.bk{margin-bottom:14px!important}
+
+/* 표지: 왼쪽 쪽은 위 왼쪽 작은 글만, 오른쪽 쪽은 가운데 정렬 명조 한 줄기 */
+.hero{background:var(--paper)!important}
+.cov2{display:grid;grid-template-columns:minmax(0,1fr);height:100%;background:var(--paper)}
+.two .cov2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cov2 .pg{width:auto;height:100%;padding:0}
+.cvl{position:relative}
+.cvi{position:absolute;top:clamp(20px,5.5vh,48px);left:clamp(18px,3vw,40px);margin:0;font-family:"Arita Buri","Noto Serif KR",serif;font-weight:500;font-size:12px;line-height:1.5;color:var(--ink)}
+.cvr{display:flex;align-items:center;justify-content:center}
+.cvs{display:flex;flex-direction:column;align-items:center;gap:1.25em;text-align:center;font-family:"Arita Buri","Noto Serif KR",serif;font-weight:500;font-size:clamp(20px,min(2.4vw,3.9vh),36px);line-height:1.22;color:var(--ink)}
+.cvs p{margin:0}
+.cvs [lang="ko-Hani"]{font-family:"Noto Serif KR",serif;font-weight:500}
+.cvs .cvn{margin-top:.6em;line-height:1.25}
+html:not(.two) .cov2 .cvl{position:absolute;inset:0;pointer-events:none;background:none}
+html:not(.two) .cov2{position:relative}
+html:not(.two) .cvs{font-size:clamp(19px,6vw,28px);gap:1.1em}
+html:not(.two) .cvi{font-size:11px}
+html:not(.two) .cov2 .cvl{z-index:2}
+
+/* 장·인물 여는 쪽의 부제: 더 작게, 검정 (댓글 반영) */
+.opn .ot p{font-size:1em;margin-top:.5em;color:var(--ink)}
+/* 표지: 왼쪽 위 작은 글은 프리텐다드, 오른쪽 제목 묶음은 도스명조(이담허, hurss/fonts, MIT) */
+.cvi{font-family:"Pretendard",-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+@font-face{font-family:"DOSMyungjo";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/DOSMyungjo-subset.woff2") format("woff2")}
+.cvs,.cvs [lang="ko-Hani"]{font-family:"DOSMyungjo","Noto Serif KR",serif;font-weight:400;-webkit-font-smoothing:none}
+.cvs{font-size:clamp(28px,min(3.6vw,5.8vh),54px);line-height:1.25}
+html:not(.two) .cvs{font-size:clamp(26px,8.5vw,40px)}
+/* 표지 오른쪽 제목 묶음: 가운데 정렬, 위로 — 왼쪽 위 '2026 예술인 동행사업' 줄과 글자 윗선 맞춤 (댓글 반영) */
+.two .cvr{align-items:center;justify-content:flex-start;padding-top:calc(clamp(20px,5.5vh,48px) + 3px)}
+.two .cvs{margin-top:-.125em}
+html:not(.two) .cvr{align-items:center;justify-content:flex-start;padding-top:calc(clamp(20px,5.5vh,48px) + 4.2em)}
+/* 표지 글자색: 퍼플 (댓글 반영) */
+.cvi,.cvs,.cvs [lang="ko-Hani"]{color:var(--ol)}
+/* 목차 쪽 제목도 도스명조 (댓글 반영) */
+.toc2 .t2h,.toc2 .t2s,.toc2 .t2h .hj{font-family:"DOSMyungjo","Noto Serif KR",serif;font-weight:400;-webkit-font-smoothing:none}
+/* 목차 쪽 제목: 한 줄, 가운데, 더 크게 (댓글 반영) */
+.toc2 .t2h{display:block;text-align:center;white-space:nowrap;font-size:min(calc(var(--cvf) * 1.55),calc(var(--cw) * .036))}
+.toc2 .t2h .t2s{display:inline;margin:0 0 0 .5em;font-size:1em}
+.toc2 .t2h .hj{margin-left:.15em}
+html:not(.two) .toc2 .t2h{white-space:normal;font-size:calc(var(--cvf) * 1.3)}
+html:not(.two) .toc2 .t2h .t2s{display:block;margin:.2em 0 0}
+/* 장·인물 여는 쪽의 번호·제목·부제: 도스명조 (댓글 반영) */
+.opn,.opn .on,.opn h1,.opn .ot p{font-family:"DOSMyungjo","Noto Serif KR",serif;font-weight:400;-webkit-font-smoothing:none}
+.opn .on.mk{font-family:"PB Marks",sans-serif}
+/* 여는 쪽 제목: 가운데 정렬, 더 크게 (댓글 반영) */
+.opn{display:flex!important;flex-direction:column;align-items:center;text-align:center;gap:.35em}
+.opn .on{font-size:2.2em!important;line-height:1.2}
+.opn h1{font-size:2.2em!important;line-height:1.3}
+.opn .ot p{font-size:1.35em!important;margin-top:.4em!important}
+
+/* ===== 색: Pale Violet #B2A1FF · Inchworm #B1FA63 =====
+   면은 원색 그대로(띠 위 글자는 검정), 흰 바탕 위 글자는 같은 계열을 짙게 */
+:root{--pu:#B2A1FF;--gr:#B1FA63;--ol:#6E57E6;--pk:#6BC21E;
+  --tint:#F3F0FF;--lav:#E9E3FF;--ph:#EFEFF1}
+.pg.l .pc>h2,.split .rail .pg.l .pc>h2{background:var(--pu);color:var(--ink)!important}
+.pg.r .pc>h2,.split .rail .pg.r .pc>h2{background:var(--gr);color:var(--ink)!important}
+html:not(.two) .pg .pc>h2{background:var(--pu);color:var(--ink)!important}
+.tl3 i{background:var(--pu)}
+.tl3 .tm{color:var(--pk)}
+.ln:not(.mi){color:var(--ol)}
+.cvs,.cvs [lang="ko-Hani"]{color:#8C78F5}
+.cvi{color:var(--ol)}
+/* 책 넘김 막대: 바이올렛 → 인치웜 */
+.bk .bkp{background:#E6E6E8}
+.bkp i{background:linear-gradient(90deg,var(--pu),var(--gr))!important}
+.pill{border-color:var(--pu)}
+.nv,.pill .nv,.pill .bkc{color:var(--ol)}
+.totop{border-color:var(--pu);color:var(--ol)}
+.totop:hover,.nv:hover{color:var(--pk);border-color:var(--gr)}
+/* 책 뒤 배경: 옅은 회색 */
+body{background:#EDEDEF!important}
+
+</style>
+</head>
+<body>
+<div class="spine" aria-hidden="true"></div>
+<button type="button" class="totop" id="totop" aria-label="맨 위로">↑</button>
+
+<header class="hero" id="title">
+<h1 class="vh">플랜비에서 차담(茶談) : 대화가 기록이 되기까지</h1>
+<div class="bookw cov2">
+<div class="pg l full cvl"><p class="cvi">2026 예술인 동행사업 〈굿모닝 예술인〉<br>최민영 · 임소영 × 플랜비문화예술협동조합</p></div>
+<div class="pg r full cvr"><div class="cvs">
+<p class="cvt">플랜비에서<br>차담<span lang="ko-Hani">茶談</span></p>
+<p>대화가 기록이<br>되기까지</p>
+<p lang="en">Digital<br>Editorial<br>Publication</p>
+</div></div>
+</div>
+</header>
+
+<section class="toc2" id="contents" aria-label="목차"><div class="bookw t2b">
+<div class="tp tp-l" aria-hidden="true"></div>
+<div class="tp tp-r">
+<h2 class="t2h">플랜비에서 차담<span class="hj" lang="ko-Hani">茶談</span> <span class="t2s">대화가 기록이 되기까지</span></h2>
+<ol class="t2">
+<li><a href="#meeting" data-go="meeting"><span class="n">01</span><span class="t">만남</span></a></li>
+<li><a href="#people" data-go="people"><span class="n">02</span><span class="t">여섯 사람과의 차담</span></a><ol><li><a href="#cho-miseong" data-go="cho-miseong"><span class="t">조미성</span></a></li><li><a href="#lee-kyungmin" data-go="lee-kyungmin"><span class="t">이경민</span></a></li><li><a href="#min-jiwon" data-go="min-jiwon"><span class="t">민지원</span></a></li><li><a href="#seo-boeun" data-go="seo-boeun"><span class="t">서보은</span></a></li><li><a href="#jung-minjung" data-go="jung-minjung"><span class="t">정민정</span></a></li><li><a href="#choi-jaeyoung" data-go="choi-jaeyoung"><span class="t">최재영</span></a></li></ol></li>
+<li><a href="#process" data-go="process"><span class="n">03</span><span class="t">대화가 기록이 되기까지</span></a></li>
+<li><a href="#colophon" data-go="colophon"><span class="n">—</span><span class="t">함께 만든 사람들</span></a></li>
+</ol>
+</div>
+</div></section>
+
+<section class="chop" id="meeting" aria-label="01 만남"><div class="bookw chb">
+<div class="pg l blank full"><div class="rh"></div><div class="pc"></div><div class="fo" data-fo></div></div>
+<div class="pg r full op"><div class="rh"></div><div class="pc"><section class="opn"><div class="on">01</div><div class="ot"><h1>만남</h1></div></section></div><div class="fo" data-fo></div></div>
+</div></section>
+<main>
+<section class="bk" id="ch1" data-run="01 만남" aria-label="만남">
+<div class="bookw"><div class="railw"><div class="rail" tabindex="0" role="region" aria-label="만남, 옆으로 넘겨 읽기"></div><p class="ldg">책을 펼치는 중…</p></div>
+<div class="pill"><button type="button" class="nv pv" aria-label="이전 쪽">←</button><span class="pn"><span class="bkc" aria-live="polite"></span></span><button type="button" class="nv nx" aria-label="다음 쪽">→</button></div>
+<div class="bkp"><i></i></div></div>
+<template>
+<p>2026년 7월, 문화예술기획자 최민영과 사진작가 임소영은 부산문화재단의 예술인 동행사업 〈굿모닝 예술인〉을 통해 플랜비문화예술협동조합(이하 플랜비)을 만났습니다. 서로 다른 영역에서 활동해 온 두 예술가가 하나의 문화예술 조직과 만나 각자의 전문성을 바탕으로 협업을 진행하게 되었습니다.</p>
+<p>플랜비는 2014년 부산을 기반으로 다양한 분야의 전문가들이 모여 설립한 문화예술전문법인입니다. 문화정책 연구와 컨설팅, 문화예술 전문인력 양성, 지역문화콘텐츠 개발, 공공예술 및 커뮤니티 프로젝트 등 문화예술의 여러 영역을 넘나들며 활동해 왔습니다. 수영성문화마을, 깡깡이예술마을, 신초량 아카이브 등 지역의 역사와 장소, 사람들의 삶을 문화예술과 연결하는 다양한 프로젝트를 진행해 왔으며, 지역의 문화예술 생태계를 구성하는 여러 주체들과 지속적으로 협업해 온 조직이기도 합니다.</p>
+<p>우리 역시 부산을 기반으로 문화예술 활동을 이어왔기에 플랜비라는 이름과 그간의 활동이 낯설지만은 않았습니다. 그러나 하나의 조직을 알고 있다는 것과 그 조직에서 일하는 사람들을 알고 있다는 것은 조금 다른 이야기였습니다.</p>
+<p>협업의 방향을 논의하며 플랜비가 그동안 수행해 온 사업과 발간물, 온라인 콘텐츠 등 기존의 기록들을 살펴보았습니다. 지난 10여 년간 축적된 자료에는 다양한 프로젝트의 성과와 지역문화에 관한 이야기들이 담겨 있었습니다. 그 기록들을 살펴보면서 자연스럽게 궁금한 것이 생겼습니다.</p>
+<p class="q">이 많은 일은 어떤 사람들이 만들어왔을까요?</p>
+<p>하나의 전시가 열리고, 책이 만들어지고, 지역의 이야기가 발굴되기까지 그 과정에는 수많은 사람의 생각과 판단, 경험과 시간이 축적됩니다. 그러나 완성된 결과물이나 사업의 성과를 중심으로 기록하다 보면 그 일을 수행한 개인의 경험과 역할은 상대적으로 드러나지 않는 경우가 많습니다.</p>
+<p>누군가는 지역의 이야기를 조사하고, 누군가는 사람들을 만나 관계를 형성합니다. 또 다른 누군가는 수집된 자료를 편집하고 시각적인 형태로 구현하며, 여러 사람이 함께 일할 수 있도록 사업과 조직의 운영을 조율합니다.</p>
+<p>우리는 이번 협업을 통해 이러한 일들을 조금 더 구체적으로 들여다보고 싶었습니다. 플랜비가 무엇을 해왔는지를 소개하는 것에서 한 걸음 더 나아가, 그 일을 만들어온 사람들이 무엇을 경험했고 어떤 생각을 가지고 일해왔는지 기록해보고자 했습니다.</p>
+<p>협업을 준비하는 과정에서 플랜비는 구성원 개개인의 업무 경험과 주요 활동을 이해할 수 있도록 각자가 직접 작성한 사전자료를 두 예술가에게 제공해 주었습니다. 자료에는 구성원들이 참여했던 주요 프로젝트의 내용과 자신이 맡았던 역할, 작업 과정에서의 성취와 아쉬움, 앞으로의 관심사 등이 담겨 있었습니다.</p>
+<p>이 자료들은 본격적인 만남에 앞서 각자의 직업적 이력과 경험을 이해하는 데 중요한 바탕이 되었습니다. 두 예술가는 플랜비와 공유한 자료를 살펴보고 이야기를 나누며 인터뷰의 방향과 질문을 구체화해 나갔습니다.</p>
+<p>그렇게 준비한 질문과 사전자료를 바탕으로 여섯 명의 구성원을 만나 이야기를 나누었습니다. 문화예술 분야에서 일하게 된 계기부터 자신이 맡았던 프로젝트, 일하면서 느꼈던 즐거움과 어려움, 동료들과의 협업, 앞으로 해보고 싶은 일에 이르기까지 대화는 여러 방향으로 이어졌습니다.</p>
+<p>특히 이번 차담에서 많은 시간을 할애했던 것은 ‘기획’과 ‘직업’에 관한 이야기였습니다.</p>
+<p>문화예술기획자는 어떤 일을 하는 사람일까요. 조직 안에서 여러 사람과 함께 만들어낸 결과물을 자신의 기획이라고 이야기할 수 있을까요. 기획하는 일을 한다는 것과 스스로를 기획자라고 소개하는 것 사이에는 어떤 차이가 있을까요.</p>
+<p>이러한 질문들은 인터뷰에 참여한 구성원들뿐 아니라 질문을 건네는 우리에게도 익숙한 고민이었습니다.</p>
+<p>문화예술기획자와 사진작가로 활동하면서 각자의 직업을 어떻게 이해하고 있는지, 우리가 중요하게 생각하는 전문성은 무엇인지, 이 일을 어떠한 방식으로 지속해 나갈 것인지에 대해 우리 역시 끊임없이 질문해 왔기 때문입니다.</p>
+<p>그렇게 인터뷰는 한 조직의 구성원을 소개하기 위한 자리에서 같은 문화예술 현장에서 일하는 사람들이 서로의 경험과 고민을 나누는 차담으로 이어졌습니다.</p>
+<p>최민영 기획자와 임소영 작가는 협업의 방향을 함께 고민하고, 각자의 관점에서 질문을 구성하며 인터뷰를 진행했습니다. 최민영 기획자는 조직과 사업에 관한 리서치, 인터뷰 내용의 정리와 편집, 전체 콘텐츠의 기획과 구성을 담당하였으며, 임소영 작가는 인물 촬영과 사진을 중심으로 한 시각적 기록을 담당하였습니다.</p>
+<p>두 예술가는 기획자와 사진작가라는 서로 다른 직업적 관점에서 사람들을 만나고 이야기를 나누었습니다. 함께 나눈 대화를 글과 사진이라는 각자의 작업 방식으로 기록하고, 이를 하나의 아카이브로 구성하였습니다.</p>
+<p>《플랜비에서 차담 : 대화가 기록이 되기까지》는 그렇게 만들어진 기록입니다.</p>
+<p>이 기록은 플랜비라는 하나의 조직에서 출발하지만, 문화예술을 직업으로 삼고 살아가는 사람들의 이야기이기도 합니다. 각자의 경험을 통해 문화예술 현장의 다양한 일과 역할을 살펴보고, 그 일을 지속하는 사람들의 생각과 고민을 함께 나누고자 합니다.</p>
+<p>문화예술 분야에서 일하고 있는 동료들에게는 자신의 경험을 돌아보는 계기가, 앞으로 이 분야에서 일하고자 하는 사람들에게는 문화예술이라는 직업을 조금 더 구체적으로 이해할 수 있는 기회가 되었으면 합니다.</p>
+<p>2026년 7월부터 11월까지, 두 예술가가 플랜비에서 만난 여섯 사람의 이야기를 전합니다.</p>
+<p class="sign">최민영 · 임소영<br>2026. 11.</p>
+</template>
+</section>
+<section class="chop has-photo" id="people" aria-label="02 여섯 사람과의 차담"><div class="bookw chb">
+<div class="pg l full bleed"><div class="rh"></div><div class="pc"><figure class="sp one"><div class="spi"><img src="img/ph/group.jpg" alt="플랜비 구성원들과 두 예술가의 단체사진" loading="lazy" decoding="async"></div><figcaption>사진. 임소영</figcaption></figure></div><div class="fo" data-fo></div></div>
+<div class="pg r full op"><div class="rh"></div><div class="pc"><section class="opn"><div class="on">02</div><div class="ot"><h1>여섯 사람과의 차담</h1></div></section></div><div class="fo" data-fo></div></div>
+</div></section>
+<section class="bk" id="cho-miseong" data-run="02 여섯 사람과의 차담 · 조미성" aria-label="조미성">
+<div class="bookw"><div class="railw"><div class="rail" tabindex="0" role="region" aria-label="조미성, 옆으로 넘겨 읽기"></div><p class="ldg">책을 펼치는 중…</p></div>
+<div class="pill"><button type="button" class="nv pv" aria-label="이전 쪽">←</button><span class="pn"><span class="bkc" aria-live="polite"></span></span><button type="button" class="nv nx" aria-label="다음 쪽">→</button></div>
+<div class="bkp"><i></i></div></div>
+<template>
+<section class="fp opn" data-pgc="op"><div class="ot"><h1>조미성</h1><p>관계가 끝나지 않는 일</p></div></section>
+<figure class="sp one"><div class="spi"><img src="img/ph/p-cho.jpg" alt="조미성 인물사진" loading="lazy" decoding="async"></div><figcaption>사진. 임소영</figcaption></figure>
+<h2 class="kp">인물 소개</h2>
+<p>조미성 팀장이 플랜비와 처음 인연을 맺은 것은 대학 졸업을 앞두고 참여한 문화기획자 아카데미였다고 한다. 처음부터 문화기획자라는 직업을 목표로 삼았던 것은 아니었지만, 아르바이트와 인턴을 거쳐 여러 프로젝트에 참여하면서 하는 일의 가치에 공감하게 되었고, 그 과정에서 느끼는 재미와 성장의 경험이 지금까지 일을 이어오는 동력이 되었다고 이야기했다.</p>
+<p>이번 차담을 위해 조미성은 지난 프로젝트를 커뮤니티, 지역 조사, 공공예술이라는 세 가지 영역으로 나누어 소개해 주었다. 수영성문화마을에서 주민들과 늦은 밤까지 잡지의 원고를 읽고 편집하던 시간, 영도 대평동에서 공업사를 찾아다니며 산업과 기술에 관한 이야기를 듣던 시간, 신초량 아카이브에서 예술가들과 지역의 역사를 공유하고 각자의 작업을 발전시켜 나가던 시간이었다.</p>
+<p>서로 다른 성격의 일이지만 대화 속에서는 한 장소에 오래 머물며 사람을 만나고, 그 안에서 발견한 이야기를 차근차근 축적하는 방식이 공통적으로 드러났다. 특히 수영성문화마을 사업이 끝난 뒤에도 주민들과 관계를 이어가고 있다는 이야기가 기억에 남았다. 사업의 기간과 사람의 관계가 이어지는 시간은 꼭 일치하는 것이 아니었다.</p>
+<p>조사와 연구를 통해 축적된 자료를 보다 다양한 형태로 보여주는 일에도 관심을 가지고 있다고 한다. 지금까지 해온 일을 돌아보는 이번 만남은 앞으로 어떤 방식으로 기록을 확장할 수 있을지에 관한 이야기로 자연스럽게 이어졌다.</p>
+<h2 class="kp">그가 해온 일</h2>
+<div class="gx"><div class="gxl">주요 프로젝트와 관계의 시간</div><div class="tl">
+<div class="row"><div class="nm">수영성문화마을<small>2015–2017</small></div><div class="trk"><span class="bar" style="left:0%;width:25%"></span><span class="dash" style="left:25%;width:75%"></span><span class="tag" style="left:27.5%">사업 이후에도 이어진 관계</span></div></div>
+<div class="row"><div class="nm">영도 대평동<small>2019 · 2025</small></div><div class="trk"><span class="thin" style="left:37.5%;width:50%"></span><span class="dot" style="left:37.5%"></span><span class="dot" style="left:87.5%"></span><span class="tag" style="left:40.8%">2019 인터뷰 · 2025 생태계 조사</span></div></div>
+<div class="row"><div class="nm">新초량 아카이브<small>2021–2022 · 2022 합류</small></div><div class="trk"><span class="bar faint" style="left:50%;width:8.33%"></span><span class="bar" style="left:58.33%;width:8.34%"></span></div></div>
+</div>
+<div class="axis"><span></span><div class="ticks"><i>2015</i><i>'16</i><i>'17</i><i>'18</i><i>'19</i><i>'20</i><i>'21</i><i>'22</i><i>'23</i><i>'24</i><i>'25</i><i>2026</i></div></div>
+<p class="tlnote">굵은 막대는 사업 기간, 점선은 사업 이후에도 이어진 관계, 점은 조사가 이루어진 해를 나타낸다.</p></div>
+<h3 class="pjt kp">수영성문화마을</h3>
+<p class="pjm kp">2015–2017 · 생활문화조사 · 느리게걷기 · 마을이야기 《푸조와곰솔》</p>
+<div class="role"><b>맡은 일</b><p>문헌·현장 조사, 주민 인터뷰 및 구술채록, 〈느리게걷기〉 ‘무탈하길’ 코스 개발, 《푸조와곰솔》 편집 및 주민 편집부와의 소통</p></div>
+<p>부산 수영동의 역사와 생활문화, 주민의 이야기를 조사하고 마을 탐방과 주민 참여형 잡지 등으로 연결한 프로젝트다. 조미성에게는 플랜비에서 처음 참여한 사업이자 오랜 시간이 지나도 애착이 남아 있는 작업이라고 한다.</p>
+<p>첫해 약 반년간 조사에 참여한 뒤, 두 번째 해부터 약 2년 동안 마을잡지의 실질적인 편집장 역할을 맡았다. 주민 편집부와 원고를 함께 읽고 글의 순서와 페이지 구성을 논의하는 과정에서 지역의 이야기가 어떤 방식으로 전달될 수 있는지 경험했다고 한다. 조사자로 만났던 주민들과 잡지를 함께 만드는 관계로 발전했다는 점에서도 의미 있는 작업이었다.</p>
+<p>오랜 시간 관계를 쌓아온 만큼 사업 이후 지역의 변화에도 관심을 두고 있다. 당시에는 조사와 제작을 진행하며 경험한 과정 자체를 충분히 체계적으로 기록하지 못한 아쉬움이 있었다고 한다. 2026년 사람과이야기의 새로운 조사 움직임을 접하면서, 10여 년 전의 기록과 현재를 연결해 마을의 변화와 주민들의 이야기를 다시 살펴볼 가능성도 생각하고 있다. 마을잡지를 다시 읽고 특별한 기록을 남기는 일이 지난 사업을 되돌아보는 데서 그치지 않고 앞으로의 지역 활동에도 도움이 될 수 있겠다는 이야기였다.</p>
+<figure class="sp"><div class="spi"><span>프로젝트 이미지</span></div><figcaption>수영성문화마을, 2015–2017</figcaption></figure>
+<h3 class="pjt kp">영도 대평동 수리조선산업 조사</h3>
+<p class="pjm kp">2019 · 2025 · 《대평동 공업사를 만나다》 · 대평동 수리조선산업 생태계 조사</p>
+<div class="role"><b>맡은 일</b><p>수리조선업 종사자 인터뷰, 산업의 구조와 업체 간 협력관계 조사, 작업 과정과 기술에 관한 기록, 조사 내용 정리</p></div>
+<p>영도 대평동에는 서로 다른 기술과 전문성을 가진 공업사들이 협력하며 형성해 온 수리조선산업의 생태계가 있다. 조미성은 2019년 《대평동 공업사를 만나다》 제작 과정에서 인터뷰를 담당했고, 2025년에는 위촉연구원으로 산업생태계 조사에 참여했다.</p>
+<p>2019년에는 공업사에서 일하는 사람들의 이야기를 대중에게 소개하는 데 초점을 두었다면, 2025년 조사에서는 개별 업종의 업무와 기술, 업체 사이의 연결 관계를 조금 더 깊이 살펴볼 수 있었다고 한다. 한 척의 배를 수리하는 과정에는 여러 공업사의 기술과 경험이 필요하지만, 이러한 구체적인 업무 과정은 외부에 잘 알려져 있지 않았다.</p>
+<p>현장에서는 생업으로 바쁜 종사자들의 시간을 고려해야 했고, 업체마다 공개할 수 있는 정보의 범위도 달랐다고 한다. 조사자가 궁금한 내용을 모두 기록할 수 있는 것은 아니기에, 필요한 자료를 확보하면서도 조사 대상의 사정과 입장을 존중하는 일이 중요했다. 2019년에 더 살펴보고 싶었던 내용들을 후속 연구에서 다룰 수 있었다는 점에서 의미가 컸다고 이야기했다. 축적된 조사 자료가 보고서에 머무르지 않고 다른 방식으로 전달될 가능성에도 관심을 가지고 있다.</p>
+<figure class="sp"><div class="spi"><span>프로젝트 이미지</span></div><figcaption>영도 대평동 수리조선산업 조사, 2019</figcaption></figure>
+<h3 class="pjt kp">기억과 역사의 성토(盛土), 新초량 아카이브</h3>
+<p class="pjm kp">2021–2022 · 아르코 공공예술사업</p>
+<div class="role"><b>맡은 일</b><p>작품 기획 워크숍, 지역 자료 공유, 협업 예술가 소통 및 조율, 개별 작품 제작 지원, 성과공유회 제작·운영</p></div>
+<p>초량에 축적된 역사와 기억을 조사하고, 예술가들이 각자의 관점과 표현 방식으로 지역의 이야기를 작품으로 풀어낸 공공예술 프로젝트다. 조미성은 2022년부터 참여해 작품 기획 워크숍과 제작 과정을 지원하고 성과공유회의 제작·운영을 담당했다.</p>
+<p>그동안의 공공예술사업과 비교했을 때 신초량 아카이브에서는 예술가들과 지역의 역사에 대해 함께 알아가고 생각을 나누면서 각자의 영역에서 작품을 만들어가는 느낌이 특히 강했다고 한다. 서로 다른 작업 방식과 소통 방식을 이해하고 연결하는 일도 중요한 과정이었다. 새로운 작가들과 협업하면서 조사와 연구의 내용이 각기 다른 예술적 언어로 구현되는 모습을 경험할 수 있었다.</p>
+<p>시민 참여 프로그램과 성과공유회뿐 아니라 웹사이트와 뉴스레터를 통해 기록이 확산되었다는 점도 기억에 남았다고 한다. 지역에 관한 자료를 수집하는 일에서 나아가 그 내용을 사람들이 접할 수 있는 방식으로 구성하고 전달하는 일에 대한 관심은 이후에도 이어지고 있다.</p>
+<figure class="sp"><div class="spi"><span>프로젝트 이미지</span></div><figcaption>기억과 역사의 성토(盛土), 新초량 아카이브, 2021–2022</figcaption></figure>
+<h2 class="kp">차담의 기록</h2>
+<h3 class="kp qh"><span class="n">1.</span> 기획하는 일과 기획자라는 이름</h3>
+<div class="ln"><span class="sp">최민영</span><p>조미성 팀장님은 여러 프로젝트에서 조사와 연구, 기획과 운영을 함께해 오셨잖아요. 조직 안에서는 여러 사람이 역할을 나누어 일하기 때문에 자신의 일을 설명하는 방식도 조금 다를 것 같아요. 스스로를 어떤 일을 하는 사람이라고 생각하시는지, 문화기획자라는 이름에 대해서는 어떤 생각을 가지고 계시는지 궁금해요.</p></div>
+<div class="ln mi"><span class="sp">조미성</span><p>저의 경우에는 기획 업무도 수행하는 실무자나 매개자에 조금 더 가깝다고 생각해요. 기획이 제가 하는 일의 중요한 일부이기는 하지만, 문화기획자라는 이름으로 저를 소개할 때는 그 의미를 조금 더 넓게 생각하게 되더라고요. 제가 만나온 독립기획자나 문화기획자들의 모습이 기준이 된 것 같기도 하고요.</p></div>
+<div class="ln c mi"><span class="sp">조미성</span><p>예를 들어 피아노를 친다고 해서 모두가 피아니스트인 것은 아니잖아요. 전문적으로 피아니스트로 활동하는 분도 있고 피아노를 좋아해서 치는 분도 있는 것처럼, 제가 업무 안에서 기획을 하고 있다는 것과 문화기획을 자신의 주된 전문 영역으로 삼는 것 사이에 차이가 있다고 느꼈어요. 물론 사람마다 그 기준은 다를 수 있다고 생각해요.</p></div>
+<div class="ln c mi"><span class="sp">조미성</span><p>제가 생각하는 기획자는 자신에게 뚜렷한 상이 있고, 그것을 사람들에게 표현할 수 있는 사람에 가까워요. 전체를 조망하면서 어떤 것을 해보고 싶은지 생각하고, 그것이 가능하도록 구조를 만드는 통찰력이 있는 사람이요. 저는 주어진 큰 틀 안에서 필요한 내용을 찾아내고 세부적인 일을 구체화하는 방식에 익숙해요. 앞으로는 제가 축적해온 경험을 바탕으로 전체적인 방향을 직접 구상해보는 일도 해보고 싶어요.</p></div>
+<div class="ln"><span class="sp">임소영</span><p>연구보고서 한 권을 만들더라도 자료의 방향을 설정하고, 필요한 내용을 고르고, 읽는 사람이 이해할 수 있도록 구성하는 과정이 있잖아요. 그런 실무 과정에서 이루어지는 기획과 말씀하신 문화기획은 어떤 관계에 있다고 보세요?</p></div>
+<div class="ln mi"><span class="sp">조미성</span><p>업무의 어느 단계에든 기획은 들어 있다고 생각해요. 예산과 기간, 우리가 할 수 있는 일이 정해져 있으면 지금까지 경험한 것들을 바탕으로 필요한 요소를 찾아 구성할 수 있어요. 제가 생각하는 기획자의 모습은 거기에서 조금 더 나아가 큰 틀 자체를 만들어가는 사람이었던 것 같아요. 제가 익숙하게 해온 방식도 하나의 기획이겠지만, 스스로에게 그 이름을 붙이는 데에는 조금 더 신중한 편이에요.</p></div>
+<h3 class="kp qh"><span class="n">2.</span> 이 일을 계속하게 하는 것</h3>
+<div class="ln"><span class="sp">임소영</span><p>조미성 님은 처음부터 문화기획자를 목표로 플랜비에 합류하셨나요? 오랜 시간 여러 일을 해오셨는데, 이 일을 지속하게 한 경험은 무엇이었는지도 궁금해요.</p></div>
+<div class="ln mi"><span class="sp">조미성</span><p>처음부터 뚜렷하게 진로를 정해두었다기보다는 자연스럽게 인연이 이어졌어요. 졸업학기에 선생님의 수업을 듣다가 기획자 아카데미를 소개받았고, 동기와 함께 참여하게 됐어요. 이후 아르바이트와 인턴을 거치며 일을 시작했죠. 저희가 하는 일의 가치에 공감했고, 그 과정에서 느끼는 재미와 성장의 경험이 있어서 계속하게 된 것 같아요.</p></div>
+<div class="ln c mi"><span class="sp">조미성</span><p>이번에 사전자료를 작성할 때도 어떤 일이 가장 의미 있었는지 많이 고민했어요. 특정 프로젝트 하나를 고르기보다 세 가지 영역으로 나누어보게 됐어요. 첫 번째는 커뮤니티예요. 저는 한곳에서 시간이 쌓이면서 그곳의 분들과 관계를 맺고 같이 무언가를 만들어가는 데 즐거움을 느끼는 것 같아요.</p></div>
+<div class="ln c mi"><span class="sp">조미성</span><p>두 번째는 지역 조사예요. 잘 알려지지 않았던 이야기를 발견하는 과정에 흥미가 있어요. 조사할 때 당사자분들은 자신이 이야기하는 내용이 왜 중요한지 잘 모르시는 경우도 있어요. 그런데 서로 이야기를 나누다 보면 그분들이 자신이 해온 일이나 살아온 시간을 새롭게 바라보는 순간이 있어요. 저도 새로운 것을 알게 되고, 그분들도 자신의 경험을 돌아보게 되는 과정이 좋았어요.</p></div>
+<div class="ln c mi"><span class="sp">조미성</span><p>세 번째는 공공예술이에요. 조사하고 연구한 결과가 문서나 보고서로 정리되는 경우가 많다 보니, 그 내용을 조금 더 다양한 형태로 전달할 수 있으면 좋겠다는 생각을 해왔어요. 예술가들과 워크숍을 하고 계속 소통하면서 함께 기획하는 프로젝트에서는 조사와 연구가 새로운 시각적 결과물로 이어지는 것을 볼 수 있었고, 거기에서 성취감을 느꼈어요. 신초량 아카이브가 그런 경험으로 기억에 남아요.</p></div>
+<h3 class="kp qh"><span class="n">3.</span> 아래에서부터 차근차근 쌓아가는 방식</h3>
+<div class="ln"><span class="sp">최민영</span><p>여러 영역의 일 가운데 조미성 님이 특히 자신의 방식으로 잘 풀어갈 수 있다고 느끼는 것은 무엇인가요? 지역을 조사하는 일도 종류에 따라 접근 방법이 다를 것 같은데, 어떤 방식의 연구가 잘 맞는지도 궁금해요.</p></div>
+<div class="ln mi"><span class="sp">조미성</span><p>평소에는 내향적인 편이지만 업무를 할 때는 조금 달라지는 것 같아요. 처음에는 낯을 가리더라도 시간이 쌓이면 새로운 분들과 이야기하고 관계를 만들어가는 일에 익숙해져요. 마을잡지를 만들 때는 토요일에도 주민분들을 만나고 밤늦게까지 함께 회의를 하기도 했어요. 거의 가족처럼 지냈고 지금까지도 관계가 이어지고 있어요.</p></div>
+<div class="ln c mi"><span class="sp">조미성</span><p>연구 가운데서는 생활문화 조사처럼 구체적인 대상에서 출발해 내용을 축적해 나가는 방식이 저에게 잘 맞는 것 같아요. 중장기 발전계획처럼 거시적인 관점에서 전체의 구조를 먼저 만들어야 하는 연구에서는 다른 접근 방식이 필요하더라고요. 자료를 어디까지 조사할지, 어떤 내용을 선별할지 판단하는 것도 중요한 일이에요.</p></div>
+<div class="ln c mi"><span class="sp">조미성</span><p>저는 차근차근 내용을 체화하면서 아래에서부터 올라가는 편이에요. 하나씩 조사하다 보면 서로 연결되는 이야기가 보이고, 이것도 중요하고 저것도 중요하다는 생각이 들거든요. 그러다 보니 연구의 범위를 정하는 과정에서 고민이 많아지기도 해요. 큰 관점에서 우선순위를 정하는 방식도 함께 익혀가고 싶어요.</p></div>
+<h3 class="kp qh"><span class="n">4.</span> 문서 너머의 가능성</h3>
+<div class="ln"><span class="sp">최민영</span><p>오랫동안 축적해온 지역의 자료나 조사 결과를 다른 방식으로 전달할 수 있다면 어떤 작업을 해보고 싶으세요? 조미성 님이 앞으로 더 탐구하고 싶은 표현 방식이 궁금해요.</p></div>
+<div class="ln mi"><span class="sp">조미성</span><p>가시적으로 보여주는 역량을 조금 더 키워보고 싶어요. 회사의 일이든 개인의 일이든 조사한 내용이 문서로만 남는 것이 아니라 다른 방식으로도 전달될 수 있잖아요. 책자는 디자이너와 협업해 구성할 수 있는데, 공간이나 전시를 만든다면 그 내용을 어떻게 배치하고 보여줄지까지 구체적으로 생각해볼 수 있으면 좋겠어요.</p></div>
+<div class="ln c mi"><span class="sp">조미성</span><p>제가 예술가처럼 모든 것을 직접 구현할 필요는 없다고 생각해요. 다만 예술가나 디자이너와 협업할 때 기본적인 시각적 방향을 제안할 수 있는 역량이 있으면 좋겠다는 생각은 있어요.</p></div>
+<div class="ln"><span class="sp">임소영</span><p>조사한 데이터를 시각적으로 풀어내는 작업이나 아카이브 전시처럼 자료 자체가 공간에서 새로운 경험이 되는 사례도 있잖아요. 그런 방식도 생각하고 계신가요?</p></div>
+<div class="ln mi"><span class="sp">조미성</span><p>맞아요. 저희가 주로 텍스트 기반으로 일을 하다 보니 전시를 구상해도 텍스트를 어디에 배치할지부터 생각하게 되는데, 그 이상의 방식도 있을 것 같아요. 신초량 아카이브나 다른 사업에서 웹사이트를 제작할 때는 참고자료를 찾아 디자이너와 논의하며 구현해 본 경험이 있어요. 앞으로는 기존에 해왔던 방식에 새로운 표현과 매체를 더해 조사와 기록의 결과를 더 다양하게 보여주고 싶어요.</p></div>
+<p class="fn">※ 차담은 전체 인터뷰의 주요 내용을 주제별로 선별하고, 질문의 통합과 답변의 재배열·생략·윤문을 거친 전시용 편집 원고이다. 축자 전사본이 아니다.</p>
+<h2 class="kp">차담을 마치고</h2>
+<p>조미성과 이야기를 나누며 하나의 사업이 끝난 뒤에도 남아 있는 시간에 대해 생각하게 되었다. 수영성문화마을에서 이어온 관계와 대평동에서 여러 해에 걸쳐 축적한 기록은 각각의 사업 기간만으로 설명하기 어려운 경험이었다. 새로운 기획을 제안하는 일만큼 이미 존재하는 이야기에 시간을 들이고, 다음 활동에 필요한 자료와 관계를 만들어가는 일에도 주목하고 싶었다.</p>
+<p>무엇보다 조사한 내용을 문서 너머의 언어로 보여주고 싶다는 이야기는 이번 협업에도 남는 질문이었다. 충분히 쌓인 기록을 어떻게 다시 꺼내고, 그것을 필요로 하는 사람과 만날 수 있도록 할 것인지. 조미성과의 차담을 계기로 우리 역시 기록을 전달하는 방식에 대해 생각하게 되었다.</p>
+</template>
+</section>
+<section class="bk" id="lee-kyungmin" data-run="02 여섯 사람과의 차담 · 이경민" aria-label="이경민">
+<div class="bookw"><div class="railw"><div class="rail" tabindex="0" role="region" aria-label="이경민, 옆으로 넘겨 읽기"></div><p class="ldg">책을 펼치는 중…</p></div>
+<div class="pill"><button type="button" class="nv pv" aria-label="이전 쪽">←</button><span class="pn"><span class="bkc" aria-live="polite"></span></span><button type="button" class="nv nx" aria-label="다음 쪽">→</button></div>
+<div class="bkp"><i></i></div></div>
+<template>
+<section class="fp opn" data-pgc="op"><div class="ot"><h1>이경민</h1><p>함께 만든 일에서 나의 일을 발견하기</p></div></section>
+<figure class="sp one"><div class="spi"><img src="img/ph/p-lee.jpg" alt="이경민 인물사진" loading="lazy" decoding="async"></div><figcaption>사진. 임소영</figcaption></figure>
+<h2 class="kp">인물 소개</h2>
+<p>이경민 대리는 대학 시절 시각예술과 전시기획에 관심이 많았다고 한다. 특히 자료를 발굴하고 해석하며 기획자의 관점으로 이야기를 구성하는 아카이브 전시에 매력을 느꼈다. 대학 졸업을 앞두고 연수단원 지원사업을 통해 플랜비와 인연을 맺었고, 이후 정규직으로 전환되어 여러 지역문화 프로젝트를 경험해 왔다.</p>
+<p>이번 차담을 준비하면서 이경민은 입사 이후 참여했던 사업들을 하나씩 다시 살펴보았다고 한다. 즐거웠던 경험은 많았지만 대표적인 프로젝트를 선정할 때에는 자신의 역할과 기여를 중요한 기준으로 삼았다고 이야기했다. 하나의 결과물이 만들어지는 과정에서 자신이 어떤 일을 했는지를 돌아보는 시간이기도 했다.</p>
+<p>기장 문동의 어촌마을에서 주민들과 문화 프로그램을 만들어가는 일에는 특별한 애정을 가지고 있었다. 주민 한 사람 한 사람을 만나고, 프로그램에 대한 반응을 직접 확인하면서 성취감을 느낀다는 이야기였다. 다섯 마을을 소개하는 지도와 안내서를 직접 기획하고 제작한 경험도 콘텐츠를 만드는 일에 대한 관심을 구체화하는 계기가 되었다고 한다.</p>
+<p>대학 시절의 관심이 전시라는 형식에 있었다면, 지금은 지역의 이야기를 발견하고 여러 매체를 통해 전달하는 일로 관심이 확장되었다고 한다. 언젠가는 이야기의 발굴부터 직접 시작하여 자신의 관점을 담은 콘텐츠를 만들고 싶다는 바람도 들려주었다.</p>
+<h2 class="kp">그가 해온 일</h2>
+<div class="gx"><div class="gxl">부분의 업무에서 전체의 과정으로</div><div class="mx">
+<div class="mxh"><span></span><b>조사</b><b>기획</b><b>제작·운영</b><b>소통·관계</b><b>결과물·후속</b></div>
+<div class="mxr"><div class="nm">입사 초기<small>생활문화 조사 · 청년센터 전시</small></div><i class="p" data-l="조사">인터뷰, 자료조사</i><i data-l="기획"></i><i class="p" data-l="제작·운영">청년센터 전시 꾸미기</i><i data-l="소통·관계"></i><i data-l="결과물·후속"></i></div>
+<div class="mxr"><div class="nm">문오성<small>2025 · 다섯 마을 지도와 안내서</small></div><i class="f" data-l="조사">사전 조사, 현장 답사</i><i class="f" data-l="기획">관광콘텐츠 콘셉트 설정</i><i class="f" data-l="제작·운영">내용 구성, 원고 집필, 사진 선별</i><i class="f" data-l="소통·관계">디자인 스튜디오와의 소통</i><i class="f" data-l="결과물·후속">최종 배포</i></div>
+<div class="mxr"><div class="nm">문동 어촌신활력증진사업<small>2025–2026 · SW 커뮤니티 사업 PM</small></div><i data-l="조사"></i><i class="f" data-l="기획">프로그램 기획·개발</i><i class="f" data-l="제작·운영">홍보와 참여자 모집, 현장 운영</i><i class="f" data-l="소통·관계">협력 예술가·단체 소통, 주민 관계 형성</i><i class="d" data-l="결과물·후속">후속 활동 구상</i></div>
+</div>
+<div class="mxlg"><span class="f">직접 맡은 일</span><span class="p">부분적으로 참여한 일</span><span class="d">지금 구상하고 있는 일</span></div></div>
+<h3 class="pjt kp">문동 어촌신활력증진사업 SW 커뮤니티 사업</h3>
+<p class="pjm kp">2025–2026 · 어업인건강생활지원서비스 · 압화공방 · 시니어필라테스 · 트로트창작단</p>
+<div class="role"><b>맡은 일</b><p>프로그램 기획·개발, 홍보와 참여자 모집, 협력 예술가·단체 소통, 현장 운영, 주민 관계 형성 및 후속 활동 구상</p></div>
+<p>기장군 문동생활권 어촌 주민들의 건강관리와 문화적 경험을 연결하는 커뮤니티 사업이다. 이경민은 입사 전부터 주민들과 긴 호흡으로 소통하는 마을사업을 경험하고 싶었다고 한다. 2025년 말 SW 사업에 합류해 어업인건강생활지원서비스의 프로젝트 매니저(PM)를 맡았다.</p>
+<p>〈압화공방〉은 어르신들의 인지기능 향상과 공예활동을 연결하고, 〈시니어필라테스〉는 주민들의 신체적 특성을 고려한 운동을 제안한다. 〈트로트창작단〉은 마을의 이야기를 발굴하여 노래로 만들어가는 프로그램이다. 건강생활지원이라는 목적을 유지하면서도 주민들이 문화적 경험으로 즐길 수 있는 형태를 구성하는 데 주력했다고 한다.</p>
+<p>초기 기획안을 여러 차례 검토하며 플랜비가 마을사업에서 축적한 경험과 동료들의 의견, 협력 예술가의 제안을 반영했다. 수업을 운영하는 방식과 주민을 맞이하는 과정에도 신경을 썼다고 한다. 처음에는 프로그램을 하나하나 설명하며 참여를 권해야 했지만, 몇 회차에 걸쳐 관계가 쌓이면서 주민들이 먼저 반갑게 맞이하고 다음 프로그램에도 자연스럽게 참여하는 모습을 볼 수 있었다.</p>
+<p>압화공방에서 제작한 작품은 전시에 활용했고, 트로트 프로그램에서 만든 노래는 마을 홍보곡으로 활용할 계획이라고 한다. 그 과정에서 다큐멘터리 제작과도 연결되었다. 앞으로는 외부 기획자가 물러난 뒤에도 주민들이 자발적인 모임과 활동을 이어갈 수 있도록 후속 프로그램의 방향을 고민하고 있다.</p>
+<figure class="sp"><div class="spi"><span>프로젝트 이미지</span></div><figcaption>문동 어촌신활력증진사업 SW 커뮤니티 사업, 2025–2026</figcaption></figure>
+<h3 class="pjt kp">문오성: 다섯 마을 지도, 다섯 마을 안내서</h3>
+<p class="pjm kp">2025 · 문오성 로컬 관광콘텐츠</p>
+<div class="role"><b>맡은 일</b><p>사전 조사·답사, 관광콘텐츠 콘셉트 설정, 내용 구성, 원고 집필, 사진 선별, 디자인 스튜디오와의 소통 및 최종 배포</p></div>
+<p>문오성의 다섯 마을을 소개하는 지도와 안내서를 제작한 프로젝트다. 이경민은 사전 조사와 현장 답사에서부터 기획, 원고 작성, 디자인 협업, 제작과 배포까지 전체 과정을 맡았다는 점에서 애착이 있는 사업이라고 소개했다.</p>
+<p>본문을 직접 쓰고 사진을 하나씩 선별하는 작업에는 상당한 시간이 들었지만, 지역에서 발견한 이야기를 직접 편집할 수 있어 즐거웠다고 한다. 일반적인 지역 기록과 관광콘텐츠는 비슷해 보이면서도 실제 방문자가 필요로 하는 정보와 경험을 고려한다는 점에서 다른 접근이 필요했다.</p>
+<p>제작 당시에는 마을사업에 본격적으로 참여하기 전이어서 지역에 대한 이해를 더 깊게 쌓고 싶다는 아쉬움이 남았다고 한다. 디자인 방향을 구체적으로 제시하고 협업 과정에서 자신의 의견을 명확하게 전달하는 일도 중요한 경험이었다. 제작 이후에는 상업시설의 포함 기준과 관련해 여러 의견을 접하면서 지역콘텐츠가 지역 내부의 관계와도 연결된다는 점을 알게 되었다.</p>
+<p>완성된 지도와 안내서는 관련 시설에 배포되어 관광객이 활용할 수 있도록 했다. 다음에는 결과물을 제작하는 데서 그치지 않고 실제 지역을 방문하고 경험하는 프로그램, 여행 동선과 연계하는 방식까지 기획 단계에서 함께 설계하고 싶다고 한다.</p>
+<figure class="sp"><div class="spi"><span>프로젝트 이미지</span></div><figcaption>문오성: 다섯 마을 지도, 다섯 마을 안내서, 2025</figcaption></figure>
+<h2 class="kp">차담의 기록</h2>
+<h3 class="kp qh"><span class="n">1.</span> 재미있었던 일에서 내가 기여한 일로</h3>
+<div class="ln"><span class="sp">최민영</span><p>이경민 대리님은 대학 시절 시각예술과 전시에 관심이 있었다고 들었어요. 어떤 계기로 플랜비에 합류하게 되었나요? 이번에 그동안 참여했던 프로젝트를 돌아보고 대표적인 경험을 선정하셨는데 그 기준도 궁금해요.</p></div>
+<div class="ln mi"><span class="sp">이경민</span><p>연수단원 지원사업으로 들어왔어요. 졸업을 앞두고 진로를 구체적으로 정하고 싶어서 일자리를 찾다가 연수단원 사업을 알게 됐어요. 대학생 때는 전시 쪽에서 일하고 싶다는 마음이 컸어요. 공간 힘과 플랜비에도 지원했는데, 공간 힘에서는 전시를 경험해보고 싶었고 플랜비는 문화예술 분야에서 많이 들어본 이름이라 관심이 있었어요. 당시에는 두 조직이 하는 일의 차이를 지금처럼 구체적으로 알지는 못했어요.</p></div>
+<div class="ln c mi"><span class="sp">이경민</span><p>1년간 연수단원으로 일했고, 6개월 정도 지났을 때 정규직으로 함께 일해보지 않겠냐는 이야기를 들었어요. 그렇게 계속 다니고 있고요. 처음에는 사업에서 일부분을 담당하는 경우가 많았는데, 이번에 사전자료를 작성하면서 입사한 해부터 참여했던 사업들을 다시 살펴봤어요.</p></div>
+<div class="ln c mi"><span class="sp">이경민</span><p>청년센터의 전시를 꾸미거나 생활문화 조사에서 인터뷰를 하고 자료를 조사했던 경험처럼 즐거웠던 일들이 많았어요. 그런데 대표 프로젝트를 선정하려고 보니 어떤 역할을 맡았는지, 제가 어느 정도 기여했다고 생각하는지가 중요한 기준이 되더라고요. 기여도가 높은 사업에 애착이 더 가기도 하고요. 그렇게 자신이 참여했던 일을 돌아보는 것 자체가 의미 있었어요.</p></div>
+<h3 class="kp qh"><span class="n">2.</span> 전시에서 이야기의 발굴로</h3>
+<div class="ln"><span class="sp">최민영</span><p>이경민 님은 처음에 관심을 가졌던 전시라는 형식 외에도 지역 조사나 콘텐츠 제작, 마을사업 등 여러 일을 경험해 오셨잖아요. 처음의 관심이 지금은 어떻게 달라졌는지, 앞으로 어떤 일을 만들어보고 싶은지 궁금해요.</p></div>
+<div class="ln mi"><span class="sp">이경민</span><p>지금도 전시 사업이 있으면 해보고 싶다고 이야기해요. 대학 밖에서 전시를 직접 배우고 싶었던 마음이 있었거든요. 다만 예전처럼 꼭 전시라는 형식에 한정해서 생각하지는 않는 것 같아요.</p></div>
+<div class="ln c mi"><span class="sp">이경민</span><p>대학생 때는 전시를 보면 그 안에 담긴 메시지나 그것을 보여주는 방식이 굉장히 멋있어 보였어요. 제가 좋아했던 것은 아카이브 전시처럼 자료를 발굴하고 구성하는 기획자의 관점이 드러나는 전시였던 것 같아요. 미술 전공은 아니었으니까 제가 할 수 있는 전시는 무엇일까 생각했고, 학교에서도 아카이브의 중요성을 배웠어요.</p></div>
+<div class="ln c mi"><span class="sp">이경민</span><p>지금은 그 이야기를 꼭 전시로만 풀지 않아도 다양한 방식이 있다는 것을 알게 됐어요. 그래서 전시 자체에 대한 생각도 조금 달라진 것 같아요. 말하다 보니까 알겠네요. 지금은 무언가를 만드는 사람이 되고 싶다는 마음이 있어요. 아직 콘텐츠의 형태가 정확히 정해진 건 아니지만, 제 콘텐츠를 하나 만들어보고 싶어요.</p></div>
+<div class="ln c mi"><span class="sp">이경민</span><p>제가 할 수 있는 일이라면 텍스트를 가공하고 편집해서 보여주는 형태일 것 같아요. 온라인 사이트를 만들어 연재할 수도 있고 책자를 만들 수도 있고요. 그리고 발굴부터 시작했으면 좋겠어요. 어떤 지역의 이야기든, 지역의 사람이든 제가 직접 발굴하는 과정에서 시작해야 ‘내 콘텐츠’라고 할 수 있을 것 같아요.</p></div>
+<h3 class="kp qh"><span class="n">3.</span> 함께 만든 일을 나의 기획이라고 말할 수 있을까</h3>
+<div class="ln"><span class="sp">최민영</span><p>조직에서 하나의 프로젝트를 만들어갈 때에는 동료들과 생각을 나누고 각자의 역할을 수행하는 경우가 많잖아요. 공동으로 만들어낸 결과 안에서 자신의 기여를 어떻게 바라보시는지, 이경민 님에게 자신의 기획이라고 소개할 수 있는 일은 어떤 것인지 궁금해요.</p></div>
+<div class="ln mi"><span class="sp">이경민</span><p>저도 기획자에 대한 나름의 기준이 있어요. 꼭 기획자라는 명칭이 아니더라도 ‘이게 내 기획이야’라고 이야기할 수 있는 경험은 어떤 것일지 생각하게 되고요. 지금은 그 이력을 만들어가고 있는 과정인 것 같아요.</p></div>
+<div class="ln c mi"><span class="sp">이경민</span><p>제가 했던 사업들도 기획 단계부터 참여했지만 제 아이디어에서만 출발했다기보다는 동료들과 의견을 나누며 함께 발전시킨 기획이었어요. 제가 생각한 내용을 제안하면 수정하고 피드백을 받고, 그렇게 단계적으로 만들어갔거든요. 그래서 공동으로 만들어낸 일과 제 개인의 기획을 어떻게 구분해서 소개할 수 있을지 고민했어요.</p></div>
+<div class="ln c mi"><span class="sp">이경민</span><p>꼭 ‘기획자’라는 직함까지는 아니더라도 누군가에게 ‘이게 제 기획이에요’라고 소개할 수 있는 경험을 앞으로 더 쌓고 싶어요.</p></div>
+<div class="ln"><span class="sp">임소영</span><p>공동으로 만든 일이라도 각자가 수행한 역할과 기여를 이야기할 수 있을 것 같아요. 총괄기획과 세부 기획도 서로 다른 역할일 테고요.</p></div>
+<h3 class="kp qh"><span class="n">4.</span> 사람과 사람 사이에서 발견한 성취감</h3>
+<div class="ln"><span class="sp">최민영</span><p>문동 어촌신활력증진사업에 대한 사전자료에서 주민들과의 관계에 대한 애정이 느껴졌어요. 프로그램을 기획하고 운영하는 일과 직접 사람들을 만나 소통하는 일은 서로 연결되어 있을 텐데요. 어떤 순간에 성취감을 느끼시고, 현장에서 어떤 부분을 중요하게 생각하세요?</p></div>
+<div class="ln mi"><span class="sp">이경민</span><p>지금 하고 있는 커뮤니티 사업에서 성취감을 많이 느껴요. 주민분들을 만나면 반응을 바로 확인할 수 있거든요. 기뻐하시기도 하고 아쉬운 점을 말씀해주시기도 하고, 오늘 어땠는지 이야기를 직접 들을 수 있어요. 그만큼 제가 많이 애쓰는 사업이기도 하고요.</p></div>
+<div class="ln c mi"><span class="sp">이경민</span><p>평소에는 혼자 시간을 보내는 편인데, 일에서 누군가와 무언가를 함께 만들어야 한다고 생각하면 의지가 생겨요. 특히 일대일로 관계가 조금씩 가까워지는 과정에서 보람을 많이 느껴요. 마을사업은 주민 한 분 한 분과 연락하고 이야기하면서 진행되는 일이 많잖아요. 원래 해보고 싶었던 일이기도 했고 실제로 해보니 계속 경험해보고 싶어요.</p></div>
+<div class="ln c mi"><span class="sp">이경민</span><p>프로그램을 준비하고 운영하다 보면 챙겨야 할 것이 정말 많아요. 주민분들과 만나기 위해 필요한 것들도 있고 진행하시는 선생님들이 요청하시는 부분도 있고요. 하나의 작은 요소가 전체 진행에 영향을 줄 수 있다는 것을 경험하면서 세부적인 부분까지 신경 쓰고 있어요.</p></div>
+<div class="ln c mi"><span class="sp">이경민</span><p>생활문화 조사도 처음에는 어떤 자료에서부터 접근해야 할지 고민이 많았어요. 그런데 지금은 조사하거나 인터뷰를 할 때 제가 몰랐던 이야기를 발견하는 것이 재미있어요. 새로운 내용을 알아가고, 그걸 바탕으로 다음 질문을 생각할 수 있는 과정에 흥미를 느끼고 있어요.</p></div>
+<h3 class="kp qh"><span class="n">5.</span> 경험을 축적하는 일과 새로운 것을 발견하는 일</h3>
+<div class="ln"><span class="sp">최민영</span><p>이경민 님이 지금까지의 경험을 바탕으로 앞으로 더 발전시키고 싶은 부분이 있다면 무엇인가요? 새로운 이야기를 발견하거나 아이디어를 제안하는 일에 대해서도 평소에 생각해 오신 것이 있는지 궁금해요.</p></div>
+<div class="ln mi"><span class="sp">이경민</span><p>새로운 아이디어를 떠올리는 것과 그 생각을 정리해 다른 사람들에게 의견으로 제시하는 것에 대해 고민하고 있어요. 두 가지가 모두 기획 과정에서 중요하다고 생각하거든요.</p></div>
+<div class="ln c mi"><span class="sp">이경민</span><p>예전에는 많이 보고 돌아다니며 새로운 경험을 얻으려고 했어요. 그래서 스스로 아이디어가 많은 사람이라고 생각하기도 했고요. 요즘에는 일상과 업무가 익숙해지면서 접하는 것도 비슷해지는 것 같아요. 의식적으로 다른 경험을 만들어가는 시간이 필요하다고 느끼고 있어요.</p></div>
+<div class="ln c mi"><span class="sp">이경민</span><p>작년 말부터 그런 생각을 하게 됐고 올해 초 회사에서 면담할 때에도 이 부분을 이야기했어요. 기존 경험을 잘 활용하는 것과 동시에 익숙한 사고방식에서 벗어날 수 있는 경험을 더 만들어가고 싶어요.</p></div>
+<p class="fn">※ 차담은 전체 인터뷰의 주요 내용을 주제별로 선별하고, 질문의 통합과 답변의 재배열·생략·윤문을 거친 전시용 편집 원고이다. 축자 전사본이 아니다.</p>
+<h2 class="kp">차담을 마치고</h2>
+<p>이경민이 자신의 대표 프로젝트를 선정한 기준은 결과물의 규모보다 그 안에서 자신이 맡았던 일이었다. 이번 대화를 통해 공동으로 만든 일에도 각자가 발견한 의미와 애착이 있다는 것을 다시 생각하게 되었다. 주민의 반응을 살피고 관계를 이어가는 일, 자료를 고르고 원고를 쓰고 여러 의견을 조율하는 일은 결과물만 보아서는 충분히 드러나지 않는 경험들이었다.</p>
+<p>특히 이야기의 발굴부터 자신의 콘텐츠를 만들어보고 싶다는 말이 기억에 남는다. 전시를 만들고 싶었던 관심이 지역과 사람에 대한 기록으로 넓어진 과정처럼, 앞으로 어떤 이야기를 만나고 어떤 형식으로 풀어가게 될지도 궁금해졌다.</p>
+</template>
+</section>
+<section class="bk" id="min-jiwon" data-run="02 여섯 사람과의 차담 · 민지원" aria-label="민지원">
+<div class="bookw"><div class="railw"><div class="rail" tabindex="0" role="region" aria-label="민지원, 옆으로 넘겨 읽기"></div><p class="ldg">책을 펼치는 중…</p></div>
+<div class="pill"><button type="button" class="nv pv" aria-label="이전 쪽">←</button><span class="pn"><span class="bkc" aria-live="polite"></span></span><button type="button" class="nv nx" aria-label="다음 쪽">→</button></div>
+<div class="bkp"><i></i></div></div>
+<template>
+<section class="fp opn" data-pgc="op"><div class="ot"><h1>민지원</h1><p>조사하는 일과 이해하는 일 사이</p></div></section>
+<figure class="sp one"><div class="spi"><img src="img/ph/p-min.jpg" alt="민지원 인물사진" loading="lazy" decoding="async"></div><figcaption>사진. 임소영</figcaption></figure>
+<h2 class="kp">인물 소개</h2>
+<p>민지원 대리는 플랜비에 합류하기 전부터 영도를 기반으로 다양한 문화활동과 공동체 활동을 경험해 왔다고 한다. 마을에서 청소년들과 뮤지컬팀 ‘다원’을 만들고 공연을 기획했던 일, 알티비피얼라이언스에서 문화행사와 도시재생 사업, 시민참여 프로그램 등을 담당했던 이야기를 들려주었다.</p>
+<p>알티비피얼라이언스에서 일한 뒤에는 약 2년 동안 식물가게 ‘움트’를 운영했다. 영도 봉래동의 복합문화공간 ‘끄티 봉래’에서도 만날 수 있었던 이 가게는 식물을 키우며 얻었던 위안을 다른 사람들과 나누고 싶다는 마음에서 비롯되었다고 한다. 자신의 관심에서 출발해 브랜드를 만들고 운영하는 경험은 추구하는 가치와 경제적 활동의 관계를 고민하는 시간이 되었다고 한다.</p>
+<p>2024년 플랜비에 합류한 이후에는 지식공유실에서 지역 조사와 연구, 문화예술지원사업 현장조사 등에 참여했다. 영도 대평동 수리조선산업을 조사할 때는 산업의 현황뿐 아니라 그곳에서 일하는 사람들의 개인적인 역사에도 관심을 갖게 되었다고 한다. 공업사의 이름은 어떻게 지어졌는지, 그들은 어떤 계기로 이곳에 정착했는지. 연구 과정에서 생겨난 질문들을 언젠가 인문학적인 관점에서 더 깊이 살펴보고 싶다는 이야기를 들려주었다.</p>
+<p>이번 차담에서 민지원은 지금까지 해온 서로 다른 활동들을 다시 돌아보며 사람과 관계, 공동체라는 관심이 공통적으로 이어져 왔다는 사실을 발견했다고 이야기했다. 현장에서 직접 사람을 만나고 소통하는 일과 자신의 문제의식에서 출발하는 일에 관한 이야기가 자연스럽게 이어졌다.</p>
+<h2 class="kp">그가 해온 일</h2>
+<div class="gx"><div class="gxl">산업에 관한 조사에서 사람에 관한 질문으로</div><div class="df">
+<div><div class="dots" role="img" aria-label="대면 설문조사를 진행한 공업사 204곳 가운데 한 곳을 표시한 그림"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="me"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="dfc">점 하나가 대면 설문조사를 진행한 공업사 한 곳이다.</div></div>
+<div>
+<div class="num">204<small>곳</small></div>
+<div class="numc">대평동에서 대면 설문조사를 진행한 곳</div>
+<ol class="steps"><li>산업에 관한 조사</li><li>공업사 종사자와의 만남</li><li>개인의 삶과 역사에 대한 질문</li></ol>
+</div>
+</div></div>
+<h3 class="pjt kp">대평동 수리조선산업 연구사업</h3>
+<p class="pjm kp">2024–2025 · 백년공업사 기록화 기본구상(2024) · 수리조선산업 생태계 조사(2025) · 공업사 현황조사(2025)</p>
+<div class="role"><b>맡은 일</b><p>관련 사례 리서치, 대평동 및 수리조선산업 관련 기록물 조사·목록화, 공업사 현황조사, 204곳 대면 설문조사 참여 및 결과 분석</p></div>
+<p>영도 대평동의 수리조선산업을 조사하고 관련 기록물과 산업의 현황을 파악하는 일련의 연구다. 민지원이 플랜비에 입사한 후 처음 참여한 연구는 부산도시공사의 ‘백년공업사 기록화 기본구상’으로, 대평동의 공업사를 어떻게 기록할지 기본적인 방향을 수립하는 작업이었다.</p>
+<p>영도에서 오랜 시간 생활했지만 대평동에 대해서는 새롭게 알아갈 것이 많았다고 한다. 산업에 대한 이해를 쌓으며 공업사 관계자와 마을 어른들을 직접 만나 관계를 형성했던 경험이 개인적으로도 의미 있었다고 이야기했다.</p>
+<p>산업을 연구하기 위해서는 업체의 종류와 기술, 협력관계 등을 파악해야 한다. 그러나 현장에서 만난 사람들에게 공업사는 생업이 이루어지는 일터인 동시에 오랜 삶의 터전이었다. 정해진 기간과 예산 속에서 산업의 구조를 조사하는 것과 개별적인 삶을 충분히 이해하는 것 사이에는 차이가 있었다고 한다.</p>
+<p>사전자료에서 민지원은 서울 세운상가나 대구 철공소 거리처럼 산업의 기록을 인문적인 접근과 연결해보고 싶다는 바람을 전했다. 업체 이름을 기록하고 공간이 형성된 과정을 살펴보며 구술을 통해 한 사람의 생애를 알아가는 일이다. 기존 연구의 성과를 바탕으로 다른 질문을 더해볼 수 있는 지점이었다.</p>
+<figure class="sp"><div class="spi"><span>프로젝트 이미지</span></div><figcaption>대평동 수리조선산업 연구사업, 2024–2025</figcaption></figure>
+<h3 class="pjt kp">부산문화재단 부산문화예술지원사업 현장조사(모니터링)</h3>
+<p class="pjm kp">2025–2026 · 문화예술지원사업 현장 모니터링</p>
+<div class="role"><b>맡은 일</b><p>현장조사 운영, 평가위원 관리 및 소통, 선정 예술인·단체 모니터링, 결과 분석, 관계자 의견을 반영한 운영 절차 개선</p></div>
+<p>부산문화재단의 문화예술지원사업에 선정된 예술인과 단체의 활동을 현장에서 살펴보고, 조사 결과를 분석하는 프로젝트다. 민지원은 2025년과 2026년 연이어 이 사업에 참여하며 운영 전반을 담당했다.</p>
+<p>첫해에는 정해진 업무를 수행하는 데 집중했다면, 이듬해에는 재단과 평가위원, 선정 예술인·단체의 의견을 참고해 운영 방식을 개선하고 보다 효율적인 업무 절차를 마련하는 데 관심을 두었다고 한다.</p>
+<p>특히 모니터링이 예술인과 단체에게 단순히 평가를 받는 절차로 인식될 수도 있다는 점을 고려했다. 현장조사가 왜 필요한지, 그 목적과 의미를 어떻게 전달할지에 대한 고민이 있었다고 한다. 다양한 전시와 공연 현장을 접하며 부산에서 이루어지는 문화예술 활동의 폭을 새롭게 알게 된 것도 의미 있는 경험이었다.</p>
+<figure class="sp"><div class="spi"><span>프로젝트 이미지</span></div><figcaption>부산문화재단 부산문화예술지원사업 현장조사(모니터링), 2025–2026</figcaption></figure>
+<h3 class="pjt kp">문화다양성 부산 주간행사</h3>
+<p class="pjm kp">2026 · 시민참여 체험프로그램 기획 및 운영</p>
+<div class="role"><b>맡은 일</b><p>주제에 맞는 체험프로그램 구성, 세부 계획 수립, 참여자 신청과 대기 방식 설계, 현장 운영 및 상황 대응</p></div>
+<p>문화다양성의 의미를 시민들이 일상 속에서 경험할 수 있도록 다양한 프로그램을 마련한 행사다. 민지원은 주간행사 가운데 체험프로그램의 기획과 계획 수립, 운영을 맡았다. 플랜비에 합류한 뒤 처음 시민을 대상으로 직접 기획한 프로그램이었다.</p>
+<p>짧은 준비 기간과 한정된 예산 안에서 문화다양성이라는 주제를 드러내면서 시민들이 흥미롭게 참여할 수 있는 체험을 구성하는 데 고민이 많았다고 한다. 프로그램의 내용뿐 아니라 신청과 대기 과정에서 발생할 수 있는 불편을 줄이는 방식까지 함께 설계했다.</p>
+<p>프로그램의 참여가 활발했고, 현장에서 참여자의 반응과 결과를 직접 확인할 수 있었다는 점에서 보람을 느꼈다고 한다. 이전 직장에서 경험했던 시민참여 프로그램과 마을공동체 활동에서 익혀온 현장 감각을 다시 활용할 수 있었던 작업이기도 했다.</p>
+<figure class="sp"><div class="spi"><span>프로젝트 이미지</span></div><figcaption>문화다양성 부산 주간행사, 2026</figcaption></figure>
+<h2 class="kp">차담의 기록</h2>
+<h3 class="kp qh"><span class="n">1.</span> 자신의 관심에서 출발한 일</h3>
+<div class="ln"><span class="sp">최민영</span><p>민지원 대리님은 플랜비에 합류하기 전에 알티비피얼라이언스에서 일하셨고, 이후 직접 식물가게를 운영하셨잖아요. 자신이 좋아하는 것을 하나의 일로 만들어본 경험에 대해 듣고 싶어요. 식물이라는 소재를 선택한 이유와 그 일을 시작하게 된 과정이 궁금해요.</p></div>
+<div class="ln mi"><span class="sp">민지원</span><p>본격적인 직장생활은 RTBP가 처음이었어요. 20대 후반이었는데 일과 자아, 커리어의 관계를 많이 고민했던 시기였어요. 몸과 마음이 힘들었을 때 식물을 키우며 큰 위안을 얻었고요. RTBP에서 창업하신 대표님들을 만나다 보니 언젠가는 제 일을 해보고 싶다는 생각도 생겼어요.</p></div>
+<div class="ln c mi"><span class="sp">민지원</span><p>제가 무엇을 좋아하는지 생각하다가 식물을 떠올렸어요. 식물 관리와 관련된 사업도 생각했는데, 우선 시장성과 제 역량을 살펴보고 싶어서 ‘움트’라는 작은 식물가게를 시작했어요. 가게의 브랜딩과 마케팅을 직접 해본 것도 처음이었는데, 제 일이라는 생각 때문에 굉장히 즐거웠어요.</p></div>
+<div class="ln c mi"><span class="sp">민지원</span><p>제가 식물을 키우면서 받은 위안을 다른 분들도 경험했으면 했어요. 손님이 예쁜 식물을 사서 키우다가 잘 자라지 않으면 마음이 상할 수도 있잖아요. 그래서 처음 키우는 분들에게는 비교적 잘 자라고 부담 없이 구입할 수 있는 식물을 추천했어요. 그러다 보니 가게를 운영하기 위한 수익과 제가 중요하게 생각한 가치 사이에서 균형을 잡는 일이 쉽지만은 않았어요. 식물 관리와 판매, 홍보까지 혼자 담당하면서 지속적으로 일을 운영하는 데 필요한 여러 조건도 경험하게 됐어요.</p></div>
+<div class="ln"><span class="sp">최민영</span><p>이후 플랜비에는 어떻게 합류하게 되셨나요?</p></div>
+<div class="ln mi"><span class="sp">민지원</span><p>잠시 쉬면서 채용 공고를 찾아보기 시작했어요. 언니가 플랜비의 문화예술 아카데미에 참여한 적이 있어서 공고를 보고 알려줬어요. 그렇게 지원했고 대리로 입사하게 됐죠. 경력직으로 다른 조직에 합류하는 건 처음이었고 이전과는 업무의 성격도 달라서 새로운 경험이었어요.</p></div>
+<h3 class="kp qh"><span class="n">2.</span> 문화예술을 통해 사람들이 연결되는 경험</h3>
+<div class="ln"><span class="sp">임소영</span><p>민지원 님이 이전부터 마을공동체 활동을 해오셨다는 이야기도 들었어요. 청소년들과 뮤지컬팀을 만들었던 경험이 이후 문화예술 분야에서 일을 하게 된 것과 어떻게 연결됐는지 궁금해요.</p></div>
+<div class="ln mi"><span class="sp">민지원</span><p>스무 살 때부터 영도에서 살았는데, 어머니가 시민운동과 마을공동체 활동을 하셨어요. 동삼동에서 꿈다락 프로그램을 운영할 때 저도 보조강사이자 기획 역할로 참여했어요. 중학생들과 뮤지컬 프로그램을 진행했는데 끝난 뒤에도 계속하고 싶다는 친구들이 있어서 팀을 만들게 됐어요.</p></div>
+<div class="ln c mi"><span class="sp">민지원</span><p>영도에서 친구들을 모집해 20명 정도로 시작했고, 오리엔테이션과 연습 구성, 공연장 대관, 공연까지 준비했어요. 한 4년 정도는 거의 혼자 운영했고 공동체의 후원비로 꾸려갔어요. 그때는 기획팀이라고 불렀지만 기획이라는 일을 전문적으로 이해하고 시작한 건 아니었어요. 필요한 일을 하나씩 하면서 공연이 이루어지도록 만들었죠.</p></div>
+<div class="ln c mi"><span class="sp">민지원</span><p>팀 이름이 ‘다원’이었고 2014년부터 2024년까지 거의 10년 가까이 이어졌어요. 저는 직장생활을 하면서 중간에 나왔다 들어가기도 했고요. 배우와 스태프로 참여한 친구들이 함께 결과를 만들고 성취감을 느끼는 과정이 즐거웠어요. 문화를 매개로 사람들이 연결되는 일이 굉장히 의미 있다는 걸 그때 어렴풋이 알게 된 것 같아요.</p></div>
+<div class="ln"><span class="sp">임소영</span><p>여러 사람의 의견을 듣고 함께 일하는 방식을 자연스럽게 경험했던 시간이기도 하네요. 그런 경험은 실제 업무에서도 영향을 주었나요?</p></div>
+<div class="ln mi"><span class="sp">민지원</span><p>그런 면이 있었던 것 같아요. 어머니가 마을공동체에서 여러 분들과 회의하고 교육하는 모습을 보면서 자연스럽게 배운 것이 있었어요. 퍼실리테이션을 별도로 배우기 전에도 회의는 어떻게 하고 서로 다른 의견은 어떻게 조율하는지 가까이에서 경험했으니까요. 대학을 졸업하고 부산에 돌아왔을 때 영도의 청년 일자리 매칭 사업에서 RTBP 채용 공고를 보면서 제가 경험해본 문화기획과 행사 운영을 다시 해볼 수 있겠다고 생각했어요.</p></div>
+<h3 class="kp qh"><span class="n">3.</span> 주어진 조건에서 시작하는 일과 나로부터 시작하는 일</h3>
+<div class="ln"><span class="sp">최민영</span><p>민지원 님은 이전 직장에서도 문화행사나 주민 프로그램을 진행했고 지금도 연구와 시민참여 사업을 경험하고 계시잖아요. 스스로 자신의 역할을 어떻게 소개하고 싶은지, 기획이라는 말에 대해서는 어떤 생각을 가지고 있는지 궁금해요.</p></div>
+<div class="ln mi"><span class="sp">민지원</span><p>RTBP에서 디제잉 행사나 봉산마을 도시재생 과정의 주민 대상 프로그램 등을 기획했어요. 당시에는 주어진 조건을 잘 풀어내는 실무라는 생각이 컸고, 제가 기획자로서 무언가를 설계한다는 인식은 상대적으로 적었어요. 제가 생각하는 기획의 범위가 넓다 보니 그 명칭을 스스로에게 붙이는 데 조심스러웠던 것 같아요.</p></div>
+<div class="ln c mi"><span class="sp">민지원</span><p>저에게 기획은 조금 더 자율성을 가지고 제 문제의식에서 출발하는 것에 가까워요. 저는 그동안 프로젝트 매니저나 운영자에 가깝다고 생각해왔고요. 그런데 제 관심에서 출발하는 기획도 해보고 싶어요. 그만큼 과정과 결과에 대한 부담이 있는 것 같아요. 익숙한 역할에 머물고 싶은 마음과 새로운 것을 시도하고 싶은 마음이 함께 있어요.</p></div>
+<div class="ln c mi"><span class="sp">민지원</span><p>생각해보면 식물가게는 제가 기획했다고 말할 수 있을 것 같아요. 완전히 저로부터 시작했으니까요. 회사에서 해온 일과는 출발점이 다르다는 생각이 들었어요.</p></div>
+<h3 class="kp qh"><span class="n">4.</span> 산업을 조사하다 사람의 삶을 발견하다</h3>
+<div class="ln"><span class="sp">최민영</span><p>대평동 수리조선산업 연구는 산업의 구조와 현황을 살펴보는 프로젝트였지만 그 과정에서 사람들의 삶에 관한 질문이 생겼다고 하셨잖아요. 실제로 현장에서 어떤 이야기가 궁금했고, 그 경험을 어떤 방식으로 확장해보고 싶으세요?</p></div>
+<div class="ln mi"><span class="sp">민지원</span><p>대평동 연구가 의미 있었다고 생각한 이유를 돌아보니 마을 어른들과 관계를 형성했던 경험이 좋았기 때문이더라고요. 생각해보면 저는 관계나 커뮤니티, 네트워크에 관심이 있었던 것 같아요.</p></div>
+<div class="ln c mi"><span class="sp">민지원</span><p>수리조선업체 사장님들을 만나면서 저분은 어떻게 살아왔을까, 어떤 계기로 이곳에 오게 되셨을까 하는 개인적인 궁금증이 계속 생겼어요. 공식 연구에서는 산업 중심으로 접근해야 했지만 별도의 작업을 할 수 있다면 업체 이름은 어떻게 지었는지, 대평동에 어떻게 정착하게 됐는지 같은 이야기를 조금 더 파고들어보고 싶어요.</p></div>
+<div class="ln c mi"><span class="sp">민지원</span><p>아카이빙 자체에도 흥미가 있어요. 자료를 모으는 데서 끝나는 것이 아니라 인문적인 접근을 더해 풀어보고 싶다는 생각이 있고요. 정책연구처럼 미래의 큰 틀을 구상하는 일과 비교했을 때는 사람을 직접 만나 구체적인 이야기를 발굴하는 조사에서 제 관심과 성취감을 더 발견하는 편이에요. 연구가 실제로 어떻게 활용될 수 있는지도 계속 궁금하고요.</p></div>
+<h3 class="kp qh"><span class="n">5.</span> 현장에서 발견하는 일의 즐거움</h3>
+<div class="ln"><span class="sp">임소영</span><p>문화다양성 주간행사에서는 시민참여 프로그램을 기획하고 운영하셨죠. 민지원 님이 현장에서 느끼는 재미와 조사 업무에서 느끼는 성취감은 어떤 차이가 있나요?</p></div>
+<div class="ln mi"><span class="sp">민지원</span><p>체험프로그램을 운영했던 일이 굉장히 재미있었어요. RTBP에서 경험했던 일과 닮아 있어서 익숙한 즐거움이 있었어요. 현장에서 프로그램이 매끄럽게 돌아가고 참여자의 반응을 즉각 확인할 수 있다는 점도 좋았고요.</p></div>
+<div class="ln c mi"><span class="sp">민지원</span><p>저는 현장을 좋아하는 편이에요. 사무실에서 업무를 오래 하는 것과 현장에서 사람을 만나며 진행하는 것은 에너지를 쓰는 방식이 좀 다른 것 같아요. 예상하지 못한 문제가 생겼을 때 상황을 파악하고 해결하면서 느끼는 성취감도 있어요. 그런 현장성이 있는 사업을 경험하고 싶다는 이야기를 회사에서도 해왔어요.</p></div>
+<div class="ln c mi"><span class="sp">민지원</span><p>이번에 자료를 정리하고 이야기를 나누면서 제가 커뮤니티에 관심을 가지고 있다는 것도 다시 알게 된 것 같아요. 그동안 해왔던 서로 다른 일들을 돌아보니 사람들과 관계를 형성하는 경험이 저에게 중요했다는 생각이 들었어요.</p></div>
+<p class="fn">※ 차담은 전체 인터뷰의 주요 내용을 주제별로 선별하고, 질문의 통합과 답변의 재배열·생략·윤문을 거친 전시용 편집 원고이다. 축자 전사본이 아니다.</p>
+<h2 class="kp">차담을 마치고</h2>
+<p>민지원이 수리조선산업을 조사하며 사람들의 삶에 대한 질문을 갖게 되었다는 이야기는 이번 협업과도 닮아 있었다. 우리 역시 플랜비라는 조직의 사업과 활동을 살펴보는 데서 시작했지만, 구성원들을 만나면서 한 사람의 직업과 삶에 관한 질문이 자연스럽게 생겨났다.</p>
+<p>식물가게와 뮤지컬팀, 지역 조사와 현장 프로그램은 다른 성격의 일이었지만, 그 경험들을 함께 돌아보는 과정에서 민지원이 어떤 순간에 즐거움을 느끼고 무엇에 관심을 가져왔는지 조금씩 알아갈 수 있었다. 처음의 조사에서 미처 예상하지 못했던 이야기를 만나는 것, 그 이야기가 다시 새로운 질문으로 이어지는 과정에 대해 생각해볼 수 있는 시간이었다.</p>
+</template>
+</section>
+<section class="bk" id="seo-boeun" data-run="02 여섯 사람과의 차담 · 서보은" aria-label="서보은">
+<div class="bookw"><div class="railw"><div class="rail" tabindex="0" role="region" aria-label="서보은, 옆으로 넘겨 읽기"></div><p class="ldg">책을 펼치는 중…</p></div>
+<div class="pill"><button type="button" class="nv pv" aria-label="이전 쪽">←</button><span class="pn"><span class="bkc" aria-live="polite"></span></span><button type="button" class="nv nx" aria-label="다음 쪽">→</button></div>
+<div class="bkp"><i></i></div></div>
+<template>
+<section class="fp opn" data-pgc="op"><div class="ot"><h1>서보은</h1><p>보이는 것을 만드는 보이지 않는 과정</p></div></section>
+<figure class="sp one"><div class="spi"><img src="img/ph/p-seo.jpg" alt="서보은 인물사진" loading="lazy" decoding="async"></div><figcaption>사진. 임소영</figcaption></figure>
+<h2 class="kp">인물 소개</h2>
+<p>디자인을 전공한 서보은은 역사와 문화에 관한 콘텐츠, 전시와 출판물에 관심이 많았다고 한다. 2026년 3월 연수단원으로 플랜비에 합류하면서 문화예술 분야에서 디자인 업무를 경험하고 있다. 처음 기대했던 출판·편집 디자인뿐 아니라 조사사업과 행사 등 여러 업무를 접하면서 디자인이 프로젝트 안에서 만들어지는 과정에 대해 이야기해 주었다.</p>
+<p>사전자료에서는 특히 자신이 제작한 결과물뿐 아니라 그것이 실제로 만들어지기까지의 과정을 세밀하게 설명했다. 지역예술인 현황조사의 포스터를 제작하면서 정보 전달과 시각적 표현의 균형을 고민했던 일, 문화다양성 주간행사의 색상과 소재, 인쇄 방식 등을 검토하고 제작업체와 소통했던 일이었다.</p>
+<p>화면에서 보는 색상이 인쇄물에서 어떻게 다르게 나타나는지, 에코백의 소재와 본체 및 끈의 색이 제작 과정에서 어떻게 달라질 수 있는지에 관한 구체적인 설명이 기억에 남았다. 행사 공간에서 자신의 디자인을 직접 보면서 이미지나 글자가 실제로 어떻게 읽히는지도 확인할 수 있었다고 한다.</p>
+<p>서보은은 기존의 기획을 이해한 다음 시각적인 관점에서 다시 기획하는 과정이 필요하다고 이야기했다. 출판·편집뿐 아니라 굿즈와 전시 디자인에도 관심을 가지고 있으며, 자신이 관심 있는 분야에서 전문성을 발전시킬 수 있는 지역의 환경과 기회에 대해서도 여러 생각을 들려주었다.</p>
+<h2 class="kp">그가 해온 일</h2>
+<div class="gx cp"><div class="lab">하나의 색상을 구현하는 과정</div>
+<h3>같은 색을 만든다는 것.</h3>
+<p class="cpd">화면과 인쇄물, 제작 환경에 따라 달라지는 색상. 하나의 디자인을 완성하기 위해 고려해야 했던 조건들.</p>
+<div class="cpr">
+<div class="cpc"><div class="sw rgb"><span>화면</span><span class="sys">RGB 123 · 63 · 242</span></div><b>화면에서의 색상</b><p>부산에 지정된 보라색은 먼저 화면의 RGB 색상으로 만들어진다.</p></div>
+<div class="cpc"><div class="sw cmyk"><span>인쇄</span><span class="sys">CMYK 49 · 74 · 0 · 5</span></div><b>인쇄물에서의 색상</b><p>같은 보라색도 CMYK 인쇄용 파일에서는 다르게 구현되어, 여러 파일과 출력 환경에서 확인하는 과정을 거쳤다.</p></div>
+<div class="cpc"><div class="sw obj"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M66 78 C66 18 134 18 134 78" fill="none" stroke="#8b7dba" stroke-width="11" stroke-linecap="round"/><rect x="34" y="72" width="132" height="122" rx="4" fill="#5f4a8e"/><rect x="34" y="72" width="132" height="10" fill="#54417f"/><circle cx="100" cy="136" r="26" fill="none" stroke="#efeee9" stroke-width="5" opacity=".8"/></svg><span>에코백 · 본체와 끈</span></div><b>사물 위의 색상</b><p>완성된 에코백에서는 본체와 끈의 색상이 다르게 구현되기도 했다.</p></div>
+<div class="cpc"><div class="sw spc"><span class="gl"><span style="font-size:clamp(40px,5vw,64px);font-weight:700">가</span><span style="font-size:28px;font-weight:500">가</span><span style="font-size:15px">가</span></span><span>공간 · 글자의 크기와 굵기</span></div><b>공간 안의 디자인</b><p>대형 현수막과 X배너의 글자 크기와 굵기, 다른 제작물과의 비례는 공간 안에서 직접 확인할 수 있었다.</p></div>
+</div>
+<p class="cpn">색상 구현의 차이를 설명하기 위한 예시이며, 실제 프로젝트 지정 색상은 원본 자료로 교체한다.</p></div>
+<h3 class="pjt kp">남구문화재단 예술인·풀뿌리단체(생활문화 동아리) 현황조사</h3>
+<p class="pjm kp">2026 · 아카이브콘텐츠 · 조사 홍보물 디자인 및 자료 정리</p>
+<div class="role"><b>맡은 일</b><p>메인 포스터, 카드뉴스, 배너 및 리플렛 등 홍보물 디자인, 자료 정리, 보고서 교정 보조</p></div>
+<p>부산 남구의 예술인과 생활문화 동아리 등 지역 문화예술 활동 주체의 현황을 파악하기 위한 조사사업이다. 서보은은 입사한 지 한 달 정도 되었을 때 본격적으로 참여한 첫 업무이자 남구문화재단의 출범 초기 사업에 참여한 경험으로 소개했다.</p>
+<p>학교에서 익숙하게 해온 작업은 추상적인 그래픽을 활용해 의미를 은유적으로 표현하는 방식이었다고 한다. 이번 홍보물은 사업을 처음 접하는 사람도 조사 목적과 참여 방법을 한눈에 이해해야 했다. 그래픽을 어느 정도 구체적으로 표현하고 정보의 중요도를 어떻게 구분할지 고민했다고 한다. 출범 초기 재단의 홍보물 사례가 많지 않았던 만큼 디자인 방향을 설정하는 과정에도 세심한 검토가 필요했다.</p>
+<p>두 조사사업의 홍보물을 하나의 시각적 체계 안에서 구성하면서 서로 다른 두 부서의 의견을 반영하는 과정도 경험했다. 처음에는 수정 요청을 충실히 반영하는 데 집중했지만, 모든 의견을 그대로 적용할 경우 처음 설정한 방향이 흐려질 수도 있다는 것을 알게 되었다고 한다. 각각의 수정 의견이 어떤 목적에서 나온 것인지 파악하고, 공통된 목표에 맞게 디자인을 발전시키는 것이 중요했다.</p>
+<p>유사한 프로젝트를 다시 진행한다면 초기부터 담당 부서의 목적과 요구사항을 정리하고 참고자료를 공유하며 콘셉트를 구체화하고 싶다고 한다. 또한 예술인들이 조사와 등록 이후 정보가 어떻게 활용되는지 문의했던 경험을 바탕으로, 단순히 참여를 독려하기보다 사업의 목적과 활용 방안을 보다 명확하게 안내하는 홍보물을 고민하고 있다.</p>
+<figure class="sp"><div class="spi"><span>프로젝트 이미지</span></div><figcaption>남구문화재단 예술인·풀뿌리단체(생활문화 동아리) 현황조사, 2026</figcaption></figure>
+<h3 class="pjt kp">문화다양성 거점도시 주간행사 부산</h3>
+<p class="pjm kp">2026 · 행사 홍보 디자인 · 굿즈 · 공간 사이니지</p>
+<div class="role"><b>맡은 일</b><p>홍보물 및 공통 그래픽 응용 디자인, 굿즈와 에코백 디자인, 사이니지 및 캠페인·전시 제작물 디자인, 제작업체 조사와 소통, 행사 현장 운영 참여</p></div>
+<p>문화다양성의 의미를 전시, 캠페인, 체험 등을 통해 시민들에게 전달하는 행사다. 다섯 개 도시에서 진행된 주간행사인 만큼 공통 메인 그래픽과 디자인 가이드가 마련되어 있었다. 서보은은 평소 관심을 가지고 있던 전시와 행사 디자인을 실제 업무로 경험한 작업이라고 소개했다.</p>
+<p>다섯 도시의 디자인이 전체적으로 통일성을 가지면서도 부산의 개별적인 특징을 드러낼 수 있도록 구성하는 것이 중요했다고 한다. 특히 부산에 지정된 보라색은 RGB 화면과 CMYK 인쇄용 파일에서 구현되는 색상에 차이가 컸다. 여러 파일을 확인하고 제작 관계자와 의견을 나누며 실제 인쇄 환경에서 어떻게 보일지 검토했다. 인쇄 후에는 예상보다 색감이 잘 구현되었고, 다양한 화면과 출력 환경에서 확인하는 과정의 중요성을 다시 느꼈다고 한다.</p>
+<p>굿즈 작업에서는 비교적 자유로운 시각적 표현을 시도할 수 있었다. 특히 에코백을 제작하면서 소재와 인쇄 방식을 조사하고, 제작업체에 직접 문의하며 대량 주문 제작의 전반적인 과정을 경험했다. 완성된 에코백의 본체와 끈의 색상이 다르게 구현된 것을 보면서 사전에 고려해야 할 제작상의 조건도 발견했다. 결과물에 대한 좋은 반응을 접했고, 개인 작업에서는 쉽게 경험할 수 없는 과정이었다는 점에서 애착이 남았다고 한다.</p>
+<p>행사 당일에는 현장에서 자신의 디자인이 실제로 활용되는 모습을 확인했다. 화면에서는 알기 어려웠던 대형 현수막과 X배너의 글자 크기, 굵기, 다른 제작물과의 비례 등을 공간 안에서 직접 확인할 수 있었다. 서보은은 앞으로 디자인 단계부터 결과물의 형태와 사용 환경을 조금 더 구체적으로 고려하고 싶다고 한다.</p>
+<p>문화다양성을 다루는 행사에서 주요 안내 정보가 다양한 언어로 전달될 필요가 있다는 의견도 덧붙였다. 모든 내용을 번역하기 어렵더라도 행사와 전시의 핵심 정보를 한국어와 영어로 병기한다면 보다 많은 사람이 내용을 이해하고 참여할 수 있을 것이라고 제안했다.</p>
+<figure class="sp"><div class="spi"><span>프로젝트 이미지</span></div><figcaption>문화다양성 거점도시 주간행사 부산, 2026</figcaption></figure>
+<h2 class="kp">차담의 기록</h2>
+<h3 class="kp qh"><span class="n">1.</span> 디자인이라는 직업을 경험하는 일</h3>
+<div class="ln"><span class="sp">최민영</span><p>서보은 님은 디자인을 전공하고 플랜비에 합류하셨잖아요. 대학을 졸업한 뒤 어떤 분야에서 일하고 싶었는지, 문화예술 분야의 디자인에 관심을 가지게 된 계기도 궁금해요.</p></div>
+<div class="ln mi"><span class="sp">서보은</span><p>디자인을 전공했는데 직업으로 디자인 일을 하는 것은 이번이 처음이에요. 그전에는 아르바이트나 파트타임 일을 하면서 진로를 고민하고 있었어요. 부산으로 내려올지 생각하던 시기에 디자인 관련 채용 공고를 보고 지원했고, 면접을 본 뒤 3월부터 출근하게 됐어요.</p></div>
+<div class="ln c mi"><span class="sp">서보은</span><p>원래 역사 관련 콘텐츠나 전시, 행사를 보는 걸 좋아해요. 전시·행사 디자인이나 출판 쪽에서 일해보고 싶었는데 플랜비 홈페이지에 그런 작업들이 많이 보여서 관심이 갔어요. 공고에도 출판·편집 관련 업무가 있어서 기대했던 부분이 있었고요. 실제로는 디자인 외에도 여러 성격의 업무를 경험하고 있어요.</p></div>
+<div class="ln c mi"><span class="sp">서보은</span><p>입사 초반에 디자인 업무를 맡을 기회가 있었고, 이번 사전자료는 그중 제가 디자인의 관점에서 구체적으로 설명할 수 있는 두 프로젝트를 중심으로 작성했어요. 첫 직장이기도 하니까 일을 진행하는 방식이나 정해진 시간에 맞춰 업무를 해나가는 것도 새로운 경험이라고 생각해요.</p></div>
+<h3 class="kp qh"><span class="n">2.</span> 기획을 이해하고 다시 디자인하는 과정</h3>
+<div class="ln"><span class="sp">최민영</span><p>문화예술 조직에서는 전시나 행사, 연구사업 등 다양한 프로젝트 안에서 디자인이 이루어지잖아요. 서보은 님은 실제 업무를 진행하면서 기획과 디자인이 어떤 관계에 있다고 느끼셨나요?</p></div>
+<div class="ln mi"><span class="sp">서보은</span><p>다른 분들이 먼저 사업을 기획하고, 진행 과정에서 제가 맡을 수 있는 업무가 생기면 디자인을 시작하는 경우가 많아요. 그러다 보니 사업을 처음 구상한 단계의 정보까지 자세하게 알고 시작하기 어려울 때도 있어요. 디자인 작업이 끝난 뒤에 사업의 전체적인 맥락을 알게 된 경험도 있었고요.</p></div>
+<div class="ln c mi"><span class="sp">서보은</span><p>디자인을 하려면 기획에 대해서도 이해하고 있으면 좋겠다는 생각이 들어요. 다만 일반적인 기획과 디자인 기획은 조금 다르다고 생각해요. 기존의 기획을 이해한 다음 디자인 쪽에서 다시 기획하는 과정이 필요하다고 느껴요. 이미 만들어진 기획이 있더라도 디자이너의 입장에서는 어떤 내용을 어떻게 보여줄지 다시 생각해야 하니까요.</p></div>
+<div class="ln"><span class="sp">최민영</span><p>문화기획 자체보다는 디자인이라는 영역 안에서 기획을 이해하고 발전시키는 데 관심이 있는 건가요? 앞으로 더 경험해보고 싶은 분야도 궁금해요.</p></div>
+<div class="ln mi"><span class="sp">서보은</span><p>문화기획자라는 직업을 직접 생각해본 적은 아직 없어요. 저는 출판과 편집뿐 아니라 굿즈 디자인이나 MD 쪽에도 관심이 있어서 한 분야만 하겠다고 정하지는 않았어요. 다양한 작업을 경험하면서 저에게 맞는 디자인의 영역을 더 찾아보고 싶어요.</p></div>
+<h3 class="kp qh"><span class="n">3.</span> 개인 작업과 실제 업무 사이</h3>
+<div class="ln"><span class="sp">최민영</span><p>학교에서 해온 디자인이나 개인적으로 공부한 작업과 달리 회사에서는 여러 사람과 일정을 공유하고 하나의 결과물을 만들어야 하잖아요. 서보은 님이 실제 업무를 경험하며 느낀 차이는 무엇이었나요?</p></div>
+<div class="ln mi"><span class="sp">서보은</span><p>학교 다닐 때는 일러스트레이터를 주로 사용했어요. 출판·편집 디자인 쪽으로 방향을 구체적으로 생각한 건 올해 초였고, 작년 말부터 다시 공부하기 시작했어요. 개인 작업이라면 제가 원하는 방향으로 시간을 들여 작업할 수 있지만 회사에서는 일정 안에 마무리해야 하고 다른 분들과도 의견을 맞춰야 하잖아요.</p></div>
+<div class="ln c mi"><span class="sp">서보은</span><p>보고서의 표를 편집하는 작업처럼 아직 경험하지 않은 영역에서는 어느 정도의 시간이 필요하고 어떤 완성도로 만들 수 있을지 충분히 검토해야 한다고 생각해요. 인디자인으로 표 작업을 할 수 있는지 질문을 받았을 때도 실제 작업 방식을 먼저 알아봐야겠다고 생각했어요. 프로그램을 아는 것과 그것을 실제 업무에 적용하는 것은 또 다른 경험인 것 같아요.</p></div>
+<div class="ln"><span class="sp">최민영</span><p>플랜비가 제작해 온 콘텐츠 중 디자인이나 구성 방식에서 흥미롭게 보았던 작업이 있었나요?</p></div>
+<div class="ln mi"><span class="sp">서보은</span><p>문화 관련 잡지도 재미있었고 수영구 관련 콘텐츠를 만화 형식으로 만든 작업도 기억에 남아요. 면접에서도 그 이야기를 했어요. 잡지에서는 정형화된 형식을 벗어나 페이지마다 다른 디자인을 시도한 점이 흥미로웠어요. 기획과 디자인이 만나는 방식에서 새로운 표현을 시도한다는 것이 좋았어요.</p></div>
+<h3 class="kp qh"><span class="n">4.</span> 지역에서 디자이너로 일한다는 것</h3>
+<div class="ln"><span class="sp">임소영</span><p>서울과 부산에서 생활하면서 접했던 디자인 작업과 활동 환경에도 차이가 있었을 것 같아요. 서보은 님이 앞으로 관심 있는 분야에서 계속 활동하려면 지역에서 어떤 기회와 환경이 필요하다고 생각하세요?</p></div>
+<div class="ln mi"><span class="sp">서보은</span><p>계약이 끝난 뒤 어디에서 일할지 고민 중이에요. 서울에서는 다양한 디자인 작업을 접할 수 있었어요. 부산에서 디자인 일을 하는 친구의 이야기를 들어보면 리플렛이나 회사 홍보물 같은 작업을 주로 한다고 하더라고요. 저는 출판 안에서도 여러 분야를 경험하고 조금 더 다양한 표현을 시도해보고 싶어서 그런 작업의 기회를 어떻게 찾을지 고민하고 있어요.</p></div>
+<div class="ln c mi"><span class="sp">서보은</span><p>지역에서 활동하는 작가나 디자이너와 협업하려는 움직임은 있는 것 같아요. 좋은 결과를 만들기 위해 외부 작업자와도 교류하고, 부산에서도 다양한 디자인과 시각적 표현이 가능하다는 인식이 쌓이면 좋겠어요. 전시나 행사의 키비주얼도 사람들의 관심을 이끄는 데 중요하다고 생각하거든요.</p></div>
+<div class="ln"><span class="sp">최민영</span><p>일할 수 있는 기회와 함께 디자인을 계속 공부하고 동료들과 교류할 수 있는 환경도 필요할 텐데요. 그런 면에서 부산에서 더 많아졌으면 하는 기회가 있나요?</p></div>
+<div class="ln mi"><span class="sp">서보은</span><p>서울에 있을 때는 디자인 워크숍도 찾아서 들었어요. 부산에 내려와서는 제가 관심을 가진 분야를 체계적으로 배울 수 있는 오프라인 워크숍을 찾는 데 조금 더 어려움이 있었어요. 시민 참여형 프로그램도 의미 있지만, 디자이너들이 각자의 전문적인 역량을 깊이 발전시킬 수 있는 교육이나 훈련의 기회가 더 다양해지면 좋겠어요.</p></div>
+<div class="ln c mi"><span class="sp">서보은</span><p>부산은 지역의 특성이 강하고 분야마다 활성화되어 있는 부분도 다를 거라고 생각해요. 저는 디자이너의 관점에서 바라보고 있으니 그렇게 느끼는 것 같아요. 디자인이 필요한 상황에서 어떤 방식의 전문성이 필요한지에 대한 이해도 함께 넓어지면 좋겠어요. 제가 원하는 작업을 어디에서 지속해갈 수 있을지 계속 고민하고 있어요.</p></div>
+<p class="fn">※ 차담은 전체 인터뷰의 주요 내용을 주제별로 선별하고, 질문의 통합과 답변의 재배열·생략·윤문을 거친 전시용 편집 원고이다. 축자 전사본이 아니다.</p>
+<h2 class="kp">차담을 마치고</h2>
+<p>서보은의 사전자료를 읽고 이야기를 나누면서 우리가 평소 쉽게 지나쳤던 디자인의 제작 과정을 다시 살펴볼 수 있었다. 하나의 색을 구현하기 위해 필요한 판단이나, 인쇄된 사물이 공간에서 어떻게 읽힐지 살피는 일은 완성된 이미지 뒤에 남아 있는 구체적인 경험들이었다.</p>
+<p>기획을 이해하고 시각적인 관점에서 다시 구성한다는 말도 기억에 남는다. 이번 전시에서도 사람들의 이야기를 어떤 글과 이미지로 보여줄지 고민하고 있기 때문이다. 서보은이 관심을 가지고 있는 디자인 작업을 앞으로 어떤 환경에서 더 경험할 수 있을지에 관한 질문은 지역에서 다양한 전문성을 가진 사람들이 함께 일하는 조건에 대해서도 생각해보게 했다.</p>
+</template>
+</section>
+<section class="bk" id="jung-minjung" data-run="02 여섯 사람과의 차담 · 정민정" aria-label="정민정">
+<div class="bookw"><div class="railw"><div class="rail" tabindex="0" role="region" aria-label="정민정, 옆으로 넘겨 읽기"></div><p class="ldg">책을 펼치는 중…</p></div>
+<div class="pill"><button type="button" class="nv pv" aria-label="이전 쪽">←</button><span class="pn"><span class="bkc" aria-live="polite"></span></span><button type="button" class="nv nx" aria-label="다음 쪽">→</button></div>
+<div class="bkp"><i></i></div></div>
+<template>
+<section class="fp opn" data-pgc="op"><div class="ot"><h1>정민정</h1><p>함께 일할 수 있는 구조를 만드는 사람</p></div></section>
+<figure class="sp one"><div class="spi"><img src="img/ph/p-jung.jpg" alt="정민정 인물사진" loading="lazy" decoding="async"></div><figcaption>사진. 임소영</figcaption></figure>
+<h2 class="kp">인물 소개</h2>
+<p>정민정 실장은 전시·컨벤션 분야에서 직장생활을 시작해 출판, 문화예술기획, 지역콘텐츠 제작, 조직 운영에 이르기까지 다양한 일을 경험해 왔다. 30대 초반에는 자신이 하고 싶었던 문화활동으로 잡지 《안녕, 광안리》를 만들었고, 이후 문화재단에서 비평지 《공감 그리고》를 제작하며 지역 문화예술 현장에 관한 시각을 넓힐 수 있었다고 한다.</p>
+<p>2014년 무빙트리엔날레 메이드인 부산은 직업적 방향을 결정하는 중요한 계기였다고 이야기했다. 서로 다른 영역의 예술가와 활동가들이 모여 새로운 축제를 만들어가는 현장에 함께하고 싶다는 마음은 민간 문화예술 영역으로 이동하는 선택으로 이어졌다.</p>
+<p>플랜비의 시작부터 함께한 정민정은 개별 프로젝트를 수행하는 동시에 조직을 운영하기 위한 역할을 맡아왔다. 이번 사전자료에서 ‘프로젝트를 지속하기 위한 조직 만들기’를 자신의 주요 프로젝트로 선정했다는 점이 인상적이었다. 여러 사람이 함께 일할 수 있도록 정보를 공유하고 업무체계를 마련해온 과정에서도 성취감을 발견했다고 한다.</p>
+<p>마을교과서 《동구와 나》를 통해 어린이들이 자신이 사는 동네를 새롭게 이해할 수 있도록 했던 경험, 사람들이 자연스럽게 만나고 배울 수 있는 공간에 관한 관심도 들려주었다. 한편 조직에서 맡아온 역할과 별개로 자신의 관심에서 출발한 기획을 좀 더 깊이 탐구하고 싶은 마음도 있다고 한다. 문화예술을 만들어가는 일뿐 아니라 사람들이 이 일을 지속할 수 있는 조건에 관한 이야기를 나눌 수 있었다.</p>
+<h2 class="kp">그가 해온 일</h2>
+<div class="gx"><div class="gxl">두 개의 시간: 주요 프로젝트와 조직 운영</div><div class="tl">
+<div class="tlg">문화예술을 만들어온 시간</div>
+<div class="row"><div class="nm">무빙트리엔날레 메이드인 부산<small>2014</small></div><div class="trk" style="height:44px"><span class="bar" style="left:0%;width:7.69%"></span></div></div>
+<div class="row"><div class="nm">마을교과서 《동구와 나》<small>2020–2021 개발</small></div><div class="trk" style="height:44px"><span class="bar" style="left:46.15%;width:15.38%"></span><span class="dash" style="left:61.54%;width:38.46%"></span><span class="tag" style="left:46.15%">매년 보완하며 활용</span></div></div>
+<div class="tlg">문화예술이 가능하도록 만들어온 시간</div>
+<div class="row"><div class="nm">플랜비 조직 운영<small>2014. 11 – 2026</small></div><div class="trk" style="height:44px"><span class="bar" style="left:6.41%;width:93.59%"></span><span class="dot" style="left:6.41%"></span><span class="tag" style="left:8.5%">대표 1명 · 비상근 실무자 4명으로 출발</span></div></div>
+</div>
+<div class="axis"><span></span><div class="ticks" style="grid-template-columns:repeat(13,minmax(0,1fr))"><i>2014</i><i>'15</i><i>'16</i><i>'17</i><i>'18</i><i>'19</i><i>'20</i><i>'21</i><i>'22</i><i>'23</i><i>'24</i><i>'25</i><i>2026</i></div></div>
+<p class="tlnote">위의 막대는 프로젝트의 기간, 아래의 긴 막대는 2014년부터 이어진 조직 운영의 시간을 나타낸다. 점선은 개발 이후 이어진 활용이다.</p></div>
+<h3 class="pjt kp">무빙트리엔날레 메이드인 부산</h3>
+<p class="pjm kp">2014 · 예술기획 · 전시 · 공연 · 학술 · 시민참여 프로그램</p>
+<div class="role"><b>맡은 일</b><p>사무국 홍보 총괄, 전체 홍보계획 수립과 실행, 개별 프로젝트 홍보, 기록 콘텐츠 기획·제작·편집, 최종 기록물 관리</p></div>
+<p>부산의 시각예술, 공연예술, 인문학 분야의 단체와 활동가들이 국내외 예술가 및 문화예술단체와 협력해 다양한 프로그램을 선보인 민간 주도의 복합문화축제다. 당시 지역 문화예술계의 비엔날레 보이콧 움직임과 맞물려, 지역 문화예술인들이 직접 참여하고 만들어가는 대안적인 문화예술 활동의 방식을 모색했다. 부산 원도심의 여러 유휴공간도 전시와 공연의 장소로 활용했다.</p>
+<p>정민정은 다양한 분야의 예술가와 활동가들이 힘을 모아 새로운 것을 만들어가는 움직임 자체가 인상적이었다고 한다. 당시 적산가옥에 마련한 사무실에 머물며 원도심을 걸어 다니고 공간을 찾고 사람을 만나면서 지역을 몸으로 경험할 수 있었다. 이때의 지역에 대한 관심과 협업 네트워크는 이후 지역콘텐츠 제작과 플랜비의 형성에도 연결되었다고 한다.</p>
+<p>한편 한정된 자원으로 많은 프로그램을 운영하며 참여자들의 열정과 헌신에 크게 의지했다는 점도 돌아보았다. 이후 해외 연계 프로젝트는 있었으나 처음 구상했던 형태의 축제가 부산에서 다시 열리지는 못했다. 다시 이러한 작업을 한다면 새로운 문화적 시도를 가능하게 한 에너지와 함께 그 활동을 지속할 수 있는 구조도 고민하고 싶다고 한다.</p>
+<figure class="sp"><div class="spi"><span>프로젝트 이미지</span></div><figcaption>무빙트리엔날레 메이드인 부산, 2014</figcaption></figure>
+<h3 class="pjt kp">부산 동구 마을교과서 《동구와 나》</h3>
+<p class="pjm kp">2020–2021 · 다행복교육지구사업 · 지역학 교재 개발 및 제작</p>
+<div class="role"><b>맡은 일</b><p>교재 개발 총괄기획, 지역 리서치, 전체 구성 및 세부 주제 설정, 사회교과 연계, 본문 집필·편집, 협업 및 제작 조율</p></div>
+<p>동구의 역사, 지역자원과 생활문화를 초등학교 3·4학년 사회교과 과정과 연계한 워크북 형태의 지역학 교재다. 정민정은 지역 전문가, 교사, 행정 담당자, 디자이너와 함께 전체 기획과 개발을 총괄하고 직접 집필·편집했다.</p>
+<p>문화예술과 지역콘텐츠 사업을 하면서 만들어진 결과물이 실제로 어떻게 활용되는지 꾸준히 고민해 왔다고 한다. 교재를 학교에 배포한 뒤 개발위원으로 참여했던 교사가 학생들이 각자 표지를 꾸미고 찍은 단체사진을 보내주었다. 학생들이 사회 수업이 있는 날이면 오늘은 《동구와 나》를 하는지 묻기도 했다는 이야기는 결과물을 만들며 경험한 기쁜 순간 가운데 하나로 남았다.</p>
+<p>지역을 조사하고 콘텐츠를 제작해온 경험을 어린이들을 위한 작업으로 연결했다는 점에서도 의미가 있었다고 한다. 2021년 첫 제작 이후 사전인터뷰 자료 작성 시점까지 매년 수정·보완하며 학교 교육현장에서 활용되고 있었다. 처음 개발할 때 약 3개월이라는 제한된 시간이 있었기에 다음에는 학생과 주민, 지역 창작자들이 조사와 제작 과정부터 함께 참여하고 지역 탐방과 체험 프로그램으로도 확장하고 싶다는 바람을 전했다.</p>
+<figure class="sp"><div class="spi"><span>프로젝트 이미지</span></div><figcaption>부산 동구 마을교과서 《동구와 나》, 2020–2021</figcaption></figure>
+<h3 class="pjt kp">프로젝트를 지속하기 위한 조직 만들기</h3>
+<p class="pjm kp">2014–2026 · 기획경영 · 재무회계 · 인사노무 · 내부 운영체계</p>
+<div class="role"><b>맡은 일</b><p>기획경영·재무회계·사무실관리 총괄, 인사노무, 내부 관리 시스템과 업무 절차 구축, 정보공유 체계 개선</p></div>
+<p>2014년 11월 플랜비는 대표 한 명과 비상근 실무자 네 명이 참여하는 작은 조직으로 출발했다. 처음부터 완성된 체계가 있었던 것은 아니었고, 실제 사업을 수행하며 필요한 업무와 운영방식을 만들어왔다. 정민정은 통장 정리와 이체 등의 업무에서 시작해 기획경영, 인사노무, 재무회계와 내부 운영체계를 담당해 왔다고 한다.</p>
+<p>처음에는 누군가 맡아야 하는 일이었지만, 여러 사람이 함께 일할 수 있는 구조를 만드는 과정에서 또 다른 흥미와 재능을 발견했다고 한다. 안정적인 업무 환경과 정보공유를 중요하게 생각해 왔으며, 이러한 체계는 대표와 조직 운영에 관여한 여러 사람의 고민과 노력이 축적된 결과라고 강조했다.</p>
+<p>조직과 사업의 전체 조건을 이해하며 기획할 수 있다는 장점도 있었지만, 조직에 필요한 역할과 개인의 기획적 관심 사이에서 시간과 에너지를 조율해야 하는 순간도 있었다. 소규모 문화예술조직에 적합한 운영 사례가 충분하지 않아 직접 경험하며 체계를 마련해왔기에, 앞으로는 그 경험을 사례집이나 운영 매뉴얼, 워크숍 등으로 공유해볼 수 있겠다는 이야기도 들려주었다.</p>
+<figure class="sp"><div class="spi"><span>프로젝트 이미지</span></div><figcaption>프로젝트를 지속하기 위한 조직 만들기, 2014–2026</figcaption></figure>
+<h2 class="kp">차담의 기록</h2>
+<h3 class="kp qh"><span class="n">1.</span> 그 현장에 함께 있고 싶다는 마음</h3>
+<div class="ln"><span class="sp">최민영</span><p>정민정 실장님은 무빙트리엔날레를 계기로 공공기관에서 민간 문화예술 영역으로 이동하셨다고 했어요. 그 이전의 출판 활동과 문화재단에서의 경험, 당시 새로운 현장에 참여하고 싶었던 이유를 함께 듣고 싶어요.</p></div>
+<div class="ln mi"><span class="sp">정민정</span><p>사실 저는 지금도 ‘내가 기획자인가’라는 질문을 해요. 문화라는 말도 굉장히 넓고 기획이라는 말도 커서 그 표현을 스스로에게 붙일 때 생각이 많아지는 것 같아요.</p></div>
+<div class="ln c mi"><span class="sp">정민정</span><p>사회생활은 다른 분야의 직장인으로 시작했어요. 전시·컨벤션 관련 일도 했고, 30대 초반에 제가 정말 하고 싶어서 《안녕, 광안리》라는 잡지를 만들었어요. 그 경험을 통해 문화 분야의 일을 더 해보고 싶다는 생각이 구체화됐고 이후 문화재단에 들어갔어요. 《공감 그리고》라는 비평지를 만들면서 여러 현장과 비평가들을 만나 부산의 문화예술을 폭넓게 볼 수 있었어요.</p></div>
+<div class="ln c mi"><span class="sp">정민정</span><p>무빙트리엔날레는 시각예술, 공연, 연구 등 여러 영역과 세대의 사람들이 함께 움직인 프로젝트였어요. 그때는 그 현장에 나도 같이 있고 싶다는 마음이 굉장히 컸어요. 안정적인 직장을 떠나서라도 한 번 경험해보고 싶었죠. 마침 플랜비를 만드는 논의가 있었고 처음부터 함께하고 싶다는 생각을 했어요. 기획자가 되어야겠다는 목표보다 여러 사람이 힘을 모아 새로운 것을 만드는 에너지 속에 있고 싶은 마음이 컸던 것 같아요.</p></div>
+<h3 class="kp qh"><span class="n">2.</span> 함께 일할 수 있는 환경을 만드는 일</h3>
+<div class="ln"><span class="sp">최민영</span><p>정민정 님은 사전자료에서 조직을 만들어온 시간 자체를 하나의 프로젝트로 소개해 주셨잖아요. 개별 프로젝트와 함께 조직 운영을 맡게 된 과정, 그리고 그 일에서 발견한 의미가 궁금해요.</p></div>
+<div class="ln mi"><span class="sp">정민정</span><p>처음에는 실무자 네 명이 함께했는데 저는 일반 직장생활을 경험하고 온 사람이라 제가 상대적으로 잘할 수 있는 영역이 무엇인지 생각했어요. 조직이 만들어지면 프로젝트 외에도 반드시 해야 하는 일들이 생기잖아요. 그런 업무를 병행하는 것이 어렵지 않아서 자연스럽게 맡았어요.</p></div>
+<div class="ln c mi"><span class="sp">정민정</span><p>조직이 커지고 변화하면서 필요한 일도 계속 생겼어요. 플랜비에 와서 콘텐츠 제작뿐 아니라 예술기획, 공공예술, 연구 등 다양한 프로젝트도 경험하게 됐고요. 조직 운영은 처음부터 체계적으로 배웠다기보다 상황에 따라 익혔고, 대표와 다른 구성원들이 함께 논의하며 만들어온 거예요. 제가 담당한 업무가 있었지만 혼자 만든 구조는 아니죠.</p></div>
+<div class="ln c mi"><span class="sp">정민정</span><p>시간이 지나면서 여러 사람이 함께 일할 수 있는 구조를 만드는 일에 의미를 느꼈어요. 사업을 하려면 예산과 조건도 이해해야 하니까, 직접 해당 업무를 하지 않더라도 회사가 어떤 구조로 운영되는지 최대한 공유하려고 했어요. 서로가 진행하는 일의 맥락을 이해할 수 있도록 회의 체계와 업무 공유 방식을 만들어가는 것도 중요했고요.</p></div>
+<h3 class="kp qh"><span class="n">3.</span> 공동의 작업과 기획에 대한 책임</h3>
+<div class="ln"><span class="sp">최민영</span><p>앞선 차담에서도 함께 만든 프로젝트를 개인의 기획이라고 이야기할 수 있는지에 관한 여러 의견을 들었어요. 정민정 님은 여러 사람이 함께 만들어가는 프로젝트에서 자신의 기획과 기여를 어떻게 생각하세요?</p></div>
+<div class="ln mi"><span class="sp">정민정</span><p>저도 많이 했던 질문이에요. 공동의 작업으로 성과를 만들어가는 데 의미를 두었던 선배들의 영향도 받았던 것 같아요. 창작도 완전히 혼자서 이루어지는 것은 아니잖아요. 대화에서 자극을 받고 다른 사람의 생각이 더해지고, 실행 과정에서도 여러 사람이 의사결정을 하게 돼요.</p></div>
+<div class="ln c mi"><span class="sp">정민정</span><p>제가 해온 일은 예술가와 함께 만들고 주민들과 공유하며 다양한 당사자가 참여하는 구조를 만드는 일이 많았어요. 그래서 저는 프로세스를 잘 운영하고 매니징하는 사람인가 생각하기도 했죠. 그런데 어느 순간부터는 결과에 대해 내가 책임을 진다면 그것 역시 내가 한 기획이라고 이야기할 수 있지 않을까 생각했어요. 법적·행정적인 책임보다는 그 결과에 대한 판단과 태도의 책임을 생각하게 된 거예요.</p></div>
+<div class="ln c mi"><span class="sp">정민정</span><p>여러 사람의 의견을 연결해 일이 이루어지도록 만드는 것도 중요한 역할이지만, 다른 사람의 작업을 충분히 이해하고 그 작업에 적절한 피드백을 줄 수 있는 사람인가 하는 고민도 있어요. 운영의 감각과 창의적인 커뮤니케이션은 또 다른 역량이라고 생각하거든요. 다양한 사례를 살펴보고 의견을 나누며 자기만의 관점과 기준을 만들어가는 과정이 필요하다고 생각해요. 저도 그 과정에 있다고 느끼고요.</p></div>
+<h3 class="kp qh"><span class="n">4.</span> 문화예술을 직업으로 지속할 수 있는 조건</h3>
+<div class="ln"><span class="sp">최민영</span><p>문화예술 분야에 들어오는 것과 이 분야에서 오랫동안 일을 지속하는 것은 다른 문제일 것 같아요. 정민정 님이 조직을 운영하며 중요하게 생각했던 일하는 환경과 소진, 회복에 대한 이야기도 듣고 싶어요.</p></div>
+<div class="ln mi"><span class="sp">정민정</span><p>이 분야에서 일하려는 사람들이 일정 정도 안정적인 급여를 받으면서 현장을 배우고 경험할 수 있는 환경이 필요하다고 생각했어요. 협동조합으로서 문화적 공공성에 기여하는 조직이라면 그런 구조 자체가 다음 세대를 위한 역할이 될 수도 있다고 봤고요.</p></div>
+<div class="ln c mi"><span class="sp">정민정</span><p>구성원들이 각자의 방향에 따라 독립할 수도 있고 공동작업에서 의미를 찾아 조직에 남을 수도 있다고 생각해요. 여기에서 경험을 쌓은 사람이 반드시 이곳에서 계속 일해야 하는 구조일 필요는 없다고 봐요. 조직 입장에서는 경험을 쌓도록 함께 투여한 시간도 있으니 쉽지만은 않지만, 각자의 진로를 찾아가는 과정에도 의미가 있다고 생각해요.</p></div>
+<div class="ln c mi"><span class="sp">정민정</span><p>함께 일했던 사람이 소진을 경험했다면 그것을 개인만의 문제로 생각하지는 않아요. 개인의 상황과 조직 안의 관계, 업무 환경 등이 복합적으로 작용할 수 있으니까요. 충분한 회복의 시간과 업무량, 일하는 조건에 대한 고민이 모두 필요해요. 조직의 현실적인 조건과 함께 고려해야 하는 부분이기도 하고요.</p></div>
+<div class="ln c mi"><span class="sp">정민정</span><p>저 개인적으로는 일이 매번 다르고 변수가 많다 보니 일 외의 생활을 일정하게 유지하려고 해요. 또 경험이 쌓이면서 모든 부분에 같은 정도의 에너지를 쏟기보다 중요한 부분에 집중하고 완급을 조절하는 것도 필요하다고 생각하게 됐어요. 완성도를 포기하는 것이 아니라 여러 사람이 함께 일할 때 무엇을 중요하게 생각하고 어디에 힘을 쓸지 판단하는 일이 중요하다는 생각이에요.</p></div>
+<h3 class="kp qh"><span class="n">5.</span> 우리가 만드는 문화는 누구에게 가닿는가</h3>
+<div class="ln"><span class="sp">최민영</span><p>마을교과서 《동구와 나》를 주요 프로젝트로 선정한 이유에서 문화적 결과물이 실제 사람들의 생활 속에서 어떻게 쓰이는지에 대한 관심을 느꼈어요. 그동안 작업을 하면서 결과물의 의미나 쓰임에 대해 어떤 생각을 하게 되셨나요?</p></div>
+<div class="ln mi"><span class="sp">정민정</span><p>이 일을 하다 보면 우리가 만든 결과물이 어떤 쓰임을 가지는지, 지역 문화생태계에 어떤 기여를 하고 있는지 돌아보게 돼요. 보고서나 콘텐츠가 업계 안에서 공유되는 데 그치지 않고 다른 사람들에게 어떻게 전달되는지도 궁금하고요.</p></div>
+<div class="ln c mi"><span class="sp">정민정</span><p>그래서 《동구와 나》 같은 작업이 오래 기억에 남아요. 아이들이 학교에서 실제로 사용하고 자신이 사는 동네를 이해하는 데 활용하는 모습을 확인할 수 있었으니까요. 주민들과 직접 만나는 사업이나 교육도 그런 부분에서 의미를 느끼게 해줘요.</p></div>
+<div class="ln c mi"><span class="sp">정민정</span><p>문화가 하는 일이 반드시 거대한 변화를 만드는 것은 아닐 수 있다고 생각해요. 어떤 순간에 한 사람의 마음을 조금 움직이거나 무엇인가를 다르게 느끼게 할 수도 있겠죠. 공간을 세심하게 꾸미고 다과를 준비해 사람들이 편안하게 머물고 관계를 맺는 분위기를 만드는 일도 문화기획의 일부가 될 수 있다고 생각해요.</p></div>
+<h3 class="kp qh"><span class="n">6.</span> 만남이 이어지는 공간과 자신의 기획</h3>
+<div class="ln"><span class="sp">임소영</span><p>정민정 님은 사람들이 직접 만나 경험을 나누는 교육이나 네트워크, 그것이 이루어지는 공간에도 관심이 있다고 하셨죠. 앞으로 해보고 싶은 일과 조직에서 맡은 역할 사이의 관계에 대해서도 듣고 싶어요.</p></div>
+<div class="ln mi"><span class="sp">정민정</span><p>콘텐츠가 이미 굉장히 다양해진 시기에 사람들이 직접 만나고 배우고, 그 과정에서 자기 시선을 만들어갈 수 있는 환경도 중요하다고 생각해요. 지역에서 기존의 네트워크에 쉽게 들어가지 못하는 분들이나 일정 기간 활동하며 새로운 배움에 대한 필요를 느끼는 분들을 위한 자리가 더 많아졌으면 좋겠어요.</p></div>
+<div class="ln c mi"><span class="sp">정민정</span><p>교육 프로그램이 이루어지는 공간에도 관심이 있어요. 정해진 수업만 듣고 나가는 것이 아니라 사람들이 앞뒤로 머물고 이야기를 나누면서 관계가 이어지는 분위기까지 아카데미의 역할이라고 생각하거든요. 공간을 세심하게 연출하고 다과 하나까지 신경 쓰는 일이 참여자에게 전해지는 것도 있고요. 그런 공간을 운영하려면 비용과 에너지가 필요한 만큼 현실적인 조건도 함께 생각해야겠죠.</p></div>
+<div class="ln c mi"><span class="sp">정민정</span><p>개인적으로도 제가 주도해서 하나의 관심사를 깊이 탐구하고 결과물을 만들어보고 싶은 욕구가 있어요. 문화예술 분야에서 일하는 사람들이 심리적인 어려움이나 일상생활을 관리하는 방법을 함께 나눌 수 있는 작은 모임에도 관심이 있고요. 누군가를 가르치기보다 각자의 경험을 편하게 공유할 수 있는 방식이면 좋겠어요.</p></div>
+<div class="ln c mi"><span class="sp">정민정</span><p>이야기하다 보니 저는 이 분야에서 활동하는 사람들이 건강하게 오래 일할 수 있도록 돕는 일에 관심이 있는 것 같아요. 조직 안에서는 현실적으로 판단해야 하는 역할도 있고 개인의 관심도 있으니까, 지금은 각각을 함께 가져가면서 탐구해볼 수 있겠다고 생각해요.</p></div>
+<p class="fn">※ 차담은 전체 인터뷰의 주요 내용을 주제별로 선별하고, 질문의 통합과 답변의 재배열·생략·윤문을 거친 전시용 편집 원고이다. 축자 전사본이 아니다.</p>
+<h2 class="kp">차담을 마치고</h2>
+<p>정민정이 조직 운영을 하나의 프로젝트로 소개한 것은 문화예술의 결과물뿐 아니라 그것을 만들어가는 환경을 함께 살펴보게 했다. 여러 사람이 안정적으로 일하고 경험을 쌓을 수 있는 조건을 마련하는 일과, 각자의 기획적 관심을 탐구할 수 있는 시간을 확보하는 일은 서로 연결되면서도 때로는 조율을 필요로 했다.</p>
+<p>어린이들이 마을교과서를 활용했던 경험과 사람들이 편안하게 머물 수 있는 공간에 관한 이야기도 기억에 남는다. 우리가 만드는 문화가 실제 사람들의 삶에 어떻게 가닿는지, 그 일을 만들어가는 사람들은 어떻게 오래 활동할 수 있는지에 대해 함께 생각해볼 수 있는 시간이었다.</p>
+</template>
+</section>
+<section class="bk" id="choi-jaeyoung" data-run="02 여섯 사람과의 차담 · 최재영" aria-label="최재영">
+<div class="bookw"><div class="railw"><div class="rail" tabindex="0" role="region" aria-label="최재영, 옆으로 넘겨 읽기"></div><p class="ldg">책을 펼치는 중…</p></div>
+<div class="pill"><button type="button" class="nv pv" aria-label="이전 쪽">←</button><span class="pn"><span class="bkc" aria-live="polite"></span></span><button type="button" class="nv nx" aria-label="다음 쪽">→</button></div>
+<div class="bkp"><i></i></div></div>
+<template>
+<section class="fp opn" data-pgc="op"><div class="ot"><h1>최재영</h1><p>주어진 일 안에서 자신의 세계를 만들기</p></div></section>
+<figure class="sp one"><div class="spi"><img src="img/ph/p-choi.jpg" alt="최재영 인물사진" loading="lazy" decoding="async"></div><figcaption>사진. 임소영</figcaption></figure>
+<h2 class="kp">인물 소개</h2>
+<p>최재영은 중학생 시절부터 힙합 음악을 좋아해 가사를 쓰고 녹음했다고 한다. 고등학교 때 여러 차례 공연을 하면서 무대에서 음악을 들려주는 것 이상의 무언가를 만들어보고 싶다는 생각이 들었다고 한다. 방송국과 평창 감자꽃스튜디오에서의 현장 경험은 기획과 지역문화에 관심을 가지는 계기 가운데 하나였다.</p>
+<p>이후 서울에서 음식점 주방, 출판사, 콘텐츠 제작사, 영화 전문매체 《씨네21》 등 여러 일터를 경험하며 책을 읽고 소설을 쓰고 영화에 관한 글을 작성했다. 독립적으로 인터뷰 웹진 〈대화록〉을 만들고 음악가와 작가, 사진가 등 자신이 관심을 가진 사람들을 만났던 이야기도 들려주었다.</p>
+<p>오랫동안 자신을 ‘글을 쓰는 사람’이라고 생각해 왔다는 최재영은 2022년 부산으로 돌아와 플랜비에 합류했다. 이후 기장군 문동생활권 현장사무국에서 근무하면서 낯선 어촌마을에 적응하기 위해 주민들의 이야기를 듣고 오래된 자료를 찾았다고 한다. 그 과정은 로컬매거진 《문오성》으로 이어졌다.</p>
+<p>평소 좋아했던 잡지라는 매체를 직접 만들고 음악과 영화에 대한 관심을 문오성 여성들의 이야기를 담은 다큐멘터리로 연결하는 과정에 관한 이야기가 특히 흥미로웠다. 자신의 관점과 취향을 업무 안에서 실현하는 동시에 새로운 작업 동료들과 협업하며 서로의 감각을 나누는 데 의미를 느낀다고 한다. 자신이 좋아하는 것을 탐구하는 일과 직업으로서 지속할 수 있는 일 사이에 관한 고민도 들을 수 있었다.</p>
+<h2 class="kp">그가 해온 일</h2>
+<div class="gx"><div class="gxl">개인의 관심과 직업의 교차</div><div class="mx">
+<div class="mxh"><span></span><b>음악</b><b>글</b><b>영화</b><b>잡지·인터뷰</b><b>기획</b></div>
+<div class="mxr"><div class="nm">중·고등학교<small>부산 · 대안학교</small></div><i class="p" data-l="음악">힙합 가사를 쓰고 녹음, 대안학교 공연</i><i data-l="글"></i><i data-l="영화"></i><i class="p" data-l="잡지·인터뷰">힙합 웹진, 《데이즈드》 · 《아레나》의 인터뷰</i><i class="p" data-l="기획">방송국과 감자꽃스튜디오에서의 한 달</i></div>
+<div class="mxr"><div class="nm">서울<small>주방 · 출판사 · 《씨네21》</small></div><i data-l="음악"></i><i class="o" data-l="글">주방 쉬는 시간의 독서와 소설 쓰기, 출판사 · 콘텐츠 제작사</i><i class="o" data-l="영화">영화 비평, 《씨네21》 사업기획팀 · 마케팅팀</i><i class="o" data-l="잡지·인터뷰">서브컬처 웹진 기고, 인터뷰 웹진 〈대화록〉</i><i data-l="기획"></i></div>
+<div class="mxr"><div class="nm">부산 · 플랜비<small>2022–</small></div><i class="f" data-l="음악">트로트 프로그램 아이디어 제안</i><i class="f" data-l="글">《문오성》 원고 집필과 편집</i><i class="f" data-l="영화">다큐멘터리 《문오성의 마지막 여자들》(가제)</i><i class="f" data-l="잡지·인터뷰">로컬매거진 《문오성》, 주민 인터뷰</i><i class="f" data-l="기획">문동생활권 현장사무국, 지역 조사와 이야기 발굴</i></div>
+</div>
+<div class="mxlg"><span class="p">개인의 관심</span><span class="o">관심과 맞닿은 일터와 활동</span><span class="f">플랜비에서의 기획</span></div></div>
+<h3 class="pjt kp">로컬매거진 《문오성》</h3>
+<p class="pjm kp">2024–2026 · 관광콘텐츠 · 로컬매거진 1~4호(사전인터뷰 시점)</p>
+<div class="role"><b>맡은 일</b><p>지역 조사 및 이야기 발굴, 주민 인터뷰, 호별 주제 기획, 편집위원회와의 소통, 필진 섭외, 원고 집필·편집, 디자인 협업 및 제작 관리</p></div>
+<p>기장군 문동생활권 어촌신활력증진사업의 일환으로 지역의 역사, 주민들의 일상과 문화를 기록한 잡지다. 최재영은 플랜비 입사 후 약 1년이 지났을 무렵 현장사무국으로 이동했고, 주민 인터뷰와 자료조사를 통해 축적한 이야기를 현장사무국과 함께 잡지로 제작하게 되었다고 한다.</p>
+<p>잡지는 고등학교 때부터 즐겨 읽었던 매체이자 이전 일터와 연결되어 있었고, 스스로 만들어보며 즐겼던 것이기도 했다고 한다. 《문오성》에서는 지역문화사업의 목적을 담으면서도 공공 홍보물에서 익숙하게 접하는 형식과는 다른 시각적·편집적 접근을 시도하고 싶었다.</p>
+<p>4호의 ‘스타일 문오성’에서는 어촌 주민들의 옷차림, 건축과 간판 등 일상에서 볼 수 있는 시각문화에 주목했다. 지역의 생활문화를 낭만적인 이미지로만 바라보기보다 그곳에서 살아가는 사람들이 만들어온 취향과 감각으로 살펴보고자 했다고 한다. 편집위원회의 의견과 자신이 시도하고 싶은 방향 사이에서 조율하는 방법도 익혀왔다.</p>
+<p>디자인팀과 원고를 함께 검토하고 참고자료를 공유하며 콘텐츠의 방향을 논의하는 과정, 새로운 필진을 찾아 협업하는 일도 중요한 경험이었다. 2026년 9월 사전자료 작성 당시 4호까지 발행되었으며 남은 호의 구성을 고민하고 있었다.</p>
+<figure class="sp"><div class="spi"><span>프로젝트 이미지</span></div><figcaption>로컬매거진 《문오성》, 2024–2026</figcaption></figure>
+<h3 class="pjt kp">문오성 여성사 다큐멘터리</h3>
+<p class="pjm kp">2026 · 가제 《문오성의 마지막 여자들》 · 인터뷰 당시 제작 중</p>
+<div class="role"><b>맡은 일</b><p>트로트 프로그램 아이디어 제안, 다큐멘터리 기획, 영상팀 ‘눈빛’과 협업, 주제 및 표현 방향 논의, 촬영·제작 조율</p></div>
+<p>문오성에서 살아가는 여성들의 일상과 노동, 음악과 몸짓, 삶의 이야기를 담는 다큐멘터리다. 당초 트로트 교실을 기록하는 작업에서 출발했으며, 음악가 250의 음반 《뽕》과 영상 〈뽕을 찾아서〉에서 받은 인상이 기획에 연결되었다고 한다.</p>
+<p>주민들이 좋아하는 음악을 바탕으로 노래를 만들어보자고 제안했고, 이경민 등 구성원들이 프로그램을 기획하고 운영하는 동안 최재영은 영상팀과 다큐멘터리 제작을 진행했다. 이후 트로트 교실의 기록을 넘어 여성들의 노동과 여가, 음악과 웃음이 있는 일상으로 주제를 넓혀갔다.</p>
+<p>마을의 옛 사진이나 개인적인 삶을 보여주는 기록이 충분하지 않았던 만큼 영상과 사진, 인터뷰를 가능한 한 남기고 싶었다고 한다. 영상팀에는 사업의 기록을 넘어 하나의 작품을 만든다는 생각으로 작업해주기를 제안했다. 인터뷰 당시 약 17회 촬영을 진행했고 30분 안팎의 단편 다큐멘터리를 구상하고 있었다. 상영과 영화제 출품의 가능성도 함께 이야기했다.</p>
+<figure class="sp"><div class="spi"><span>프로젝트 이미지</span></div><figcaption>문오성 여성사 다큐멘터리, 2026</figcaption></figure>
+<h2 class="kp">차담의 기록</h2>
+<h3 class="kp qh"><span class="n">1.</span> 음악에서 기획으로, 글을 쓰는 사람으로</h3>
+<div class="ln"><span class="sp">최민영</span><p>최재영 님의 작업을 살펴보면서 음악, 글, 영화, 잡지처럼 오랫동안 관심을 가졌던 것들이 현재 업무와 연결되는 것 같았어요. 처음 기획이라는 일에 관심을 갖게 된 계기와 글을 쓰는 일을 시작한 과정이 궁금해요.</p></div>
+<div class="ln mi"><span class="sp">최재영</span><p>중학교 때 힙합 음악을 했어요. 가사를 쓰고 녹음해서 인터넷에 올리는 게 재미있어서 계속하고 싶었죠. 대안학교에 다니면서도 음악을 했는데 공연할 기회가 굉장히 많았어요. 그런데 무대에 올라 노래를 하고 내려오는 것 말고 뭔가 더 할 수 있는 게 있지 않을까 싶었어요. 제가 좋아하던 음악가들의 공연 영상을 보면서 공연이 이루어지는 방식에 관심을 갖게 됐고, 그게 기획에 대한 관심으로 이어졌던 것 같아요.</p></div>
+<div class="ln c mi"><span class="sp">최재영</span><p>고등학교 때 방송국과 평창의 감자꽃스튜디오에서 한 달씩 시간을 보내기도 했어요. 특별한 일을 많이 했다기보다 그곳에서 활동하는 분들과 이야기하고 어떤 일을 하는지 가까이에서 볼 수 있었던 게 좋았어요. 복합문화공간이라고 하면 조금 거창하지만, 음식을 파는 곳에서 공연과 전시도 할 수 있는 공간을 부산에서 만들어보고 싶다는 생각이 있었어요.</p></div>
+<div class="ln c mi"><span class="sp">최재영</span><p>한동안 주방에서 일을 했는데 점심과 저녁 영업 사이에 쉬는 시간이 길었어요. 그때 한강 작가의 책을 읽으면서 다시 책에 빠졌고, 쉬는 시간에 계속 책을 읽다 보니 저도 글을 써보고 싶어졌어요. 그렇게 소설을 쓰기 시작했어요. 제가 가진 역량 가운데 글쓰기가 하나의 강점이 될 수 있겠다고 생각해서 출판사에 들어갔고 콘텐츠 제작사에서도 일했어요. 영화에 관심을 가지며 비평도 조금씩 쓰고 있었는데 《씨네21》에서 채용 공고가 나서 사업기획팀과 마케팅팀에서도 일하게 됐죠.</p></div>
+<h3 class="kp qh"><span class="n">2.</span> 자신이 궁금한 것을 묻는 일</h3>
+<div class="ln"><span class="sp">임소영</span><p>독립적으로 인터뷰 웹진을 운영하셨던 경험에 대해서도 듣고 싶어요. 직접 인터뷰의 주제와 대상을 선택하게 된 이유와 최재영 님이 생각하는 좋은 인터뷰는 무엇인지 궁금해요.</p></div>
+<div class="ln mi"><span class="sp">최재영</span><p>서브컬처 웹진에 글을 기고할 때 제안했던 인터뷰 아이템 중에 매체의 방향과 달라 진행되지 않은 것들이 있었어요. 제 입장에서는 흥미로운 이야기들이었으니까 그렇다면 직접 해보자는 생각으로 인터뷰를 전문으로 다루는 웹진을 만들었어요. 디자인과 섭외도 해보고 여러 분야에서 활동하는 분들을 인터뷰했어요.</p></div>
+<div class="ln c mi"><span class="sp">최재영</span><p>중학교 때부터 힙합 웹진을 찾아보고 고등학교 때는 《데이즈드》나 《아레나》 같은 매거진에서 인터뷰를 많이 읽었어요. 그래서 인터뷰를 직접 하는 일에 애착과 자신감도 있었어요. 〈대화록〉을 만들고 나서는 조회수보다 글을 읽은 사람이나 인터뷰에 참여한 분들의 좋은 반응이 특히 기억에 남아요.</p></div>
+<div class="ln c mi"><span class="sp">최재영</span><p>인터뷰하는 사람이 궁금한 걸 물어봐야 한다고 생각해요. 내가 진짜 궁금한 거요. 남이 안 하는 질문을 하려는 것보다 ‘이게 안 궁금하나, 다른 사람들은?’이라는 생각이 들 때 재미있어요. 소설가와 인터뷰할 때도 그 작가의 문장 특유의 리듬이 좋아서 쉼표를 많이 사용하는 것에 대한 이야기를 나눴어요. 저도 글을 쓸 때 일부러 쉼표를 많이 쓰거든요. 모든 매끄러운 것들을 경계해야 된다고 생각해서 잠깐잠깐 브레이크가 밟히는 감각을 좋아해요.</p></div>
+<h3 class="kp qh"><span class="n">3.</span> 부산이라는 도시에서 살아보기</h3>
+<div class="ln"><span class="sp">최민영</span><p>서울에서 오랜 시간 활동하다 부산으로 돌아오신 이유가 궁금해요. 부산에 내려와 새롭게 일하면서 중요하게 생각했던 것은 무엇이었나요?</p></div>
+<div class="ln mi"><span class="sp">최재영</span><p>웹진을 하면서 부산에 있는 사람들을 인터뷰하러 자주 왔다 갔다 했어요. 그때 내가 부산이라는 도시에서 제대로 살아본 적이 없었던 것 같다는 생각이 들었어요. 중학교 때까지 부산에 살았지만 그때는 학교와 동네를 중심으로 지냈으니까요.</p></div>
+<div class="ln c mi"><span class="sp">최재영</span><p>서울에 처음 올라갔을 때는 젊은 사람들의 에너지와 경쟁 속에서 저도 잘하고 싶다는 마음이 컸어요. 시간이 지나면서 조금 더 제가 하고 싶은 것에 집중하고 싶어졌고요. 저는 그때까지도 자신을 글 쓰는 사람이라고 생각했어요. 생계를 유지해야 하니까 글과 조금이라도 접점이 있는 일로 돈을 벌 수 있으면 좋겠다고 생각했고요.</p></div>
+<div class="ln c mi"><span class="sp">최재영</span><p>부산으로 내려오는 것을 생각하며 플랜비를 알아보게 됐어요. 이전부터 플랜비의 작업을 접했고 신초량 아카이브도 좋게 봤어요. 마침 채용 공고가 나서 지원했고 2022년에 내려오게 됐죠.</p></div>
+<h3 class="kp qh"><span class="n">4.</span> 지역의 이야기를 자신만의 감각으로 편집하는 일</h3>
+<div class="ln"><span class="sp">최민영</span><p>《문오성》에서는 마을의 역사나 관광자원뿐 아니라 일상의 시각문화와 여러 사람의 이야기를 담고 있었어요. 매거진을 만드는 과정에서 최재영 님이 중요하게 생각했던 편집 방향과 협업 방식은 무엇이었나요?</p></div>
+<div class="ln mi"><span class="sp">최재영</span><p>처음에는 편집위원회의 의견과 제가 하고 싶은 방향을 조율하는 데 고민이 있었어요. 그러다가 큰 틀에서 의견을 반영하고 제가 제안하고 싶은 것을 더하면 시도해볼 수 있는 부분이 있겠다는 생각이 들었어요. 3호부터는 제가 하고 싶었던 것을 조금 더 구체적으로 제안할 수 있었던 것 같아요.</p></div>
+<div class="ln c mi"><span class="sp">최재영</span><p>4호의 ‘스타일 문오성’에서는 어르신들의 패션이나 건축, 간판 디자인까지 시골의 스타일에 관한 이야기를 했어요. 그런 것을 낭만적인 시선으로만 보기보다 실제로 그분들이 어디에서 옷을 사는지까지 따라가 보고 싶었어요. 편집 과정에서 모든 것을 반영할 수는 없었지만 여러 의견을 조율하면서 시도해볼 수 있는 부분을 찾았죠.</p></div>
+<div class="ln c mi"><span class="sp">최재영</span><p>잡지는 새로운 사람과 이야기를 발견할 수 있는 좋은 플랫폼이라고 생각해요. 디자인팀도 새롭게 함께하게 됐는데 원고 전체를 세심하게 읽고 내용을 이해한 뒤 디자인한다는 점이 특히 인상적이었어요. 저도 참고자료를 많이 찾아가 함께 보고 논의했고, 콘텐츠가 나온 뒤에도 글에 관한 이야기를 많이 나눴어요.</p></div>
+<div class="ln c mi"><span class="sp">최재영</span><p>계약상 역할이 다르다고 해서 어느 한쪽의 기획만 완벽하고 다른 쪽만 평가받는 관계라고 생각하지는 않아요. 서로 역량을 쌓아가는 과정이라면 충분히 이야기할 수 있잖아요. 필진도 새로운 사람들을 찾아 함께 작업하고 싶었어요. 플랜비의 프로젝트에서 처음 보는 이름들을 발견할 수 있으면 좋겠다는 바람도 있었고요.</p></div>
+<h3 class="kp qh"><span class="n">5.</span> 기록영상을 넘어 하나의 작품으로</h3>
+<div class="ln"><span class="sp">임소영</span><p>최재영 님이 좋아했던 음악과 영화의 감각이 문오성 여성사 다큐멘터리와 연결된 과정이 흥미로웠어요. 어떤 계기로 이 작업을 기획했고, 영상팀과 무엇을 남기고 싶으신가요?</p></div>
+<div class="ln mi"><span class="sp">최재영</span><p>문오성에서 영상팀과 함께 기록물을 계속 제작해왔어요. 미역, 다시마, 쪽파처럼 지역의 원물을 다루는 짧은 영상도 만들었고요. 그 지역에 있는 동안 다큐멘터리를 하나 남겨보고 싶다는 생각이 있었어요.</p></div>
+<div class="ln c mi"><span class="sp">최재영</span><p>주민 프로그램을 논의하면서 어르신들이 좋아하는 트로트로 노래를 하나 만들어보자고 제안했어요. 지금도 농사를 짓고 음악에 맞춰 춤추시는 어르신들을 보면서 그분들이 실제로 즐기는 것을 함께 해보면 좋겠다고 생각했거든요. 그전에 250의 《뽕》이라는 음반과 다큐멘터리를 굉장히 인상 깊게 봤어요. 마침 트로트 프로그램을 진행하게 됐으니 영상팀에 연락해서 다큐멘터리를 제작해보자고 이야기했죠.</p></div>
+<div class="ln c mi"><span class="sp">최재영</span><p>트로트 프로그램은 이경민 님과 실장님이 진행하고 저는 영상팀과 어떻게 다큐멘터리를 만들지 계속 논의했어요. 촬영을 약 17회 했고 추가 촬영과 편집이 남아 있어요. 30분 정도의 단편 다큐멘터리를 생각하고 있어요. 감독님들에게는 하나의 작품을 만든다고 생각하고 작업해달라고 이야기하고 있어요. 저는 좀 욕심을 꼭 내고 싶어요.</p></div>
+<div class="ln c mi"><span class="sp">최재영</span><p>주민분들과 인터뷰를 하다 보면 예전의 사진이나 마을의 기록이 많지 않다는 것도 알게 돼요. 제가 그곳에 있는 동안 남길 수 있는 영상과 사진, 인터뷰를 가능한 한 남겨드리고 싶다는 마음도 있어요.</p></div>
+<h3 class="kp qh"><span class="n">6.</span> 서로의 세계를 존중하는 협업과 지역의 가능성</h3>
+<div class="ln"><span class="sp">최민영</span><p>자신의 관점과 취향을 가지고 기획하면서도 다른 창작자들과 함께 결과물을 만들어가고 계시잖아요. 최재영 님이 생각하는 협업의 방식과 지역에서 새롭게 시도해보고 싶은 일에 대해 듣고 싶어요.</p></div>
+<div class="ln mi"><span class="sp">최재영</span><p>작업하는 분에게 그에 맞는 대가를 지급하고, 자신의 방식으로 작업할 수 있도록 하고 싶어요. 제가 원하는 걸 그대로 해달라는 것이 아니라 제가 어떤 방향을 생각하고 있는지 듣고 자신의 감각으로 풀어주셨으면 하는 거예요. 디자인도 사진도 영상도 그런 식으로 접근했어요.</p></div>
+<div class="ln c mi"><span class="sp">최재영</span><p>서로 기대한 방향에 차이가 있어 아쉬움이 남을 때도 있지만, 좋은 경험으로 남는 경우도 많아요. 디자인팀이나 영상팀, 사진작가분들이 마을에 애착을 가지고 저와도 작업자로서 유대가 생기는 것이 느껴졌어요. 한 작업이 끝나면 다른 작업으로 연결되기도 하고요. 부산에서 제 나름의 작업 동료라고 생각할 수 있는 사람들이 생겼다는 점이 좋아요.</p></div>
+<div class="ln c mi"><span class="sp">최재영</span><p>지역의 이야기도 조금 더 넓게 바라보고 싶어요. 부산에서 원도심이나 해양을 다룬 작업을 많이 해왔는데 좌동 신도시나 사직동, 덕천처럼 다른 곳에도 그곳에서 살아온 사람들이 만든 문화가 분명히 있겠다고 생각해요. 일상적인 것들 속에서도 흥미로운 이야기를 발견할 수 있을 것 같아요. 새로운 작업자들이 이력뿐 아니라 관심과 역량을 바탕으로 참여할 기회도 많아졌으면 좋겠고요.</p></div>
+<div class="ln c mi"><span class="sp">최재영</span><p>문화예술 조직이 입찰사업을 수행하면서도 자체적인 수익 구조를 어떻게 마련할 수 있을지 생각하고 있어요. 지역의 사람과 기업, 콘텐츠를 연결하는 플랫폼이나 지역 기업의 이야기를 책과 전시 등으로 아카이빙하는 프로젝트도 구상해본 적이 있어요. 이런 것이 실제로 수익과 연결되려면 더 많은 고민이 필요하겠지만, 창작적인 일을 지속할 수 있는 구조를 만드는 것에도 관심이 있어요.</p></div>
+<p class="fn">※ 차담은 전체 인터뷰의 주요 내용을 주제별로 선별하고, 질문의 통합과 답변의 재배열·생략·윤문을 거친 전시용 편집 원고이다. 축자 전사본이 아니다.</p>
+<h2 class="kp">차담을 마치고</h2>
+<p>최재영이 들려준 음악과 글쓰기, 잡지와 영화에 관한 이야기는 현재의 지역콘텐츠 작업과 자연스럽게 연결되어 있었다. 어촌마을 사람들의 옷차림과 간판, 노동과 음악처럼 일상에서 마주하는 것들이 새로운 기록의 주제가 될 수 있다는 점이 흥미로웠다.</p>
+<p>인터뷰하는 사람이 진심으로 궁금한 것을 물어야 한다는 말, 문장에서 잠깐 멈추는 쉼표의 감각을 좋아한다는 이야기는 우리에게도 남았다. 익숙하게 보아왔던 것을 다시 바라보고 새로운 질문을 발견하는 일, 그리고 자신과 다른 감각을 가진 작업자들과 함께 그 이야기를 만들어가는 방식에 대해 생각해보게 되었다.</p>
+<h2 class="kp">최재영이 직접 작성한 기록</h2>
+<h3 class="kp">이야기가 없는 곳은 없으니까</h3>
+<p class="recp">시골, 어촌, 노인 등. 어색한 것 투성이인 새로운 환경에 적응하기 위해 나는 이야기를 수집하러 다녔다. 주민들 인터뷰를 하고, 옛 자료를 찾고, 인터넷을 뒤지기도 했다. 이야기가 없는 곳은 없으니까.</p>
+<p class="recp">그리고 그렇게 조금씩 쌓인 이야기들이 한 보따리 크게 몸집을 불렸을 때, 나와 현장사무국은 이 이야기들을 담은 잡지를 만들기로 결정했다.</p>
+<p class="recp">잡지는 고등학교 때부터 내 취미생활 중 하나였고, 서울에 있을 당시 일터이기도 했고, 혼자 가지고 노는 장난감이기도 했다.</p>
+<h3 class="kp">문오성의 마지막 여자들</h3>
+<p class="recp">할머니들의 웃음소리는 참 재밌다. 멋쩍은 듯 작게 시동을 걸다 멋쩍음을 덮기 위해 크게 내질러 버리는 호탕한 웃음. 마치 어제는 없다는 듯, 오늘도 어쩌면 너무 큰 부피일지도. 그저 지금만이 있다는 듯 호탕하게 웃어버리고 하루하루를 보내는 할머니들. 그들의 모습이 담겨 있는 작품을 만들기 위해 노력하고 있다.</p>
+</template>
+</section>
+<section class="chop" id="process" aria-label="03 대화가 기록이 되기까지"><div class="bookw chb">
+<div class="pg l blank full"><div class="rh"></div><div class="pc"></div><div class="fo" data-fo></div></div>
+<div class="pg r full op"><div class="rh"></div><div class="pc"><section class="opn"><div class="on">03</div><div class="ot"><h1>대화가 기록이 되기까지</h1><p>2026. 07 — 11</p></div></section></div><div class="fo" data-fo></div></div>
+</div></section>
+<section class="bk" id="ch3" data-run="03 대화가 기록이 되기까지" aria-label="대화가 기록이 되기까지">
+<div class="bookw"><div class="railw"><div class="rail" tabindex="0" role="region" aria-label="대화가 기록이 되기까지, 옆으로 넘겨 읽기"></div><p class="ldg">책을 펼치는 중…</p></div>
+<div class="pill"><button type="button" class="nv pv" aria-label="이전 쪽">←</button><span class="pn"><span class="bkc" aria-live="polite"></span></span><button type="button" class="nv nx" aria-label="다음 쪽">→</button></div>
+<div class="bkp"><i></i></div></div>
+<template>
+<ol class="tl3"><li><a href="#m07" data-go="m07"><span class="tm">7<span class="hm" lang="ko-Hani">月</span></span><i aria-hidden="true"></i><b>만남</b></a><ul><li>첫 만남 (7.14)</li><li>자료 검토</li><li>협업 방향 설정</li></ul></li><li><a href="#m08" data-go="m08"><span class="tm">8<span class="hm" lang="ko-Hani">月</span></span><i aria-hidden="true"></i><b>질문</b></a><ul><li>인물별 질문 구성</li><li>첫 번째 차담 <br>조미성 · 이경민 (8.11)</li><li>두 번째 차담 <br>민지원 · 서보은 (8.25)</li></ul></li><li><a href="#m09" data-go="m09"><span class="tm">9<span class="hm" lang="ko-Hani">月</span></span><i aria-hidden="true"></i><b>대화</b></a><ul><li>세 번째 차담 <br>정민정 (9.7)</li><li>네 번째 차담 <br>최재영 (9.15)</li><li>녹취·전사 검토</li></ul></li><li><a href="#m10" data-go="m10"><span class="tm">10<span class="hm" lang="ko-Hani">月</span></span><i aria-hidden="true"></i><b>기록</b></a><ul><li>편집 방향 구체화</li><li>단체사진 (10.28)</li></ul></li><li><a href="#m11" data-go="m11"><span class="tm">11<span class="hm" lang="ko-Hani">月</span></span><i aria-hidden="true"></i><b>편집</b></a><ul><li>원고 공유·수정</li><li>디지털 전시 구성</li></ul></li></ol>
+<p>최민영 기획자와 임소영 작가, 그리고 플랜비문화예술협동조합이 함께한 다섯 달의 시간을 기록합니다.</p>
+<div class="pbrk"></div>
+<h2 class="kp" data-a="m07">7<span class="hm" lang="ko-Hani">月</span> 만남</h2>
+<p>2026년 7월, 예술인 동행사업 오리엔테이션을 시작으로 플랜비와의 협업이 시작되었습니다. 7월 14일 플랜비 사무실에서 첫 회의를 갖고, 함께 만들어갈 프로젝트의 방향과 각자의 역할에 대해 이야기를 나누었습니다.</p>
+<p>플랜비의 홈페이지와 기존 발간물, 주요 사업자료를 살펴보며 조직의 활동과 구성원들의 업무를 이해하는 시간을 가졌습니다. 두 예술가는 각자의 관점에서 플랜비를 살펴보고, 인터뷰와 사진이라는 기록의 방식을 어떻게 연결할 수 있을지 논의했습니다.</p>
+<p>플랜비와 협의를 거쳐 구성원들의 경험과 개성을 담은 인터뷰 콘텐츠를 제작하기로 하였으며, 인터뷰의 주요 주제와 질문, 촬영 방식, 향후 일정 등을 구체화했습니다. 무엇을 기록할 것인지, 그리고 어떠한 방식으로 사람들의 이야기를 전달할 것인지 고민하며 협업의 첫걸음을 내디뎠습니다.</p>
+<div class="jblk"><div class="jrow " style="width:min(100%, 72%)"><figure class="jc" style="flex:1.333 1 0"><div class="jimg" style="aspect-ratio:1.3333"><img src="img/ph/act7.jpg" alt="플랜비 사무실에서 자료를 살펴보는 두 예술가" loading="lazy" decoding="async"></div><figcaption>플랜비 사무실에서 자료를 살펴보는 두 예술가</figcaption></figure></div></div>
+<h2 class="kp" data-a="m08">8<span class="hm" lang="ko-Hani">月</span> 질문</h2>
+<p>플랜비에서 제공한 구성원들의 사전자료와 기존 프로젝트 기록을 바탕으로 인터뷰를 준비했습니다. 각자가 참여했던 프로젝트와 업무 경험, 그 과정에서 느꼈던 성취와 아쉬움 등을 살펴보며 인물별 질문을 구성했습니다.</p>
+<p>조미성, 이경민과의 첫 번째 차담에 이어 민지원, 서보은과 두 번째 차담을 나누었습니다. 동일한 조직에서 일하고 있지만 문화예술 분야에 진입하게 된 계기와 각자가 중요하게 생각하는 일, 직업을 바라보는 관점에는 서로 다른 이야기들이 있었습니다.</p>
+<p>인터뷰를 진행하면서 처음 준비했던 질문의 범위도 조금씩 넓어졌습니다. 업무와 프로젝트에 관한 이야기에서 출발한 대화는 개인의 관심사와 직업적 정체성, 앞으로의 활동에 관한 고민으로 이어졌습니다. 두 예술가는 차담에서 나눈 이야기를 함께 돌아보며 질문과 기록의 방향을 다듬어 나갔습니다.</p>
+<figure class="jblk"><div class="jrow " style="width:min(100%, calc(1.334 * 16em + 0.5em))"><figure class="jc" style="flex:0.667 1 0"><div class="jimg" style="aspect-ratio:0.6672"><img src="img/ph/talk1.jpg" alt="첫 번째 차담 · 조미성, 이경민 (8.11)" loading="lazy" decoding="async"></div></figure><figure class="jc" style="flex:0.667 1 0"><div class="jimg" style="aspect-ratio:0.6672"><img src="img/ph/talk1b.jpg" alt="첫 번째 차담 · 조미성, 이경민 (8.11)" loading="lazy" decoding="async"></div></figure></div><figcaption>첫 번째 차담 · 조미성, 이경민 (8.11)</figcaption></figure>
+<figure class="jblk"><div class="jrow " style="width:100%"><figure class="jc" style="flex:1.499 1 0"><div class="jimg" style="aspect-ratio:1.4988"><img src="img/ph/talk2b.jpg" alt="두 번째 차담 · 민지원, 서보은 (8.25)" loading="lazy" decoding="async"></div></figure><figure class="jc" style="flex:1.499 1 0"><div class="jimg" style="aspect-ratio:1.4988"><img src="img/ph/talk2.jpg" alt="두 번째 차담 · 민지원, 서보은 (8.25)" loading="lazy" decoding="async"></div></figure></div><figcaption>두 번째 차담 · 민지원, 서보은 (8.25)</figcaption></figure>
+<h2 class="kp" data-a="m09">9<span class="hm" lang="ko-Hani">月</span> 대화</h2>
+<p>9월에는 정민정, 최재영과의 개별 인터뷰를 진행했습니다. 앞서 두 명씩 함께 진행했던 인터뷰와 달리 한 사람의 이야기에 집중하여 개인의 이력과 경험을 보다 깊이 있게 살펴보는 방식으로 진행했습니다.</p>
+<p>9월 7일에는 플랜비의 시작부터 함께해 온 정민정을 만나 문화예술기획과 조직 운영에 관한 이야기를 나누었습니다. 9월 15일에는 기장 현장사무국에서 활동하는 최재영을 만나 플랜비에 합류하기 이전의 경험과 개인의 관심사가 현재의 기획 활동으로 이어지는 과정에 대해 들었습니다.</p>
+<p>인터뷰 이후에는 녹취를 다시 듣고 전사 내용을 검토하며 각자의 이야기에서 중요하게 다루어야 할 부분을 살펴보았습니다. 여섯 사람과 나눈 대화를 어떻게 구성하고 전달할 것인지, 각자의 목소리와 개성을 충분히 담아낼 수 있는 기록의 형식은 무엇인지 함께 고민했습니다.</p>
+<div class="jblk"><div class="jrow " style="width:min(100%, calc(2.167 * 18em + 0.5em))"><figure class="jc" style="flex:1.500 1 0"><div class="jimg" style="aspect-ratio:1.5000"><img src="img/ph/talk3.jpg" alt="세 번째 차담 · 정민정 (9.7)" loading="lazy" decoding="async"></div><figcaption>세 번째 차담 · 정민정 (9.7)</figcaption></figure><figure class="jc" style="flex:0.667 1 0"><div class="jimg" style="aspect-ratio:0.6667"><img src="img/ph/talk4.jpg" alt="네 번째 차담 · 최재영 (9.15)" loading="lazy" decoding="async"></div><figcaption>네 번째 차담 · 최재영 (9.15)</figcaption></figure></div></div>
+<h2 class="kp" data-a="m10">10<span class="hm" lang="ko-Hani">月</span> 기록</h2>
+<p>10월에는 그동안 진행한 인터뷰 내용을 다시 살펴보며 인물별 콘텐츠의 구성과 편집 방향을 구체화했습니다. 구성원들의 경력과 주요 프로젝트, 일에 대한 생각이 자연스럽게 연결될 수 있도록 대화의 흐름과 질문의 순서를 검토했습니다.</p>
+<p>글을 통해 사람들의 경험을 기록하는 작업과 함께 임소영 작가의 사진 작업도 이루어졌습니다. 10월 28일에는 플랜비 구성원들의 단체사진을 촬영하고, 향후 콘텐츠에 활용할 이미지와 구성 방향에 대해 의견을 나누었습니다.</p>
+<p>인터뷰에서 만난 사람들의 이야기를 글과 사진이라는 서로 다른 매체로 어떻게 담아낼 수 있을지 고민했습니다. 플랜비와도 작업의 진행 상황을 공유하며 결과물의 형태와 이후 제작 방향을 논의했습니다. 대화의 내용을 정리하는 일에서 나아가 각자의 경험과 모습이 함께 담긴 인물별 기록을 만들어가는 시간이었습니다.</p>
+<div class="jblk"><div class="jrow " style="width:min(100%, calc(0.750 * 22em + 0.0em))"><figure class="jc" style="flex:0.750 1 0"><div class="jimg" style="aspect-ratio:0.7500"><img src="img/ph/act10.jpg" alt="단체사진 촬영 현장 (10.28)" loading="lazy" decoding="async"></div><figcaption>단체사진 촬영 현장 (10.28)</figcaption></figure></div></div>
+<h2 class="kp" data-a="m11">11<span class="hm" lang="ko-Hani">月</span> 편집</h2>
+<p>11월에는 여섯 사람과 나눈 대화를 하나의 결과물로 구성하기 위한 편집 작업에 집중했습니다. 인터뷰 전사본을 바탕으로 인물별 주요 주제를 정리하고, 각자가 해온 프로젝트와 그 과정에서의 경험이 충분히 전달될 수 있도록 원고를 구성했습니다.</p>
+<p>편집한 원고를 플랜비와 공유하고, 전달받은 의견을 바탕으로 문장과 표현을 다듬었습니다. 대화의 자연스러움을 유지하면서도 참여자의 의도와 맥락이 정확하게 전달될 수 있도록 질문과 답변의 흐름을 세심하게 살펴보았습니다.</p>
+<p>또한 인물 소개와 프로젝트 기록, 인터뷰, 인물사진을 하나의 콘텐츠 안에서 연결하고, 다섯 달간의 협업 과정을 디지털 전시의 형태로 구성하였습니다.</p>
+<p>그렇게 7월의 첫 만남에서 시작된 이야기는 《플랜비에서 차담 : 대화가 기록이 되기까지》라는 이름의 기록으로 이어졌습니다.</p>
+<div class="jblk"><div class="jrow " style="width:min(100%, 72%)"><figure class="jc" style="flex:1.500 1 0"><div class="jimg" style="aspect-ratio:1.5000"><img src="img/ph/act11.jpg" alt="차담을 기록하는 시간" loading="lazy" decoding="async"></div><figcaption>차담을 기록하는 시간</figcaption></figure></div></div>
+</template>
+</section>
+<section class="chop" id="colophon" aria-label="— 함께 만든 사람들"><div class="bookw chb">
+<div class="pg l blank full"><div class="rh"></div><div class="pc"></div><div class="fo" data-fo></div></div>
+<div class="pg r full op"><div class="rh"></div><div class="pc"><section class="opn"><div class="on">—</div><div class="ot"><h1>함께 만든 사람들</h1></div></section><p class="crt">플랜비에서 차담 : 대화가 기록이 되기까지</p>
+<dl class="crd">
+<dt>기획·대화</dt><dd>예술인 동행사업 참여예술인<br>임소영, 최민영</dd>
+<dt></dt><dd>문화예술 플랜비<br>이경민, 조미성, 민지원, 서보은, 정민정, 최재영</dd>
+<dt>사진·시각 기록</dt><dd>임소영</dd>
+<dt>글·편집·웹 콘텐츠 제작</dt><dd>최민영</dd>
+<dt>협업</dt><dd>플랜비문화예술협동조합</dd>
+<dt>지원</dt><dd>부산광역시, 부산문화재단<br>2026년 예술인 동행사업(유닛형) 〈굿모닝 예술인〉</dd>
+<dt>기간</dt><dd>2026. 07 — 11</dd>
+</dl>
+<p class="crn">위 내용은 부산광역시, 부산문화재단의 2026년 예술인 동행사업 〈굿모닝 예술인〉의 일환으로 시행되었습니다.</p></div><div class="fo" data-fo></div></div>
+</div></section>
+</main>
+
+<script>
+{
+const root=document.documentElement;
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const pad=n=>String(n).padStart(2,'0');
+const books=[...document.querySelectorAll('.bk')].map(sec=>({
+  sec,id:sec.id,run:sec.dataset.run||'',tpl:sec.querySelector('template'),rail:sec.querySelector('.rail'),
+  ldg:sec.querySelector('.ldg'),cnt:sec.querySelector('.bkc'),bar:sec.querySelector('.bkp i'),
+  pv:sec.querySelector('.pv'),nx:sec.querySelector('.nx'),pages:[],first:[],anchors:{},n:0,cur:0
+}));
+let pw=0,two=false,ready=false,timer=0;
+
+const probe=document.createElement('div');
+probe.style.cssText='position:absolute;top:0;left:-9999px;width:1px;height:100svh;visibility:hidden;pointer-events:none';
+document.body.append(probe);
+let ph=0;
+// 글 쪽: 화면 폭을 반씩 나눠 그대로 늘어남. 사진 쪽은 CSS에서 최대 크기 고정
+function size(){
+  const W=root.clientWidth,H=probe.offsetHeight||innerHeight;
+  const t=W>=760&&W>H*.9;
+  return {two:t,pw:t?Math.floor(W/2):W,ph:H};
+}
+// 쪽 번호: 표지부터 이어지는 세 자리 번호
+function folios(){
+  const p3=n=>String(n).padStart(3,'0');let n=0;
+  document.querySelectorAll('.hero,.toc2,.chop,.bk').forEach(sec=>{
+    if(sec.classList.contains('bk')){
+      const bk=books.find(b=>b.sec===sec);if(!bk)return;
+      bk.pages.forEach(pg=>{n++;const f=pg.querySelector('.fo');if(f)f.textContent=p3(n)});
+      return;
+    }
+    const pgs=[...sec.querySelectorAll('.pg')].filter(p=>getComputedStyle(p).display!=='none')
+      .sort((a,b)=>{const A=a.getBoundingClientRect(),B=b.getBoundingClientRect();return (A.top-B.top)||(A.left-B.left)});
+    if(!pgs.length){n+=two?2:1;return}
+    pgs.forEach(p=>{n++;const f=p.querySelector('.fo');if(f)f.textContent=p3(n)});
+  });
+}
+function paginate(bk){
+  const rail=bk.rail;
+  rail.replaceChildren();bk.pages=[];bk.first=[];bk.anchors={};
+  let pc=null;
+  const makePage=cls=>{
+    const n=bk.pages.length+1,d=document.createElement('div');
+    d.className='pg '+(n%2?'l':'r')+(cls?' '+cls:'');
+    d.innerHTML='<div class="rh"></div><div class="pc"></div><div class="fo"></div>';
+    d.firstChild.textContent=n%2?'플랜비에서 차담':bk.run;
+    d.lastChild.textContent=String(n).padStart(3,'0');
+    rail.append(d);bk.pages.push(d);bk.first.push(null);
+    return d;
+  };
+  const open=()=>{pc=makePage('').querySelector('.pc')};
+  const over=()=>{const l=pc.lastElementChild;return !!l&&l.getBoundingClientRect().bottom>pc.getBoundingClientRect().bottom+.5};
+  const mark=(el,i)=>{el._bi=i;const k=bk.pages.length-1;if(bk.first[k]==null)bk.first[k]=i;if(el.dataset&&el.dataset.a&&!(el.dataset.a in bk.anchors))bk.anchors[el.dataset.a]=bk.pages.length};
+  const onlyKp=()=>[...pc.children].every(c=>c.classList.contains('kp'));
+  const fit=el=>{const r=pc.getBoundingClientRect(),e=el.getBoundingClientRect();const avail=r.bottom-e.top,h=e.height;if(h>avail&&h>0)el.style.zoom=Math.max(.45,avail/h*.98).toFixed(3)};
+  const put=(el,i)=>{
+    pc.append(el);
+    if(!over()){mark(el,i);return}
+    el.remove();
+    const tc=el.matches('p')?el:el.matches('.ln')?el.querySelector('p'):null;
+    if(tc&&tc.children.length===0){
+      const words=tc.textContent.split(' ');
+      const a=el.cloneNode(true),at=a.matches('p')?a:a.querySelector('p');
+      a.classList.add('brkp');pc.append(a);
+      let lo=1,hi=words.length-1,best=0;
+      while(lo<=hi){const m=(lo+hi)>>1;at.textContent=words.slice(0,m).join(' ');if(!over()){best=m;lo=m+1}else hi=m-1}
+      if(best>0){
+        at.textContent=words.slice(0,best).join(' ');mark(a,i);
+        const r=el.cloneNode(true);(r.matches('p')?r:r.querySelector('p')).textContent=words.slice(best).join(' ');
+        r.classList.add('cont');if(r.matches('.ln'))r.classList.add('c');
+        open();return put(r,i);
+      }
+      a.remove();
+    }
+    if(pc.children.length===0||onlyKp()){pc.append(el);fit(el);mark(el,i);return}
+    const mv=[];
+    while(pc.lastElementChild&&pc.lastElementChild.classList.contains('kp')&&pc.children.length>1){mv.unshift(pc.lastElementChild);pc.lastElementChild.remove()}
+    const old=bk.pages.length;open();
+    mv.forEach(m=>{pc.append(m);if(m.dataset.a&&bk.anchors[m.dataset.a]===old)delete bk.anchors[m.dataset.a];mark(m,m._bi)});
+    put(el,i);
+  };
+  [...bk.tpl.content.children].forEach((b,i)=>{
+    if(b.classList.contains('pbrk')){if(pc&&pc.children.length)pc=null;return}
+    if(b.classList.contains('sp')){
+      // 프로젝트 이미지: 왼쪽 쪽에서 시작하면 펼침면 전체, 오른쪽 쪽이면 그 한 쪽 전체
+      if(two&&bk.pages.length%2===0&&!b.classList.contains('one')){
+        const L=b.cloneNode(true),R=b.cloneNode(true);L.classList.add('h-l');R.classList.add('h-r');
+        makePage('full bleed').querySelector('.pc').append(L);mark(L,i);
+        makePage('full bleed').querySelector('.pc').append(R);
+      }else{const el=b.cloneNode(true);makePage('full bleed').querySelector('.pc').append(el);mark(el,i)}
+      pc=null;return;
+    }
+    if(b.classList.contains('fp')){
+      const p=makePage('full'+(b.dataset.pgc?' '+b.dataset.pgc:'')),el=b.cloneNode(true);
+      p.querySelector('.pc').append(el);mark(el,i);pc=null;return;
+    }
+    if(!pc)open();
+    put(b.cloneNode(true),i);
+  });
+  bk.n=bk.pages.length;
+  if(two&&bk.n%2)makePage('blank');
+  bk.sec.querySelectorAll('[data-pg]').forEach(e=>{const n=bk.anchors[e.dataset.pg];e.textContent=n?pad(n):''});
+}
+
+const view=()=>two?2:1;
+function update(bk){
+  if(!bk.n)return;
+  const i=Math.max(0,Math.min(bk.pages.length-1,Math.round(bk.rail.scrollLeft/pw)));
+  bk.cur=i;
+  const a=i+1,b=Math.min(bk.n,i+view());
+  bk.cnt.textContent=(b>a?pad(a)+'–'+pad(b):pad(a))+' / '+pad(bk.n);
+  bk.bar.style.width=(b/bk.n*100).toFixed(2)+'%';
+  bk.pv.disabled=i<=0;
+  bk.nx.disabled=i+view()>=bk.n;
+}
+const smooth=()=>RM.matches?'auto':'smooth';
+function goPage(bk,idx,behavior){
+  idx=Math.max(0,Math.min(bk.pages.length-1,idx));
+  if(two)idx-=idx%2;
+  bk.rail.scrollTo({left:idx*pw,behavior:behavior||smooth()});
+}
+const step=(bk,d)=>goPage(bk,bk.cur+d*view());
+
+function layout(){
+  const keep=books.map(bk=>bk.n?bk.first[bk.cur]:null);
+  const s=size();pw=s.pw;two=s.two;ph=s.ph;
+  root.classList.toggle('two',two);
+  root.style.setProperty('--pw',pw+'px');
+  root.style.setProperty('--pgh',ph+'px');
+  root.style.setProperty('--bw',(two?pw*2:pw)+'px');
+  root.style.setProperty('--fs',Math.max(12,Math.min(14.5,two?pw*.0215:Math.min(pw*.031,ph*.0155))).toFixed(2)+'px');
+  books.forEach((bk,j)=>{
+    paginate(bk);
+    let k=0;
+    if(keep[j]!=null)for(let q=0;q<bk.first.length;q++)if(bk.first[q]!=null&&bk.first[q]<=keep[j])k=q;
+    goPage(bk,k,'auto');bk.cur=two?k-k%2:k;update(bk);
+    if(bk.ldg)bk.ldg.hidden=true;
+  });
+  folios();
+}
+
+books.forEach(bk=>{
+  let raf=0;
+  bk.rail.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;update(bk)})},{passive:true});
+  bk.pv.addEventListener('click',()=>step(bk,-1));
+  bk.nx.addEventListener('click',()=>step(bk,1));
+});
+
+addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+  if(e.target.closest&&e.target.closest('input,textarea,select'))return;
+  const c=innerHeight/2;
+  const bk=books.find(b=>{const r=b.rail.getBoundingClientRect();return r.top<c&&r.bottom>c})
+    ||books.find(b=>{const r=b.sec.getBoundingClientRect();return r.top<innerHeight*.7&&r.bottom>innerHeight*.3});
+  if(!bk||!bk.n)return;
+  e.preventDefault();step(bk,e.key==='ArrowRight'?1:-1);
+});
+
+function openAt(id,scroll){
+  let bk=books.find(b=>b.id===id),idx=0,target=null;
+  if(!bk){bk=books.find(b=>id in b.anchors);if(bk)idx=bk.anchors[id]-1}
+  if(bk){target=bk.sec;if(bk.n)goPage(bk,idx,scroll?'auto':undefined)}
+  else target=document.getElementById(id);
+  if(!target)return false;
+  if(scroll)target.scrollIntoView({behavior:smooth(),block:'start'});
+  return true;
+}
+document.addEventListener('click',e=>{
+  const l=e.target.closest&&e.target.closest('a[data-go]');
+  if(!l)return;
+  if(openAt(l.dataset.go,true)){e.preventDefault();history.replaceState(null,'','#'+l.dataset.go)}
+});
+document.querySelectorAll('[data-paper]').forEach(b=>b.addEventListener('click',()=>{root.classList.toggle('cream',b.dataset.paper==='cream');document.querySelectorAll('[data-paper]').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+const sw=document.getElementById('split');if(sw)sw.addEventListener('click',()=>{const on=root.classList.toggle('split');sw.setAttribute('aria-pressed',on);sw.textContent=on?'색 나누기 끄기':'색 나누기 켜기'});
+addEventListener('hashchange',()=>{if(ready)openAt(decodeURIComponent(location.hash.slice(1)),true)});
+
+function schedule(force){
+  clearTimeout(timer);
+  timer=setTimeout(()=>{const s=size();if(force||s.pw!==pw||s.two!==two||s.ph!==ph)layout()},250);
+}
+addEventListener('resize',()=>{if(ready)schedule(false)});
+const start=()=>{
+  if(ready)return;
+  layout();ready=true;
+  const h=decodeURIComponent(location.hash.slice(1));
+  if(h)openAt(h,true);
+  if(document.fonts)document.fonts.addEventListener('loadingdone',()=>schedule(true));
+};
+(document.fonts?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,2500))]):Promise.resolve()).then(start);
+}
+
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('.hz').forEach(s=>{s.pauseAnimations&&s.pauseAnimations()})})();
+document.getElementById('totop').addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+</script>
+</body>
+</html>
